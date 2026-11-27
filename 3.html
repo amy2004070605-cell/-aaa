@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>拾光 </title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;700;900&family=Noto+Sans+TC:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--paper:#FAF7F1;--fg:#221B14;--soft:#5B5248;--line:#E7E1D6;--or:#2e928d;--or2:#4f6a74;--gr:#bb9c4c;--grt:#e5d8b6;color-scheme:light;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17130F;--paper:#1F1912;--fg:#F3EEE6;--soft:#A89E90;--line:#332B22;--or:#F07A33;--or2:#FF9455;--gr:#8DBB93;--grt:#243427;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#17130F;--paper:#1F1912;--fg:#F3EEE6;--soft:#A89E90;--line:#332B22;--or:#F07A33;--or2:#FF9455;--gr:#8DBB93;--grt:#243427;color-scheme:dark}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 80px);scroll-behavior:smooth}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:'Noto Sans TC',sans-serif;line-height:1.8;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+a{color:inherit;text-decoration:none}
+h1,h2,.serif{font-family:'Noto Serif TC',serif}
+img{display:block;width:100%;height:auto;border-radius:4px}
+.wrap{max-width:1700px;margin:0 auto;padding:0 64px}
+:focus-visible{outline:2px solid var(--or);outline-offset:3px}
+[hidden]{display:none!important}
+
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:11;background:var(--bg);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;justify-content:space-between;align-items:center;height:72px}
+.brand{font-family:'Noto Serif TC',serif;font-weight:700;font-size:20px}
+nav{display:flex;align-items:center;gap:40px;font-size:14.5px;color:var(--soft)}
+nav a:hover{color:var(--or)}
+.btn{display:inline-block;font-size:14px;padding:10px 26px;border-radius:40px;background:var(--or);color:#fff!important;transition:background .3s}
+.btn:hover{background:var(--or2)}
+main{transition:opacity .25s}
+main.out{opacity:0}
+
+/* home */
+.hero{min-height:calc(100vh - 73px - env(safe-area-inset-top,0px));display:grid;grid-template-columns:7fr 5fr;gap:64px;align-items:end;padding:56px 0 72px}
+.hero h1{font-size:clamp(24px,11vw,36px);font-weight:900;line-height:1.05;letter-spacing:4px}
+.hero p{max-width:520px;margin:32px 0 44px;color:var(--soft);font-size:18px}
+.hero-art{position:relative;align-self:stretch;min-height:520px}
+.hero-art img{position:absolute}
+.a1{right:0;top:0;width:78%}
+.a2{left:0;bottom:0;width:48%;border:10px solid var(--bg)}
+.sec{padding:120px 0}
+.sec.alt{background:var(--paper)}
+.sec-h{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;margin-bottom:56px}
+.sec-h h2{font-size:44px}
+.sec-h p{max-width:380px;color:var(--soft);font-size:15.5px}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:48px 28px}
+.card .ph{overflow:hidden;border-radius:4px;aspect-ratio:4/5;background:var(--line)}
+.card .ph img{height:100%;object-fit:cover;border-radius:0;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.card:hover .ph img{transform:scale(1.05)}
+.cap{display:grid;grid-template-columns:44px 1fr auto;align-items:baseline;padding-top:16px;margin-top:0}
+.cap span{font-size:13px;color:var(--soft)}
+.cap b{font-family:'Noto Serif TC',serif;font-size:21px;transition:color .3s}
+.cap em{font-style:normal;font-size:13px;color:var(--gr)}
+.card:hover b{color:var(--or)}
+.feat{display:grid;grid-template-columns:repeat(3,1fr);gap:56px 40px}
+.feat .ph{aspect-ratio:4/3;position:relative;overflow:hidden;border-radius:4px}
+.feat .ph img{height:100%;object-fit:cover;border-radius:0;transition:transform .6s}
+.feat a:hover .ph img{transform:scale(1.05)}
+.pill{position:absolute;top:16px;left:16px;background:var(--bg);color:var(--gr);font-size:12.5px;padding:5px 14px;border-radius:20px;font-weight:500}
+.feat h3{font-family:'Noto Serif TC',serif;font-size:22px;margin:20px 0 6px}
+.feat p{color:var(--soft);font-size:14.5px;max-width:40ch}
+.feat small{display:block;margin-top:12px;color:var(--gr);font-size:13px}
+.contact{padding-top:120px;padding-bottom:120px;display:flex;justify-content:space-between;align-items:center;gap:40px;flex-wrap:wrap}
+.contact h2{font-size:clamp(34px,4vw,60px);max-width:14ch}
+.contact .btn{font-size:16px;padding:16px 40px}
+.mail{margin-top:18px;color:var(--soft);font-size:15px}
+
+/* detail */
+.head{padding:88px 0 72px}
+.tag{display:inline-block;background:var(--grt);color:var(--gr);font-size:13px;padding:5px 16px;border-radius:20px;margin-bottom:28px;font-weight:500}
+h1.t{font-size:clamp(48px,6.4vw,104px);font-weight:900;line-height:1.15;letter-spacing:2px}
+.cols{display:grid;grid-template-columns:minmax(340px,5fr) 7fr;gap:96px;align-items:start;padding-bottom:110px}
+.story{position:sticky;top:calc(env(safe-area-inset-top,0px) + 100px)}
+.story-bar{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:28px}
+.story-bar h2{font-size:18px}
+.sz button{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:none;color:var(--fg);font-size:16px;cursor:pointer;margin-left:6px;transition:border-color .2s,color .2s}
+.sz button:hover{border-color:var(--or);color:var(--or)}
+.sz button:disabled{opacity:.3;cursor:default}
+#text p{margin-bottom:1.2em}
+.credit{margin-top:36px;padding-top:18px;border-top:1px solid var(--line);font-size:14px;color:var(--soft)}
+.credit b{display:block;color:var(--fg);font-family:'Noto Serif TC',serif;font-size:17px;font-weight:500;line-height:1.9;margin-top:6px}
+.imgs{display:flex;flex-direction:column;gap:160px;padding-bottom:10vh}
+.pg{position:relative;border-radius:3px 12px 12px 3px;overflow:hidden;background:var(--paper);box-shadow:inset 10px 0 14px -10px rgba(0,0,0,.35),0 24px 48px -24px rgba(0,0,0,.4)}
+.rv{position:relative;overflow:hidden;visibility:hidden}
+.rv.go{visibility:visible}
+.rv:not(.pg):not(li){width:fit-content;max-width:100%}
+.rv-in{display:block}
+.rv>*{opacity:0}
+.rv.pg{--blk:var(--or)}
+.rv::after{content:"";position:absolute;inset:0;z-index:3;background:var(--blk,currentColor);transform:translateX(-101%);pointer-events:none}
+.rv.go::after{animation:rvWipe 1.1s cubic-bezier(.7,0,.25,1) both;animation-delay:var(--d,0s)}
+.rv.go>*{animation:rvIn 0s linear both;animation-delay:calc(var(--d,0s) + .55s)}
+@keyframes rvWipe{0%{transform:translateX(-101%)}50%{transform:translateX(0)}100%{transform:translateX(101%)}}
+@keyframes rvIn{to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.rv{visibility:visible!important}.rv>*{opacity:1!important;animation:none!important}.rv::after{display:none!important}}
+.pg img{height:auto;border-radius:0}
+.pg span{position:absolute;right:18px;bottom:16px;background:var(--bg);color:var(--soft);font-size:12.5px;padding:3px 12px;border-radius:20px}
+dl{display:grid;grid-template-columns:repeat(3,1fr);gap:0 48px;padding-bottom:120px}
+dl div{border-top:1px solid var(--line);padding:18px 0 26px}
+dt{font-size:13px;color:var(--soft)}
+dd{font-family:'Noto Serif TC',serif;font-size:18px;font-weight:700;line-height:1.7}
+.ext{color:var(--or);border-bottom:1px solid currentColor}
+.all{background:var(--paper);padding:100px 0 120px}
+.all h2{font-size:40px;margin-bottom:48px}
+ol{list-style:none;columns:2;column-gap:72px}
+ol li{break-inside:avoid}
+ol a{display:grid;grid-template-columns:56px 1fr auto;align-items:center;padding:20px 0;border-top:1px solid var(--line);font-family:'Noto Serif TC',serif;font-size:24px;font-weight:700;transition:padding .3s,color .3s}
+ol a span{font-family:'Noto Sans TC',sans-serif;font-size:14px;font-weight:400;color:var(--soft)}
+ol a em{font-style:normal;font-family:'Noto Sans TC',sans-serif;font-size:13px;font-weight:400;color:var(--gr)}
+ol a:hover{padding-left:14px;color:var(--or)}
+ol a.on{color:var(--or)}
+ol a.on span::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--or);margin-right:8px}
+#peek{position:fixed;z-index:20;width:240px;height:300px;border-radius:4px;background-size:cover;pointer-events:none;opacity:0;transition:opacity .2s;left:0;top:0}
+footer{padding:36px 0;font-size:13px;color:var(--soft);text-align:center;border-top:1px solid var(--line)}
+
+#totop{position:fixed;right:max(28px,env(safe-area-inset-right,0px));bottom:calc(28px + env(safe-area-inset-bottom,0px));z-index:50;width:48px;height:48px;border:0;border-radius:0;background:var(--or);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;opacity:0;visibility:hidden;transform:translateY(12px);transition:opacity .3s,transform .3s,visibility .3s,background .3s}
+#totop.show{opacity:1;visibility:visible;transform:none}
+#totop:hover{background:var(--or2)}
+/* intro */
+#intro{position:fixed;inset:0;z-index:100;background:#1d2b30;perspective:2400px;overflow:hidden;transition:opacity .9s ease,visibility .9s}
+#intro.done{opacity:0;visibility:hidden;pointer-events:none}
+.inside{position:absolute;inset:0;background:#e9e0cc;display:grid;grid-template-columns:repeat(12,1fr);grid-template-rows:repeat(6,1fr);gap:14px;padding:6vh 4vw;transform:scale(1.1);transition:transform 2.6s cubic-bezier(.2,.7,.2,1)}
+#intro.open .inside{transform:scale(1)}
+.inside figure{position:relative;overflow:hidden;border-radius:2px;background:#cfc6b0}
+.inside img{width:100%;height:100%;object-fit:cover;border-radius:0}
+.inside figcaption{position:absolute;left:12px;bottom:8px;color:#fff;font-size:13px;letter-spacing:2px;text-shadow:0 1px 6px rgba(0,0,0,.5)}
+.half{position:absolute;top:0;bottom:0;width:50%;overflow:hidden;background:#efe6d2;transition:transform 1.6s cubic-bezier(.65,0,.25,1);animation:rise 1s cubic-bezier(.2,.7,.2,1) backwards}
+.half::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,0),rgba(0,0,0,.28));opacity:0;transition:opacity 1.6s}
+.half.l{left:0;transform-origin:0 50%;box-shadow:inset -18px 0 26px -20px rgba(0,0,0,.4)}
+.half.r{right:0;transform-origin:100% 50%;box-shadow:inset 18px 0 26px -20px rgba(0,0,0,.4)}
+.half.r::after{transform:scaleX(-1)}
+#intro.open .half.l{transform:rotateY(-106deg)}
+#intro.open .half.r{transform:rotateY(106deg)}
+#intro.open .half::after{opacity:1}
+@keyframes rise{from{opacity:0;transform:translateY(36px) scale(.97)}}
+.sheet{position:absolute;top:0;left:0;width:100vw;height:100%;padding:5vh 5vw;color:#1d2b30;font-family:'Noto Serif TC',serif;background-image:radial-gradient(rgba(29,43,48,.07) 1px,transparent 1px);background-size:6px 6px}
+.half.r .sheet{left:-50vw}
+.np-top{display:flex;justify-content:space-between;font-size:max(13px,1vw);border-bottom:1px solid #1d2b30;padding-bottom:1vh}
+.np-mast{font-size:clamp(70px,16vw,300px);font-weight:900;line-height:1.1;text-align:center;letter-spacing:.04em;margin-top:2vh}
+.np-rule{border-top:5px double #1d2b30;margin:1vh 0 3vh}
+.np-head{font-size:clamp(28px,4.6vw,90px);font-weight:900;line-height:1.3;text-align:center}
+.np-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:3vw;margin-top:5vh}
+.np-cols i{display:block;height:18vh;background:repeating-linear-gradient(rgba(29,43,48,.38) 0 2px,transparent 2px 14px)}
+#skip{position:absolute;right:28px;bottom:24px;z-index:5;background:rgba(29,43,48,.85);color:#fff;border:0;border-radius:30px;padding:8px 22px;font-size:13px;cursor:pointer}
+@media (max-width:1100px){.wrap{padding:0 24px}nav a:not(.btn){display:none}.hero,.cols{grid-template-columns:1fr;gap:48px}.hero-art{min-height:380px}.story{position:static}.cards{grid-template-columns:repeat(2,1fr)}.feat{grid-template-columns:1fr 1fr}dl{grid-template-columns:1fr 1fr}ol{columns:1}}
+@media (max-width:640px){.cards,.feat{grid-template-columns:1fr}.sec-h{flex-direction:column;align-items:flex-start}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div id="intro" aria-hidden="true"></div>
+<header><div class="wrap"><a class="brand" href="#top">拾光</a>
+<nav><a href="#groups">燈塔內容</a><a href="#featured">創作理念</a><a class="btn" id="cta" href="#contact">聯絡資訊</a></nav></div></header>
+
+<main id="main">
+<div id="home">
+  <div class="wrap" id="top">
+    <section class="hero">
+      <div>
+        <h1>拾光<br>拾起韶華：<br>在紙層與頻率間，重繪島嶼的百年光芒</h1>
+        <p>了解燈塔的故事與人文歷史 學習電路與手作、拼貼的樂趣</p>
+        <a class="btn" style="padding:16px 40px;font-size:16px" href="#groups">瀏覽所有設計</a>
+      </div>
+      <div class="hero-art" id="heroart"></div>
+    </section>
+  </div>
+  <section class="sec alt" id="groups"><div class="wrap">
+    <div class="sec-h"><h2>所有燈塔</h2><p>從淡水到三貂角 </p></div>
+    <div class="cards" id="cards"></div>
+  </div></section>
+  <section class="sec" id="featured"><div class="wrap">
+    <div class="sec-h"><h2>特色項目</h2><p>六座最具代表性的燈塔，從極北到極東。</p></div>
+    <div class="feat" id="feat"></div>
+  </div></section>
+  <section class="alt" style="background:var(--paper)"><div class="wrap contact" id="contact">
+    <div><h2>與我們合作或看更完整的作品</h2><p class="mail">hello@shiguang-studio.com　@shiguang.studio</p></div>
+    <a class="btn" href="mailto:hello@shiguang-studio.com">聯絡資訊</a>
+  </div></section>
+</div>
+
+<div id="detail" hidden>
+  <div class="wrap">
+    <div class="head"><span class="tag" id="tag"></span><h1 class="t" id="title"></h1></div>
+    <div class="cols">
+      <aside class="story">
+        <div class="story-bar"><h2>介紹</h2><div class="sz"><button id="dn" aria-label="縮小字級">−</button><button id="up" aria-label="放大字級">+</button></div></div>
+        <div id="text"></div>
+        <div class="credit">海洋文學<b id="by"></b></div>
+      </aside>
+      <div class="imgs" id="imgs"></div>
+    </div>
+    <dl id="meta"></dl>
+  </div>
+  <section class="all"><div class="wrap"><h2>北海岸燈塔</h2><ol id="list"></ol></div></section>
+</div>
+</main>
+<footer>© 2026 拾光</footer>
+<div id="peek"></div>
+<button id="totop" aria-label="回到頁面頂部"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+
+<script>
+const G=[
+['淡水燈塔','台灣唯一位於河口的燈塔','「退下高台，它將雙足浸入河海交會的泥沙，在日落的餘暉裡，用最貼近水面的光芒，指引遊子駛進平穩的港灣。」',5,'主燈：白長閃光 8 秒<br>分弧導燈（位於主燈下方）：紅、白、綠等相光，週期 4 秒','前身為 1796 年居民募款興建的「望高樓」，是臺灣本島歷史最悠久的燈塔開端；1888 年由海關改建鐵塔，1969 年遷建至現址並改為白色方形鋼架塔。\n臺灣本島唯一位於河口的燈塔，塔高 32.7 公尺，採白色方形鋼架結構，無看守人，主燈搭配導燈指示船舶進出淡水港航道。','新北市淡水區中正路一段87巷','https://www.motcmpb.gov.tw/Lighthouse/Detail/328fe567-3204-4672-b6db-2d5cad8ca57b?SiteId=1&NodeId=50091','1969 遷建現塔（前身 1796）'],
+['富貴角燈塔','首設霧笛','「浪從極北的礁岸退去，黑白條紋仍在風裡站成一枚刻度，替整座北海岸數著夜裡的潮聲。」',6,'白光，每 15 秒閃 2 次<br>霧號：每 30 秒 1 響（3 秒）','富貴角位於台灣本島最北端，現存八角形混凝土塔身建於 1962 年，外塗黑白相間的條紋。\n主燈每 15 秒閃兩次白光，並設有霧號，守著北海岸多暗礁的海面。','新北市石門區富基里（台2線約25公里處，經富基漁港進入）','A12-00196','現塔 1962 · 初設 1897'],
+['野柳燈桿','燭臺造型','「岬角盡頭沒有塔身，只有一支細長的燭，把海風剪成光的形狀。」',4,'燈質資料待查證','野柳燈桿位在野柳岬龜頭山的最高處，現存結構建於 1967 年。\n與常見的塔身不同，它以立在岬角上的細長桿身，為過往船隻指路。','新北市萬里區野柳（野柳岬龜頭山最高處）','A12-00206','現結構 1967'],
+['球子山燈塔','第一座國人自行設計','「它在山頂安靜了好些年，卻從未忘記港口的方向，只是把光折進了風裡。」',7,'已於 1991 年起暫停發光','1956 年啟用，位於基隆港西岸的球子山頂，是第一座由國人自行設計與施工的燈塔。\n它與基隆燈塔連成一線，引導船隻入港；1991 年後因航道改善而暫停發光，2018 年修復並漆回原本的白色。','基隆市中山區中山三路103巷底（球子山頂）','A12-00199','1956（1991 暫停發光）'],
+['基隆燈塔','基隆港西岸的引航之塔','「港灣的夜很長，它守在西岸的坡上，把每一艘歸來的船，都數成一盞小小的家燈。」',5,'燈質資料待查證','位於基隆港西岸光華路，靠近白米甕砲台，長年指引船隻進出臺灣最北的商港。\n2020 年登錄為基隆市定古蹟，園區的觀景平台可遠眺基隆港與基隆嶼。','基隆市中山區光華路51號','A12-00197','現塔 1962 · 2020 登錄市定古蹟'],
+['光華塔','可以喝咖啡的觀景塔','「站上塔頂，一杯熱咖啡的蒸氣與港口的霧交疊，看見船正慢慢靠岸。」',6,'非航行燈塔，無燈質資料','光華塔位於基隆燈塔與白米甕砲台一帶，塔頂可近眺基隆港、遠望台灣海峽。\n被稱為「台灣第一座可以喝咖啡的燈塔」。','基隆市中山區光華路一帶（基隆燈塔、白米甕砲台旁）','','基隆燈塔旁的觀景塔'],
+['基隆嶼燈塔','黑白條紋的海上孤塔','「八公里外的海面上，一座黑白相間的孤島，替港口把夜色挑亮。」',5,'光力約 3,500 燭光<br>光程 13.8 浬','基隆嶼位於基隆港東北約 8 公里的海上，島上最高處立著八角形混凝土燈塔，塔高約 12.3 公尺。\n外觀為黑白直條紋，以太陽能供電，與和平島同為基隆港的海上門神。','基隆市中正區基隆嶼（基隆港東北約 8 公里）','A12-00407','1980 年代興建'],
+['彭佳嶼燈塔','距基隆港約 56 公里的離島燈塔','「它立在最遠的浪尖，一年又一年，把白光遞給看不見岸的人。」',4,'白光，每 15 秒閃 1 次<br>光程約 25.3 浬','彭佳嶼距基隆港約 56 公里，船程約三小時，島上的現塔於 1909 年點燈，是日治時期完成的磚造燈塔。\n因位於軍事管制的離島，目前未開放一般民眾參觀。','基隆市中正區彭佳嶼（距基隆港約 56 公里）','A12-00200','1909 現塔（初設 1897）'],
+['鼻頭角燈塔','白色圓塔俯瞰東北角海岸','「岬角把海切成兩種藍，白色的塔站在中間，一明一暗地呼吸。」',5,'白光，每 11 秒明暗 1 次<br>光程約 16.6 浬','鼻頭角燈塔位於東北角突出的鼻頭角岬，初建於 1897 年，現塔為 1971 年重建的白色圓形混凝土塔，高約 12.3 公尺。\n前往燈塔的步道段曾因岩層風化而封閉，造訪前請先確認開放狀況。','新北市瑞芳區鼻頭角（鼻頭龍洞地質公園一帶）','A12-00201','1971 現塔 · 初設 1897'],
+['三貂角燈塔','台灣極東的燈塔','「在島嶼最早迎接日出的地方，它把第一道光，寫進東邊的海。」',4,'白紅光，每 28 秒閃 2 次<br>光程：白 24 浬、紅 20 浬','三貂角是台灣本島最東的岬角，燈塔完工於 1935 年，塔高 16.5 公尺，素有「台灣的眼睛」之稱。\n2026 年 9 月完成無障礙動線與廁所修復後重新開放，可免費參觀。','新北市貢寮區福連里馬崗街38號','A12-00202','1935'],
+['田野調查','專題紀錄','「走過的每一段海岸線，都是一頁沒有標點的田野筆記。」',6,'—','我們實地走訪從淡水到三貂角的北海岸與東北角，記錄每座燈塔的位置、外型、光色與周邊風景。\n這些田野紀錄，成為後續拼貼與電路作品的資料基礎。','走訪範圍：新北淡水 → 貢寮三貂角','','專題進行中'],
+['設計理念','專題核心','「把光裁成紙，把頻率縫進電路，讓百年的光芒重新亮起來。」',5,'依各座燈塔的真實燈質，製作閃爍電路','「拾光」取自「拾起韶華」：用紙層拼貼重現燈塔的外型與歷史，再以電路讓它們依真實燈質閃爍。\n每座燈塔的閃光週期，就是作品裡的「頻率」。','—','','專題核心']];
+const F=[['淡水燈塔','河口燈塔','臺灣本島唯一位於河口的燈塔，白色方形鋼架塔。',1],['富貴角燈塔','極北之塔','黑白條紋的八角形塔身，守著台灣本島最北端。',2],['球子山燈塔','國人自設第一塔','第一座由國人自行設計施工的燈塔，與基隆燈塔連成引航直線。',4],['鼻頭角燈塔','東北角岬燈','白色圓塔立在鼻頭角岬上，每 11 秒明暗一次。',9],['彭佳嶼燈塔','離島百年塔','距基隆港約 56 公里，1909 年點燈的磚造燈塔。',8],['三貂角燈塔','極東之塔','台灣本島最東的燈塔，有「台灣的眼睛」之稱。',10]];
+const pal=[['#cfe6e4','#f3e6c4','#2e928d'],['#f2d9a8','#e8b66a','#4f6a74'],['#b8cfd6','#e6efe9','#1f5f63'],['#e5d8b6','#f7efe0','#bb9c4c'],['#a9c4d0','#dfe9e6','#4f6a74'],['#f0c987','#f9ecd0','#2e928d']];
+function art(i,k,h){h=h||[800,1000,700][k%3];const w=800,[a,b,c]=pal[(i+k)%6],x=240+((k*97+i*61)%320),y=h*.34;
+return 'data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="${w}" height="${h}" fill="url(#g)"/><rect y="${h*.72}" width="${w}" height="${h*.28}" fill="${c}"/><polygon points="${x},${y+24} ${w},${y-60} ${w},${y+110}" fill="#fff" fill-opacity=".35"/><polygon points="${x-34},${h*.72} ${x+34},${h*.72} ${x+20},${y+40} ${x-20},${y+40}" fill="#fff"/><rect x="${x-24}" y="${y+8}" width="48" height="32" fill="#2b3b40"/><polygon points="${x-30},${y+8} ${x+30},${y+8} ${x},${y-22}" fill="#2b3b40"/><text x="40" y="${h-36}" font-size="24" fill="#fff" fill-opacity=".85" font-family="sans-serif">示意圖</text></svg>`)}
+const $=s=>document.querySelector(s),main=$('#main'),peek=$('#peek'),sizes=[15,17,19,21],pad=n=>String(n).padStart(2,'0');
+let cur=-1,sz=1,view='';
+$('#heroart').innerHTML=`<img class="a1" src="${art(0,1,1000)}" alt=""><img class="a2" src="${art(3,0,800)}" alt="">`;
+$('#cards').innerHTML=G.map((g,i)=>`<a class="card" href="#g${i+1}"><div class="ph"><img src="${art(i,1,1000)}" alt="${g[0]}作品示意" loading="lazy"></div><div class="cap"><span>${pad(i+1)}</span><b>${g[0]}</b><em>${g[1]}</em></div></a>`).join('');
+$('#feat').innerHTML=F.map((f,i)=>`<a href="#g${f[3]}"><div class="ph"><span class="pill">${G[f[3]-1][1]}</span><img src="${art(i+2,0,600)}" alt="${f[0]}" loading="lazy"></div><h3>${f[0]}</h3><p>${f[2]}</p><small>${f[1]}</small></a>`).join('');
+$('#list').innerHTML=G.map((g,i)=>`<li><a href="#g${i+1}" data-i="${i}"><span>${pad(i+1)}</span>${g[0]}<em>${g[1]}</em></a></li>`).join('');
+function fill(i){const g=G[i];document.title=g[0]+' — 拾光';
+$('#tag').textContent=g[1];$('#title').textContent=g[0];$('#by').textContent=g[2];
+$('#text').innerHTML=g[5].split('\n').map(x=>`<p>${x}</p>`).join('');applySize();
+$('#imgs').innerHTML=Array.from({length:g[3]},(_,k)=>`<figure class="pg"><img src="${art(i,k)}" alt="${g[0]} 示意圖 ${k+1}"><span>${k+1} / ${g[3]}</span></figure>`).join('');
+const L=g[7]?(g[7].startsWith('http')?g[7]:'https://www.taiwan.net.tw/m1.aspx?sNo=0001016&id='+g[7]):'',ln=L?`<a class="ext" href="${L}" target="_blank" rel="noopener">${g[7].startsWith('http')?'交通部航港局':'交通部觀光署'} ↗</a>`:'—';
+$('#meta').innerHTML=[['手冊編號',pad(i+1)+' / 12'],['燈塔特色',g[1]],['燈塔地址',g[6]],['燈頻',g[4]],['興建年代',g[8]],['相關資訊',ln]].map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('');
+reveal();
+document.querySelectorAll('ol a').forEach(a=>a.classList.toggle('on',+a.dataset.i===i))}
+function setView(v){if(v===view)return;view=v;$('#home').hidden=v!=='h';$('#detail').hidden=v!=='d';
+const c=$('#cta');if(v==='d'){c.textContent='返回';c.href='#groups'}else{c.textContent='聯絡資訊';c.href='#contact';document.title='拾光'}}
+function showD(i,wasHome){if(wasHome||cur<0){cur=i;fill(i);scrollTo({top:0,behavior:'instant'});return}
+if(i===cur)return;cur=i;main.classList.add('out');setTimeout(()=>{fill(i);scrollTo({top:0,behavior:'instant'});main.classList.remove('out')},250)}
+function route(){const h=location.hash,m=/^#g(\d+)$/.exec(h),was=view!=='d';
+if(m&&G[m[1]-1]){setView('d');showD(m[1]-1,was)}
+else{setView('h');const el=h.length>1&&document.getElementById(h.slice(1));requestAnimationFrame(()=>el?el.scrollIntoView():scrollTo({top:0,behavior:'instant'}))}}
+function applySize(){$('#text').style.fontSize=sizes[sz]+'px';$('#dn').disabled=sz===0;$('#up').disabled=sz===sizes.length-1}
+$('#dn').onclick=()=>{sz--;applySize()};$('#up').onclick=()=>{sz++;applySize()};
+document.querySelectorAll('ol a').forEach(a=>{
+a.addEventListener('mouseenter',()=>{peek.style.backgroundImage=`url("${art(+a.dataset.i,1,1000)}")`;peek.style.opacity=1});
+a.addEventListener('mouseleave',()=>peek.style.opacity=0);
+a.addEventListener('mousemove',e=>{peek.style.transform=`translate(${e.clientX+28}px,${e.clientY-150}px) rotate(-3deg)`})});
+let rio;
+function wrapT(el){const f=el.firstElementChild;if(!(f&&f.classList.contains('rv-in')))el.innerHTML='<span class="rv-in">'+el.innerHTML+'</span>'}
+function blk(el){const im=el.querySelector('img');if(!im||!im.complete||!im.naturalWidth)return;try{const c=document.createElement('canvas');c.width=c.height=1;const x=c.getContext('2d');x.drawImage(im,0,0,1,1);const d=x.getImageData(0,0,1,1).data;el.style.setProperty('--blk','rgb('+d[0]+','+d[1]+','+d[2]+')')}catch(e){}}
+function reveal(){rio&&rio.disconnect();
+const T=document.querySelectorAll('#detail .tag,#text p,#by,#meta dd,#detail .pg');
+T.forEach(el=>{el.classList.add('rv');el.classList.remove('go');if(!el.matches('.pg,li'))wrapT(el)});
+void document.body.offsetWidth;
+if(!('IntersectionObserver' in window)){T.forEach(e=>e.classList.add('go'));return}
+rio=new IntersectionObserver(es=>{const v=es.filter(e=>e.isIntersecting).sort((a,b)=>a.boundingClientRect.top-b.boundingClientRect.top||a.boundingClientRect.left-b.boundingClientRect.left);
+v.forEach((e,n)=>{const el=e.target;el.style.setProperty('--d',Math.min(n*.09,.8)+'s');if(el.matches('.pg'))blk(el);el.classList.add('go');rio.unobserve(el)})},{rootMargin:'0px 0px -8% 0px'});
+T.forEach(e=>rio.observe(e))}
+const tt=$('#totop');addEventListener('scroll',()=>tt.classList.toggle('show',scrollY>400),{passive:true});tt.onclick=()=>scrollTo({top:0,behavior:'smooth'});
+addEventListener('hashchange',route);route();
+
+(function(){const it=$('#intro');
+if(matchMedia('(prefers-reduced-motion:reduce)').matches||/^#g\d/.test(location.hash)){it.remove();return}
+const sheet=`<div class="sheet"><div class="np-top"><span>第 1 版</span><span>2026 年</span><span>北海岸燈塔特刊</span></div><div class="np-mast">拾光日報</div><div class="np-rule"></div><div class="np-head">從淡水到三貂角<br>十座燈塔的百年光芒</div><div class="np-cols"><i></i><i></i><i></i></div></div>`;
+const ph=[['1/1/5/6',0,'淡水燈塔',1000],['1/6/4/9',1,'富貴角燈塔',800],['1/9/3/13',2,'三貂角燈塔',600],['3/9/7/13',7,'彭佳嶼燈塔',900],['4/6/7/9',4,'基隆燈塔',900],['5/1/7/6',8,'鼻頭角燈塔',700]];
+it.innerHTML=`<div class="inside">${ph.map(p=>`<figure style="grid-area:${p[0]}"><img src="${art(p[1],0,p[3])}" alt=""><figcaption>${p[2]}</figcaption></figure>`).join('')}</div><div class="half l">${sheet}</div><div class="half r">${sheet}</div><button id="skip">略過</button>`;
+document.body.style.overflow='hidden';
+let t1,t2;const end=()=>{clearTimeout(t1);clearTimeout(t2);scrollTo({top:0,behavior:'instant'});document.body.style.overflow='';it.classList.add('done');setTimeout(()=>it.remove(),1000)};
+t1=setTimeout(()=>it.classList.add('open'),1300);t2=setTimeout(end,5000);
+it.addEventListener('click',end)})();
+</script>
+</body>
+</html>
