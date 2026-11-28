@@ -243,7 +243,19 @@ pre{font-family:var(--mono);font-size:12.5px;line-height:1.6;background:var(--ni
 /* dialog */
 dialog{border:0;padding:0;width:min(1100px,94vw);max-height:90vh;margin:auto;background:#fff;color:var(--ink);border-radius:4px;overflow:hidden;opacity:0;transform:translateY(24px);transition:opacity .45s,transform .6s cubic-bezier(.2,.7,.2,1)}
 dialog[open].show{opacity:1;transform:none}
-dialog::backdrop{background:rgba(10,26,43,.55);backdrop-filter:blur(3px)}
+#flipbg{position:fixed;inset:0;z-index:90;background:rgba(10,26,43,.55);opacity:0;pointer-events:none;will-change:opacity}
+.flip{position:fixed;left:0;top:0;width:0;height:0;z-index:91;pointer-events:none}
+.flip .ff,.flip .fb{position:absolute;left:0;top:0;transform-origin:50% 50%;backface-visibility:hidden;-webkit-backface-visibility:hidden;will-change:transform}
+.flip .ff .tcard{position:static;width:100%;height:100%;transform:none;opacity:1}
+.flip .ff *,.flip .fb *{will-change:auto!important;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.flip .ff .tcard .ph{height:100%;aspect-ratio:auto}
+.flip .fb{transform:translate3d(-9999px,0,0);background:#fff;color:var(--ink);border-radius:4px;overflow:hidden;box-shadow:0 40px 90px -30px rgba(0,0,0,.45)}
+.flip .fb .dl{height:100%;overflow:hidden}.flip .fb .dr{transition:none}.flip .fb .dpics img{transition:none}
+dialog.snap,dialog.snap .dpics img{transition:none!important}
+dialog.hold .dr{opacity:0!important;transform:translateY(30px)!important;transition:none!important}
+dialog.hold{opacity:0!important;pointer-events:none}
+dialog.hold::backdrop{opacity:0}
+dialog::backdrop{background:rgba(10,26,43,.55)}
 .dl{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);height:90vh;overflow-y:auto;overscroll-behavior:contain;scroll-behavior:smooth}
 .dpics{position:sticky;top:0;height:90vh;background:var(--grid);overflow:hidden}
 .dpics img{position:absolute;inset:24px;width:calc(100% - 48px);height:calc(100% - 48px);object-fit:contain;opacity:0;transform:scale(.96);transition:opacity .7s,transform .9s cubic-bezier(.2,.7,.2,1)}
@@ -256,6 +268,17 @@ dialog::backdrop{background:rgba(10,26,43,.55);backdrop-filter:blur(3px)}
 .dr.in{opacity:1;transform:none}
 .dhint{margin-top:34px;font-family:var(--mono);font-size:12.5px;color:var(--soft);animation:bob 1.6s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(5px)}}
+.dr.dw{opacity:1;transform:none;transition:none;position:relative;width:fit-content;max-width:100%}
+.dw::after{content:"";position:absolute;inset:-2px -6px;background:currentColor;transform:scaleX(0);transform-origin:0 50%;pointer-events:none}
+.dw .hin{opacity:0}
+dialog:not(.hold) .dw.in::after{animation:blk 1.1s cubic-bezier(.7,0,.25,1) var(--bd,0s) both}
+dialog:not(.hold) .dw.in .hin{animation:shw 0s linear calc(var(--bd,0s) + .55s) both}
+.dw.lines{width:auto}.dw.lines::after{display:none}
+.dw .ln{display:block;position:relative;width:fit-content;max-width:100%}
+.dw .ln::after{content:"";position:absolute;inset:0 -4px;background:currentColor;transform:scaleX(0);transform-origin:0 50%;pointer-events:none}
+dialog:not(.hold) .dw.in .ln::after{animation:blk .95s cubic-bezier(.7,0,.25,1) var(--bd,0s) both}
+.flip .dw .hin{opacity:1}
+@media(prefers-reduced-motion:reduce){.dw .hin{opacity:1}}
 .dtxt{padding:38px 40px 0}
 .dtxt h2{margin:4px 0 12px}
 .dtxt blockquote{color:var(--ink);font-weight:300;font-size:17px;margin-bottom:18px}
@@ -508,9 +531,9 @@ const t0=performance.now();
 
 /* intro */
 const intro=$('#intro');let iT;
-const endIntro=()=>{clearTimeout(iT);intro.classList.add('done');document.documentElement.classList.add('pop');document.body.classList.remove('intro');document.documentElement.style.overflow='';setTimeout(()=>intro.remove(),1000);$$('.hero .rv').forEach(e=>e.classList.add('in'))};
+const endIntro=()=>{clearTimeout(iT);intro.classList.add('done');document.documentElement.classList.add('pop');document.body.classList.remove('intro');setTimeout(()=>intro.remove(),1000);$$('.hero .rv').forEach(e=>e.classList.add('in'))};
 if(matchMedia('(prefers-reduced-motion:reduce)').matches||location.hash.length>1){intro.remove();document.body.classList.remove('intro');document.documentElement.classList.add('pop')}
-else{document.documentElement.style.overflow='hidden';document.body.classList.add('intro');
+else{document.body.classList.add('intro');
 
  iT=setTimeout(endIntro,3050);$('#skip').onclick=endIntro;intro.addEventListener('click',endIntro)}
 
@@ -567,17 +590,58 @@ addEventListener('keydown',e=>{const r=towers.getBoundingClientRect();if(r.top<=
 
 /* dialog */
 const dlg=$('#dlg');
-const openD=i=>{const t=T[i];$('#dpics').innerHTML=t.img.map((s,k)=>`<img src="img/${s}.webp" alt="${t.n}插畫 ${k+1}"${k?'':' class="on"'}>`).join('')+(t.img.length>1?`<span class="cnt">1 / ${t.img.length}</span>`:'');
+const openD0=i=>{const t=T[i];$('#dpics').innerHTML=t.img.map((s,k)=>`<img src="img/${s}.webp" alt="${t.n}插畫 ${k+1}"${k?'':' class="on"'}>`).join('')+(t.img.length>1?`<span class="cnt">1 / ${t.img.length}</span>`:'');
  const rows=[['燈號',t.no,1],['燈質',t.code,1],['光態',t.zh],['燈高 (m)',t.h||'—',1],['光程 (浬)',t.r||'—',1],['光力 (燭光)',t.cd||'—',1],['構造',t.st||'—'],['位置',t.pos||'—',1],['地址',t.addr],['興建年代',t.yr]];
- $('#dtxt').innerHTML=`<section class="dsec"><span class="lab dr">${String(i+1).padStart(2,'0')} / ${N}　${esc(t.tag)}</span><h2 class="dr">${esc(t.n)}</h2><blockquote class="dr">「${esc(t.q)}」</blockquote><span class="dhint dr">向下捲動 ↓</span></section><section class="dsec"><span class="lab dr">介紹</span>${t.t.split('\n').map(p=>`<p class="dr">${esc(p)}</p>`).join('')}</section><section class="dsec"><span class="lab dr">燈塔資料</span><dl class="dr">${rows.filter(r=>r[1]&&r[1]!=='—').map(([a,b,m])=>`<div><dt>${a}</dt><dd${m?' class="m"':''}>${esc(b)}</dd></div>`).join('')}</dl>${t.fog?`<p class="dr" style="margin-bottom:14px"><a class="go" href="${t.fog}" target="_blank" rel="noopener">[ 觀看富貴角電霧號影片 ↗ ]</a></p>`:''}${t.src?`<p class="mono soft dr" style="font-size:12px;margin-bottom:14px">${esc(t.src)}</p>`:''}${t.seq&&!t.dark?`<button class="btn dr" id="dsim">[ 在模擬器中點亮 ]</button>`:''}</section>`;
+ $('#dtxt').innerHTML=`<section class="dsec"><span class="lab dr">${String(i+1).padStart(2,'0')} / ${N}　${esc(t.tag)}</span><h2 class="dr">${esc(t.n)}</h2><blockquote class="dr">「${esc(t.q)}」</blockquote><span class="dhint dr">向下捲動 ↓</span></section><section class="dsec"><span class="lab dr">介紹</span>${t.t.split('\n').map((p,k)=>`<p class="dr dw" style="--bd:${(k*.14).toFixed(2)}s"><span class="hin">${esc(p)}</span></p>`).join('')}</section><section class="dsec"><span class="lab dr">燈塔資料</span><dl class="dr">${rows.filter(r=>r[1]&&r[1]!=='—').map(([a,b,m])=>`<div><dt>${a}</dt><dd${m?' class="m"':''}>${esc(b)}</dd></div>`).join('')}</dl>${t.fog?`<p class="dr" style="margin-bottom:14px"><a class="go" href="${t.fog}" target="_blank" rel="noopener">[ 觀看富貴角電霧號影片 ↗ ]</a></p>`:''}${t.src?`<p class="mono soft dr" style="font-size:12px;margin-bottom:14px">${esc(t.src)}</p>`:''}${t.seq&&!t.dark?`<button class="btn dr" id="dsim">[ 在模擬器中點亮 ]</button>`:''}</section>`;
  const box=$('#dlg .dl');box.scrollTop=0;
- dlg.showModal();lenis&&lenis.stop();document.documentElement.style.overflow='hidden';requestAnimationFrame(()=>dlg.classList.add('show'));
+ dlg.showModal();lenis&&lenis.stop();requestAnimationFrame(()=>dlg.classList.add('show'));
+ splitAll();
  dio&&dio.disconnect();dio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');dio.unobserve(e.target)}}),{root:box,rootMargin:'0px 0px -12% 0px'});
  $$('#dtxt .dr').forEach((e,k)=>{e.style.transitionDelay=(k<4?k*.1+.15:0)+'s';dio.observe(e)});
  const ims=$$('#dpics img'),cnt=$('#dpics .cnt');box.onscroll=()=>{if(ims.length<2)return;const p=box.scrollTop/Math.max(1,box.scrollHeight-box.clientHeight),k=Math.min(ims.length-1,Math.floor(p*ims.length*.999));ims.forEach((m,n)=>m.classList.toggle('on',n===k));if(cnt)cnt.textContent=`${k+1} / ${ims.length}`};
- const b=$('#dsim');if(b)b.onclick=()=>{closeD();pick(SIM.findIndex(s=>s.i===i));setTimeout(()=>{const y=$('#sim').offsetTop;lenis?lenis.scrollTo(y,{duration:1.4}):scrollTo({top:y,behavior:'smooth'})},350)}};
+ const b=$('#dsim');if(b)b.onclick=()=>{if(cards[flipI])cards[flipI].style.visibility='';flipI=-1;closeD0();pick(SIM.findIndex(s=>s.i===i));setTimeout(()=>{const y=$('#sim').offsetTop;lenis?lenis.scrollTo(y,{duration:1.4}):scrollTo({top:y,behavior:'smooth'})},350)}};
+const splitLines=(el,base,step)=>{const txt=el.dataset.txt||el.textContent;el.dataset.txt=txt;el.classList.remove('lines');
+ el.innerHTML=[...txt].map(c=>`<span class="ch">${esc(c)}</span>`).join('');
+ const lines=[];let top=null;el.querySelectorAll('.ch').forEach(s=>{const t=s.offsetTop;if(top===null||Math.abs(t-top)>4){lines.push('');top=t}lines[lines.length-1]+=s.textContent});
+ el.classList.add('lines');el.innerHTML=lines.map((l,k)=>`<span class="ln" style="--bd:${(base+k*step).toFixed(2)}s"><span class="hin">${esc(l)}</span></span>`).join('');return lines.length};
+const splitAll=()=>{const ps=$$('#dtxt .dsec:nth-child(2) p.dw');let n=0;ps.forEach(p=>{n+=splitLines(p,n*.12,.12)})};
+let rsT=0;addEventListener('resize',()=>{clearTimeout(rsT);rsT=setTimeout(()=>{if(dlg.open)splitAll()},200)});
 let dio=null;
-const closeD=()=>{dlg.classList.remove('show');setTimeout(()=>{dlg.close();document.documentElement.style.overflow='';lenis&&lenis.start()},350)};
+const closeD0=()=>{dlg.classList.remove('show');setTimeout(()=>{dlg.close();lenis&&lenis.start()},350)};
+/* polaroid flip transition (transform-only, two-face) */
+const flipBg=document.createElement('div');flipBg.id='flipbg';document.body.append(flipBg);
+const RMo=matchMedia('(prefers-reduced-motion:reduce)').matches;let flipBusy=false,flipI=-1;
+const cardGeo=i=>{const c=cards[i];if(!c)return null;const ph=c.querySelector('.ph'),r=ph.getBoundingClientRect(),cs=getComputedStyle(c);if(+cs.opacity<.6||r.bottom<0||r.top>innerHeight||r.width<40)return null;let a=1,b=0;const m=cs.transform.match(/matrix\(([^)]+)\)/);if(m){const v=m[1].split(',').map(Number);a=v[0];b=v[1]}const sc=Math.hypot(a,b)||1,ps=getComputedStyle(ph),lw=parseFloat(ps.width),lh=parseFloat(ps.height);return{c,ph,op:Math.min(1,+cs.opacity),cx:r.left+r.width/2,cy:r.top+r.height/2,lw,lh,sc,w:lw*sc,h:lh*sc,rot:Math.atan2(b,a)*180/Math.PI}};
+const D=1000,DC=1300,EIN='cubic-bezier(.5,0,.9,.55)',EOUT='cubic-bezier(.1,.45,.5,1)';
+const VOUT=[{visibility:'visible'},{visibility:'visible',offset:.97},{visibility:'hidden'}],VIN=[{visibility:'hidden'},{visibility:'hidden',offset:.02},{visibility:'visible',offset:.03},{visibility:'visible'}];
+const T3=(cx,cy,w,h,ry,rz,sc)=>`translate3d(${cx-w/2}px,${cy-h/2}px,0) perspective(2200px) rotateY(${ry}deg) rotate(${rz}deg) scale(${sc})`;
+const buildFlip=(g,B,ph)=>{const f=document.createElement('div');f.className='flip';
+ const F=document.createElement('div');F.className='ff';F.style.cssText=`width:${g.lw}px;height:${g.lh}px`;F.innerHTML=`<div class="tcard">${ph.outerHTML}</div>`;
+ const K=document.createElement('div');K.className='fb';K.style.cssText=`width:${B.w}px;height:${B.h}px`;
+ const dl=$('#dlg .dl').cloneNode(true);dl.querySelectorAll('[id]').forEach(e=>e.removeAttribute('id'));K.append(dl);
+ f.append(F,K);document.body.append(f);dl.scrollTop=$('#dlg .dl').scrollTop;
+ const mx=(g.cx+B.cx)/2,my=(g.cy+B.cy)/2,Hm=(g.h+B.h)/2,sm=Hm/g.lh,sk=Hm/B.h;
+ return{f,F,K,mx,my,sm,fa:[T3(g.cx,g.cy,g.lw,g.lh,0,g.rot,g.sc),T3(mx,my,g.lw,g.lh,90.5,0,sm)],ka:[T3(mx,my,B.w,B.h,-90.5,0,sk),T3(B.cx,B.cy,B.w,B.h,0,0,1)]}};
+const bRect=()=>{const r=dlg.getBoundingClientRect();return{w:r.width,h:r.height,cx:r.left+r.width/2,cy:r.top+r.height/2}};
+const flipSnd=new Audio('audio/flipcard.mp3');flipSnd.preload='auto';flipSnd.volume=.8;
+const dropSnd=new Audio('audio/carddrop.mp3');dropSnd.preload='auto';dropSnd.volume=.5;
+const playDrop=()=>{try{dropSnd.pause();dropSnd.currentTime=.6;const p=dropSnd.play();p&&p.catch(()=>{})}catch(e){}};
+const playFlip=()=>{try{flipSnd.pause();flipSnd.currentTime=.1;const p=flipSnd.play();p&&p.catch(()=>{})}catch(e){}};
+const openD=i=>{if(flipBusy||dlg.open)return;playFlip();const g=RMo?null:cardGeo(i);if(!g){flipI=-1;openD0(i);return}
+ flipBusy=true;flipI=i;dlg.classList.add('hold','snap','show');openD0(i);
+ requestAnimationFrame(()=>{const B=bRect(),x=buildFlip(g,B,g.ph);g.c.style.visibility='hidden';
+  x.F.animate([{transform:x.fa[0],opacity:g.op},{transform:x.fa[1],opacity:1}],{duration:D/2,easing:EIN,fill:'forwards'});
+  x.K.animate(x.ka.map(t=>({transform:t})),{duration:D/2,delay:D/2,easing:EOUT,fill:'both'});x.F.animate(VOUT,{duration:D/2,fill:'forwards'});x.K.animate(VIN,{duration:D/2,delay:D/2,fill:'both'});
+  const bg=flipBg.animate([{opacity:0},{opacity:1}],{duration:D*.8,easing:'ease-out',fill:'forwards'});
+  setTimeout(()=>{dlg.classList.remove('hold');requestAnimationFrame(()=>requestAnimationFrame(()=>{x.f.remove();bg.cancel();dlg.classList.remove('snap');flipBusy=false}))},D+20)})};
+const closeD=()=>{if(flipBusy||!dlg.open)return;const i=flipI,g=i>=0?cardGeo(i):null;if(i<0||!g){playDrop();if(i>=0&&cards[i])cards[i].style.visibility='';flipI=-1;closeD0();return}
+ flipBusy=true;flipI=-1;let dk=false;dropSnd.muted=true;dropSnd.play().then(()=>{if(!dk){dropSnd.pause();dropSnd.muted=false}}).catch(()=>{dropSnd.muted=false});setTimeout(()=>{dk=true;dropSnd.muted=false;playDrop()},Math.round(DC*.36+DC*.64*.8)-30);const B=bRect(),x=buildFlip(g,B,g.ph);x.F.style.transform=x.fa[1];x.K.style.transform=x.ka[1];flipBg.style.opacity=1;
+ requestAnimationFrame(()=>{dlg.classList.add('snap','hold');dlg.classList.remove('show');dlg.close();
+  const C1=Math.round(DC*.36),C2=DC-C1;x.K.animate(x.ka.slice().reverse().map(t=>({transform:t})),{duration:C1,easing:'cubic-bezier(.45,0,.85,.5)',fill:'forwards'});x.F.animate([{transform:x.fa[1],opacity:1,easing:'cubic-bezier(.2,.55,.35,1)'},{transform:T3(g.cx,g.cy-4,g.lw,g.lh,0,g.rot,g.sc*1.012),opacity:1,offset:.6,easing:'cubic-bezier(.3,0,.2,1)'},{transform:x.fa[0],opacity:g.op}],{duration:C2,delay:C1,fill:'both'});x.K.animate(VOUT,{duration:C1,fill:'forwards'});x.F.animate(VIN,{duration:C2,delay:C1,fill:'both'});
+  
+  flipBg.style.opacity='';flipBg.animate([{opacity:1},{opacity:0}],{duration:DC*.85,easing:'cubic-bezier(.4,0,.2,1)'});
+  setTimeout(()=>{g.c.style.visibility='';requestAnimationFrame(()=>{x.f.remove();dlg.classList.remove('snap','hold');flipBusy=false;lenis&&lenis.start()})},DC+30)})};
+dlg.addEventListener('wheel',e=>{if(!e.target.closest('.dl'))e.preventDefault()},{passive:false});dlg.addEventListener('touchmove',e=>{if(!e.target.closest('.dl'))e.preventDefault()},{passive:false});
 $('#dx').onclick=closeD;dlg.addEventListener('click',e=>{if(e.target===dlg)closeD()});dlg.addEventListener('cancel',e=>{e.preventDefault();closeD()});
 $('#tcards').addEventListener('click',e=>{const b=e.target.closest('button');if(b)openD(+b.dataset.i)});
 $('#topen').onclick=()=>openD(tIdx);
