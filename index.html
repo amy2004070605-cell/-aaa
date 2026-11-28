@@ -2,273 +2,600 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>拾光 </title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>拾光｜燈塔與紙電路</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;700;900&family=Noto+Sans+TC:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@300;400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#fff;--paper:#FAF7F1;--fg:#221B14;--soft:#5B5248;--line:#E7E1D6;--or:#2e928d;--or2:#4f6a74;--gr:#bb9c4c;--grt:#e5d8b6;color-scheme:light;
-box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17130F;--paper:#1F1912;--fg:#F3EEE6;--soft:#A89E90;--line:#332B22;--or:#F07A33;--or2:#FF9455;--gr:#8DBB93;--grt:#243427;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#17130F;--paper:#1F1912;--fg:#F3EEE6;--soft:#A89E90;--line:#332B22;--or:#F07A33;--or2:#FF9455;--gr:#8DBB93;--grt:#243427;color-scheme:dark}
-html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 80px);scroll-behavior:smooth}
-*{margin:0;padding:0;box-sizing:border-box}
-body{background:var(--bg);color:var(--fg);font-family:'Noto Sans TC',sans-serif;line-height:1.8;-webkit-font-smoothing:antialiased}
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
-a{color:inherit;text-decoration:none}
-h1,h2,.serif{font-family:'Noto Serif TC',serif}
-img{display:block;width:100%;height:auto;border-radius:4px}
-.wrap{max-width:1700px;margin:0 auto;padding:0 64px}
-:focus-visible{outline:2px solid var(--or);outline-offset:3px}
-[hidden]{display:none!important}
+@font-face{font-family:'GenSen Rounded TW';src:url(fonts/gensen-L.woff) format('woff');font-weight:300;font-style:normal;font-display:swap}
+@font-face{font-family:'GenSen Rounded TW';src:url(fonts/gensen-R.woff) format('woff');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'GenSen Rounded TW';src:url(fonts/gensen-M.woff) format('woff');font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:'GenSen Rounded TW';src:url(fonts/gensen-B.woff) format('woff');font-weight:700;font-style:normal;font-display:swap}
+/* VOICE: 安靜、留白、像一本手翻的航海燈表；參考 197 Historias Ilustradas 的小字、方括號導覽與編號圖說
+   IDEA: 燈表（Light List）× 紙電路卡片——一條銅箔膠帶把整個網站串成一條會亮的電路
+   PICTURE: 原有燈塔插畫、可拉開的銅箔膠帶、依真實燈質閃爍的夜海燈塔
+   COLOUR and TYPE: 白底＋海藍 #1d5fa0、淡藍 #e9f2f9、銅 #c27a4f 為點綴；夜段 #0a1a2b。源泉圓體（中文）＋Roboto Mono（英數）
+   LAYOUT: 窄欄文字、錯位圖片網格、兩段固定舞台（膠帶、燈塔斜向輪播），模擬器整段夜色 */
+:root{color-scheme:light;--bg:#fff;--ink:#0a3468;--soft:#4f6a8a;--line:#d3e4f2;--blue:#289eff;--blue2:#289eff;--aqua:#42fafe;--mint:#d6ffd1;--pale:#e3f2ff;--pale2:#f2fbff;--cu:#c27a4f;--night:#0a3468;--night2:#123f7a;--lw:#fff3c4;--lr:#ff6a5c;--lg:#79efa6;
+--mono:'Roboto Mono','GenSen Rounded TW',ui-monospace,monospace;--sans:'Roboto Mono','GenSen Rounded TW','Noto Sans TC',system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0;margin:0;padding:0}
+html{scroll-padding-top:64px}
+body{background:var(--bg);color:var(--ink);font:15px/1.9 var(--sans);letter-spacing:.02em;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--blue2);outline-offset:3px}
+.mono{font-family:var(--mono);font-size:12.5px;letter-spacing:-.02em;line-height:1.4}
+.band{padding:clamp(72px,10vw,150px) max(5vw,18px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lab{font-family:var(--mono);font-size:12.5px;letter-spacing:-.02em;color:var(--soft);display:block;margin-bottom:18px}
+h2{font-weight:400;font-size:clamp(30px,4.2vw,48px);line-height:1.2;letter-spacing:.04em;text-wrap:balance}
+h3{font-weight:500;font-size:17px;letter-spacing:.04em}
+.col{max-width:380px}
+.col p+p{margin-top:1.1em}
+.rv{opacity:0;transform:translateY(26px);transition:opacity 1s cubic-bezier(.2,.7,.2,1),transform 1s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.rv.in{opacity:1;transform:none}
 
-header{position:sticky;top:env(safe-area-inset-top,0px);z-index:11;background:var(--bg);border-bottom:1px solid var(--line)}
-header .wrap{display:flex;justify-content:space-between;align-items:center;height:72px}
-.brand{font-family:'Noto Serif TC',serif;font-weight:700;font-size:20px}
-nav{display:flex;align-items:center;gap:40px;font-size:14.5px;color:var(--soft)}
-nav a:hover{color:var(--or)}
-.btn{display:inline-block;font-size:14px;padding:10px 26px;border-radius:40px;background:var(--or);color:#fff!important;transition:background .3s}
-.btn:hover{background:var(--or2)}
-main{transition:opacity .25s}
-main.out{opacity:0}
+/* header */
+header{position:fixed;inset:0 0 auto;z-index:40;transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1),box-shadow .4s;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px max(2.2vw,16px);color:var(--ink);background:rgba(255,255,255,.94);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 1px 0 transparent;pointer-events:none}
+header.sc{box-shadow:0 1px 0 var(--line)}
+header a,header button{pointer-events:auto;text-decoration:none}
+.brand{font-family:var(--mono);font-size:12.5px;letter-spacing:-.02em}
+.brand b{font-family:var(--sans);font-weight:500;font-size:14px;margin-right:8px;letter-spacing:.1em}
+nav{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
+nav a{font-family:var(--mono);font-size:12.5px;letter-spacing:-.02em;padding:6px 0}
+nav a span{font-family:var(--sans);font-size:13px;letter-spacing:.06em}
+nav a.on span{text-decoration:underline;text-underline-offset:4px}
+body.intro header,body.intro #prog{opacity:0;transform:translateY(-14px)}
+#prog{position:fixed;transition:opacity .9s;left:0;top:0;height:2px;background:var(--blue);z-index:41;width:0}
 
-/* home */
-.hero{min-height:calc(100vh - 73px - env(safe-area-inset-top,0px));display:grid;grid-template-columns:7fr 5fr;gap:64px;align-items:end;padding:56px 0 72px}
-.hero h1{font-size:clamp(24px,11vw,36px);font-weight:900;line-height:1.05;letter-spacing:4px}
-.hero p{max-width:520px;margin:32px 0 44px;color:var(--soft);font-size:18px}
-.hero-art{position:relative;align-self:stretch;min-height:520px}
-.hero-art img{position:absolute}
-.a1{right:0;top:0;width:78%}
-.a2{left:0;bottom:0;width:48%;border:10px solid var(--bg)}
-.sec{padding:120px 0}
-.sec.alt{background:var(--paper)}
-.sec-h{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;margin-bottom:56px}
-.sec-h h2{font-size:44px}
-.sec-h p{max-width:380px;color:var(--soft);font-size:15.5px}
-.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:48px 28px}
-.card .ph{overflow:hidden;border-radius:4px;aspect-ratio:4/5;background:var(--line)}
-.card .ph img{height:100%;object-fit:cover;border-radius:0;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
-.card:hover .ph img{transform:scale(1.05)}
-.cap{display:grid;grid-template-columns:44px 1fr auto;align-items:baseline;padding-top:16px;margin-top:0}
-.cap span{font-size:13px;color:var(--soft)}
-.cap b{font-family:'Noto Serif TC',serif;font-size:21px;transition:color .3s}
-.cap em{font-style:normal;font-size:13px;color:var(--gr)}
-.card:hover b{color:var(--or)}
-.feat{display:grid;grid-template-columns:repeat(3,1fr);gap:56px 40px}
-.feat .ph{aspect-ratio:4/3;position:relative;overflow:hidden;border-radius:4px}
-.feat .ph img{height:100%;object-fit:cover;border-radius:0;transition:transform .6s}
-.feat a:hover .ph img{transform:scale(1.05)}
-.pill{position:absolute;top:16px;left:16px;background:var(--bg);color:var(--gr);font-size:12.5px;padding:5px 14px;border-radius:20px;font-weight:500}
-.feat h3{font-family:'Noto Serif TC',serif;font-size:22px;margin:20px 0 6px}
-.feat p{color:var(--soft);font-size:14.5px;max-width:40ch}
-.feat small{display:block;margin-top:12px;color:var(--gr);font-size:13px}
-.contact{padding-top:120px;padding-bottom:120px;display:flex;justify-content:space-between;align-items:center;gap:40px;flex-wrap:wrap}
-.contact h2{font-size:clamp(34px,4vw,60px);max-width:14ch}
-.contact .btn{font-size:16px;padding:16px 40px}
-.mail{margin-top:18px;color:var(--soft);font-size:15px}
-
-/* detail */
-.head{padding:88px 0 72px}
-.tag{display:inline-block;background:var(--grt);color:var(--gr);font-size:13px;padding:5px 16px;border-radius:20px;margin-bottom:28px;font-weight:500}
-h1.t{font-size:clamp(48px,6.4vw,104px);font-weight:900;line-height:1.15;letter-spacing:2px}
-.cols{display:grid;grid-template-columns:minmax(340px,5fr) 7fr;gap:96px;align-items:start;padding-bottom:110px}
-.story{position:sticky;top:calc(env(safe-area-inset-top,0px) + 100px)}
-.story-bar{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:28px}
-.story-bar h2{font-size:18px}
-.sz button{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:none;color:var(--fg);font-size:16px;cursor:pointer;margin-left:6px;transition:border-color .2s,color .2s}
-.sz button:hover{border-color:var(--or);color:var(--or)}
-.sz button:disabled{opacity:.3;cursor:default}
-#text p{margin-bottom:1.2em}
-.credit{margin-top:36px;padding-top:18px;border-top:1px solid var(--line);font-size:14px;color:var(--soft)}
-.credit b{display:block;color:var(--fg);font-family:'Noto Serif TC',serif;font-size:17px;font-weight:500;line-height:1.9;margin-top:6px}
-.imgs{display:flex;flex-direction:column;gap:160px;padding-bottom:10vh}
-.pg{position:relative;border-radius:3px 12px 12px 3px;overflow:hidden;background:var(--paper);box-shadow:inset 10px 0 14px -10px rgba(0,0,0,.35),0 24px 48px -24px rgba(0,0,0,.4)}
-.rv{position:relative;overflow:hidden;visibility:hidden}
-.rv.go{visibility:visible}
-.rv:not(.pg):not(li){width:fit-content;max-width:100%}
-.rv-in{display:block}
-.rv>*{opacity:0}
-.rv.pg{--blk:var(--or)}
-.rv::after{content:"";position:absolute;inset:0;z-index:3;background:var(--blk,currentColor);transform:translateX(-101%);pointer-events:none}
-.rv.go::after{animation:rvWipe 1.1s cubic-bezier(.7,0,.25,1) both;animation-delay:var(--d,0s)}
-.rv.go>*{animation:rvIn 0s linear both;animation-delay:calc(var(--d,0s) + .55s)}
-@keyframes rvWipe{0%{transform:translateX(-101%)}50%{transform:translateX(0)}100%{transform:translateX(101%)}}
-@keyframes rvIn{to{opacity:1}}
-@media (prefers-reduced-motion:reduce){.rv{visibility:visible!important}.rv>*{opacity:1!important;animation:none!important}.rv::after{display:none!important}}
-.pg img{height:auto;border-radius:0}
-.pg span{position:absolute;right:18px;bottom:16px;background:var(--bg);color:var(--soft);font-size:12.5px;padding:3px 12px;border-radius:20px}
-dl{display:grid;grid-template-columns:repeat(3,1fr);gap:0 48px;padding-bottom:120px}
-dl div{border-top:1px solid var(--line);padding:18px 0 26px}
-dt{font-size:13px;color:var(--soft)}
-dd{font-family:'Noto Serif TC',serif;font-size:18px;font-weight:700;line-height:1.7}
-.ext{color:var(--or);border-bottom:1px solid currentColor}
-.all{background:var(--paper);padding:100px 0 120px}
-.all h2{font-size:40px;margin-bottom:48px}
-ol{list-style:none;columns:2;column-gap:72px}
-ol li{break-inside:avoid}
-ol a{display:grid;grid-template-columns:56px 1fr auto;align-items:center;padding:20px 0;border-top:1px solid var(--line);font-family:'Noto Serif TC',serif;font-size:24px;font-weight:700;transition:padding .3s,color .3s}
-ol a span{font-family:'Noto Sans TC',sans-serif;font-size:14px;font-weight:400;color:var(--soft)}
-ol a em{font-style:normal;font-family:'Noto Sans TC',sans-serif;font-size:13px;font-weight:400;color:var(--gr)}
-ol a:hover{padding-left:14px;color:var(--or)}
-ol a.on{color:var(--or)}
-ol a.on span::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--or);margin-right:8px}
-#peek{position:fixed;z-index:20;width:240px;height:300px;border-radius:4px;background-size:cover;pointer-events:none;opacity:0;transition:opacity .2s;left:0;top:0}
-footer{padding:36px 0;font-size:13px;color:var(--soft);text-align:center;border-top:1px solid var(--line)}
-
-#totop{position:fixed;right:max(28px,env(safe-area-inset-right,0px));bottom:calc(28px + env(safe-area-inset-bottom,0px));z-index:50;width:48px;height:48px;border:0;border-radius:0;background:var(--or);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;opacity:0;visibility:hidden;transform:translateY(12px);transition:opacity .3s,transform .3s,visibility .3s,background .3s}
-#totop.show{opacity:1;visibility:visible;transform:none}
-#totop:hover{background:var(--or2)}
 /* intro */
-#intro{position:fixed;inset:0;z-index:100;background:#1d2b30;perspective:2400px;overflow:hidden;transition:opacity .9s ease,visibility .9s}
-#intro.done{opacity:0;visibility:hidden;pointer-events:none}
-.inside{position:absolute;inset:0;background:#e9e0cc;display:grid;grid-template-columns:repeat(12,1fr);grid-template-rows:repeat(6,1fr);gap:14px;padding:6vh 4vw;transform:scale(1.1);transition:transform 2.6s cubic-bezier(.2,.7,.2,1)}
-#intro.open .inside{transform:scale(1)}
-.inside figure{position:relative;overflow:hidden;border-radius:2px;background:#cfc6b0}
-.inside img{width:100%;height:100%;object-fit:cover;border-radius:0}
-.inside figcaption{position:absolute;left:12px;bottom:8px;color:#fff;font-size:13px;letter-spacing:2px;text-shadow:0 1px 6px rgba(0,0,0,.5)}
-.half{position:absolute;top:0;bottom:0;width:50%;overflow:hidden;background:#efe6d2;transition:transform 1.6s cubic-bezier(.65,0,.25,1);animation:rise 1s cubic-bezier(.2,.7,.2,1) backwards}
-.half::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,0),rgba(0,0,0,.28));opacity:0;transition:opacity 1.6s}
-.half.l{left:0;transform-origin:0 50%;box-shadow:inset -18px 0 26px -20px rgba(0,0,0,.4)}
-.half.r{right:0;transform-origin:100% 50%;box-shadow:inset 18px 0 26px -20px rgba(0,0,0,.4)}
-.half.r::after{transform:scaleX(-1)}
-#intro.open .half.l{transform:rotateY(-106deg)}
-#intro.open .half.r{transform:rotateY(106deg)}
-#intro.open .half::after{opacity:1}
-@keyframes rise{from{opacity:0;transform:translateY(36px) scale(.97)}}
-.sheet{position:absolute;top:0;left:0;width:100vw;height:100%;padding:5vh 5vw;color:#1d2b30;font-family:'Noto Serif TC',serif;background-image:radial-gradient(rgba(29,43,48,.07) 1px,transparent 1px);background-size:6px 6px}
-.half.r .sheet{left:-50vw}
-.np-top{display:flex;justify-content:space-between;font-size:max(13px,1vw);border-bottom:1px solid #1d2b30;padding-bottom:1vh}
-.np-mast{font-size:clamp(70px,16vw,300px);font-weight:900;line-height:1.1;text-align:center;letter-spacing:.04em;margin-top:2vh}
-.np-rule{border-top:5px double #1d2b30;margin:1vh 0 3vh}
-.np-head{font-size:clamp(28px,4.6vw,90px);font-weight:900;line-height:1.3;text-align:center}
-.np-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:3vw;margin-top:5vh}
-.np-cols i{display:block;height:18vh;background:repeating-linear-gradient(rgba(29,43,48,.38) 0 2px,transparent 2px 14px)}
-#skip{position:absolute;right:28px;bottom:24px;z-index:5;background:rgba(29,43,48,.85);color:#fff;border:0;border-radius:30px;padding:8px 22px;font-size:13px;cursor:pointer}
-@media (max-width:1100px){.wrap{padding:0 24px}nav a:not(.btn){display:none}.hero,.cols{grid-template-columns:1fr;gap:48px}.hero-art{min-height:380px}.story{position:static}.cards{grid-template-columns:repeat(2,1fr)}.feat{grid-template-columns:1fr 1fr}dl{grid-template-columns:1fr 1fr}ol{columns:1}}
-@media (max-width:640px){.cards,.feat{grid-template-columns:1fr}.sec-h{flex-direction:column;align-items:flex-start}}
-@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+#intro{position:fixed;inset:0;z-index:100;overflow:hidden;transition:opacity .5s ease,visibility .5s}
+#intro.done{opacity:0;visibility:hidden}
+#intro{background:#0a3468}
+#intro::before{content:"";position:absolute;inset:0;opacity:.22;mix-blend-mode:soft-light;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012' numOctaves='4' seed='7'/%3E%3CfeDiffuseLighting lighting-color='%23fff' surfaceScale='3'%3E%3CfeDistantLight azimuth='45' elevation='55'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23n)'/%3E%3C/svg%3E");background-size:600px}
+.badge{position:absolute;left:50%;top:46%;z-index:5;display:flex;align-items:center;gap:16px;padding:34px 64px;background:#fff;color:var(--blue);border:5px solid #ebebeb;border-radius:999px;box-shadow:none;transform:translate(-50%,-50%) rotate(-5deg) scale(.7);clip-path:inset(-10px 100% -10px -10px round 999px);animation:bIn .75s .45s cubic-bezier(.3,1.5,.5,1) forwards,bOut .5s 2.35s cubic-bezier(.6,0,.8,.3) forwards}
+@keyframes bIn{to{clip-path:inset(-10px -10px -10px -10px round 999px);transform:translate(-50%,-50%) rotate(-5deg) scale(1)}}
+@keyframes bOut{to{transform:translate(-50%,-50%) rotate(4deg) scale(0)}}
+.badge svg{height:84px;width:auto}
+.badge .lp{fill:#ffd35a;animation:bl 1.6s .9s steps(1) infinite}
+@keyframes bl{0%{opacity:1}12%{opacity:.15}25%{opacity:1}37%,100%{opacity:.15}}
+.badge b{display:block;font-weight:700;font-size:clamp(48px,7.5vw,92px);line-height:1;letter-spacing:.12em}
+.badge small{display:block;font-family:var(--mono);font-size:12px;letter-spacing:.04em;color:var(--soft);margin-top:10px}
+.rings i{position:absolute;left:50%;top:118%;width:300vmax;height:300vmax;margin:-150vmax 0 0 -150vmax;border-radius:50%;transform:scale(0);animation:ring 1.25s cubic-bezier(.75,0,.2,1) forwards;animation-delay:calc(1.95s + var(--k) * .085s)}
+@keyframes ring{to{transform:scale(1)}}
+.logo{display:inline-block;background:currentColor;-webkit-mask:url(img/logo.png) center/contain no-repeat;mask:url(img/logo.png) center/contain no-repeat;aspect-ratio:1525/460;vertical-align:middle}
+.logo.en{-webkit-mask-image:url(img/logo-en.png);mask-image:url(img/logo-en.png);aspect-ratio:1525/687}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.h-title h1 .logo{width:clamp(280px,40vw,560px)}
+.h-title h1{position:relative;display:inline-block;line-height:0}
+.h-title h1::after{content:"";position:absolute;inset:-2px -4px;background:var(--blue);transform:scaleX(0);transform-origin:0 50%;pointer-events:none}
+html.pre .h-title h1 .logo,html:not(.pop) .h-title h1 .logo{opacity:0}
+html.pop .h-title h1::after{animation:blk 1.2s cubic-bezier(.7,0,.25,1) .1s both}
+html.pop .h-title h1 .logo{animation:shw 0s linear .7s both}
+@keyframes blk{0%{transform:scaleX(0);transform-origin:0 50%}50%{transform:scaleX(1);transform-origin:0 50%}50.01%{transform:scaleX(1);transform-origin:100% 50%}100%{transform:scaleX(0);transform-origin:100% 50%}}
+@keyframes shw{from{opacity:0}to{opacity:1}}
+@keyframes pop{from{transform:translateY(55%) scale(.4) rotate(-8deg);opacity:0}}
+#skip{position:absolute;right:24px;bottom:22px;z-index:3;color:#a9c8ea;font-family:var(--mono);font-size:12.5px;padding:10px}
+
+/* hero */
+.hero{min-height:100vh;padding:96px max(5vw,18px) 56px;display:grid;place-items:center}
+.hero figure{position:relative}
+.hero figcaption,.cap{font-family:var(--mono);font-size:12.5px;letter-spacing:-.02em;color:var(--soft);margin-bottom:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hero figure img{width:100%;height:clamp(150px,22vh,240px);object-fit:contain;object-position:left bottom;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.hero figure:hover img{transform:translateY(-6px)}
+.h-title{max-width:560px}
+.h-title h1{font-size:0;line-height:0;color:var(--blue)}
+.h-title .sub{font-size:16px;margin:22px 0 14px;letter-spacing:.08em}
+.h-title .col{color:var(--soft)}
+.go{display:inline-block;margin-top:22px;font-family:var(--mono);font-size:12.5px;text-decoration:none;color:var(--ink);padding:8px 0}
+.go:hover{color:var(--blue)}
+
+/* tape */
+#tape{height:330vh;background:var(--pale)}
+.stage{position:sticky;top:0;height:100vh;overflow:hidden}
+#tape{--W:clamp(240px,min(34vw,52vh),520px)}
+.roll{position:absolute;z-index:2;left:calc(50% - var(--W) * .5227);top:8vh;width:var(--W)}
+.roll svg{width:100%;height:auto;overflow:visible;filter:drop-shadow(0 18px 22px rgba(20,33,43,.18))}
+#strip{position:absolute;z-index:0;left:calc(50% - var(--W) * .25);top:calc(8vh + var(--W) * .4545);width:calc(var(--W) * .5);height:0;background:linear-gradient(180deg,#7d4428,#b06a43 8%,#e3a77c 20%,#f8d8bb 32%,#d99a70 46%,#b06a43 60%,#d08a5f 74%,#f0c39f 86%,#a8653f);box-shadow:4px 6px 14px rgba(110,60,30,.18)}
+#strip::after{content:"";position:absolute;left:0;right:0;bottom:-12px;height:14px;background:linear-gradient(#fff,#e9e2da);clip-path:polygon(0 0,100% 0,92% 100%,6% 80%)}
+#led{position:absolute;left:50%;bottom:30px;width:34px;height:20px;margin-left:-17px;background:#f3f0e8;border:1px solid #bfb6a9;border-radius:2px;opacity:0;transition:opacity .4s}
+#led::before{content:"";position:absolute;inset:3px 6px;background:#fffbe6;border-radius:2px}
+#led.on{opacity:1}
+#led.lit::after{content:"";position:absolute;left:50%;top:50%;width:340px;height:340px;margin:-170px 0 0 -170px;border-radius:50%;background:radial-gradient(#fffbe8,rgba(255,214,102,.75) 14%,rgba(255,200,90,.28) 36%,transparent 66%);animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(.82);opacity:.75}}
+.panes{position:absolute;left:max(5vw,18px);right:max(5vw,18px);top:50%;transform:translateY(-50%);z-index:3}
+.pane{position:absolute;right:0;background:#fff;padding:34px 36px;box-shadow:0 18px 40px -24px rgba(10,52,104,.35);width:min(360px,calc(50% - var(--W) * .5 - 4vw));top:50%;transform:translateY(-40%);opacity:0;transition:opacity .7s,transform .9s cubic-bezier(.2,.7,.2,1);pointer-events:none}
+.pane.on{opacity:1;transform:translateY(-50%)}
+.pane:nth-child(even){right:auto;left:0}
+.pane h2{margin-bottom:22px}
+.pane p{color:#33434f}
+.tick{position:absolute;right:max(6vw,18px);bottom:28px}
+
+/* idea */
+.idea{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:40px 2vw}
+.idea .a{grid-column:1/span 5}.idea .b{grid-column:7/span 3}.idea .c{grid-column:10/span 3}
+.idea blockquote{font-size:20px;line-height:1.7;font-weight:300;color:var(--ink);margin:16px 0 22px;letter-spacing:.06em}
+.pillars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2vw;margin-top:90px;border-top:1px solid var(--line)}
+.pillars div{padding-top:22px}
+.pillars p{color:var(--soft);margin-top:8px}
+
+/* 燈質 */
+#chars{background:var(--pale)}
+.read{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:6vw;align-items:start;margin-bottom:90px}
+.code{display:flex;flex-wrap:wrap;gap:4px 0;font-family:var(--mono);font-size:clamp(34px,5vw,64px);letter-spacing:-.03em;line-height:1.1;margin:8px 0 24px;color:var(--blue)}
+.code span{padding:0 .08em;border-bottom:2px solid transparent;cursor:default;transition:border-color .3s,color .3s}
+.code span.hi{border-color:var(--cu);color:var(--ink)}
+.parts{display:grid;gap:0}
+.parts div{display:grid;grid-template-columns:120px 1fr;gap:12px;padding:12px 0;border-top:1px solid #cfdde8;cursor:default}
+.parts div:hover{background:rgba(255,255,255,.5)}
+.parts b{font-family:var(--mono);font-weight:500;font-size:14px;color:var(--blue)}
+.types{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:48px 2.4vw}
+.type .top{display:flex;justify-content:space-between;align-items:baseline;gap:10px;border-top:1px solid #cfdde8;padding-top:14px}
+.type .top .mono{color:var(--blue)}
+.type p{color:var(--soft);font-size:14px;line-height:1.8;margin:8px 0 14px}
+.type .ex{font-family:var(--mono);font-size:12px;color:var(--soft);margin-top:10px;letter-spacing:-.02em}
+.night-strip{display:flex;align-items:center;gap:12px;background:var(--night);border-radius:3px;padding:10px 12px}
+.bulb{flex:none;width:14px;height:14px;border-radius:50%;background:#1d4a85;transition:background .06s,box-shadow .06s}
+.bar{position:relative;flex:1;height:10px;display:flex;background:#0e2f5c;border-radius:2px;overflow:hidden}
+.bar i{display:block;height:100%}
+.bar .ph{position:absolute;top:-3px;bottom:-3px;width:2px;margin-left:-1px;background:#fff;opacity:.8}
+.bar .ph.dk{background:#0a3468;opacity:1}
+.tl .bar .ph{width:3px;margin-left:-1.5px}
+.notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2.4vw;margin-top:100px}
+.notes p{color:var(--soft);font-size:14px;margin-top:8px}
+.src{display:grid;grid-template-columns:150px 1fr;gap:28px;align-items:end;margin-top:100px;max-width:640px}
+.src img{box-shadow:0 14px 30px -12px rgba(20,33,43,.35)}
+.src p{color:var(--soft);font-size:13.5px}
+
+/* 紙電路 */
+.pc{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:5vw;align-items:center}
+.card{position:relative;z-index:31;background:var(--pale);border:1px solid var(--line);border-radius:4px;padding:18px}
+.card svg{width:100%;height:auto;display:block}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+.btn{font-family:var(--mono);font-size:12.5px;letter-spacing:-.02em;border:1px solid var(--ink);border-radius:30px;padding:10px 18px;min-height:44px;transition:background .3s,color .3s}
+.btn:hover,.btn[aria-pressed=true]{background:var(--ink);color:#fff}
+select{font:inherit;font-size:16px;border:1px solid var(--line);border-radius:30px;padding:9px 14px;background:#fff;min-height:44px}
+.mats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2.4vw;margin:110px 0 90px}
+.mats svg{height:86px;width:auto;margin-bottom:16px}
+.mats p{color:var(--soft);font-size:14px;margin-top:6px}
+.pros{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.pros span{font-size:13.5px;border:1px solid var(--line);border-radius:30px;padding:6px 14px;background:#fff}
+.steps{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 2.4vw;counter-reset:s}
+.steps li{counter-increment:s;border-top:1px solid var(--line);padding-top:14px;color:var(--soft);font-size:14px}
+.steps li::before{content:counter(s) ".";display:block;font-family:var(--mono);font-size:12.5px;color:var(--cu);margin-bottom:6px}
+.steps b{display:block;color:var(--ink);font-weight:500;font-size:15px;margin-bottom:4px}
+pre{font-family:var(--mono);font-size:12.5px;line-height:1.6;background:var(--night);color:#d6ffd1;border-radius:4px;padding:18px 20px;overflow-x:auto;margin-top:12px}
+
+/* 燈塔輪播 */
+#towers{height:640vh;background:var(--pale)}
+#towers .stage{background:var(--pale)}
+.tcard{position:absolute;left:50%;top:52%;backface-visibility:hidden;width:clamp(220px,min(30vw,56vh),420px);will-change:transform,opacity}
+.tcard button{display:block;width:100%;text-align:left}
+.tcard .ph{position:relative;aspect-ratio:1/1;display:flex;align-items:flex-end;justify-content:center;padding:26px 20px 18px}
+.tcard .ph::before{content:"";position:absolute;inset:0;background:#fff;border-radius:3px;box-shadow:0 26px 50px -22px rgba(20,60,100,.28)}
+.tcard img{position:relative;max-height:100%;width:auto;max-width:100%;object-fit:contain;filter:drop-shadow(0 24px 30px rgba(20,60,100,.16))}
+.tcard .cap{margin:12px 0 0;color:var(--ink)}
+.tinfo{position:absolute;left:max(2.2vw,16px);top:190px;max-width:min(340px,80vw);z-index:5}
+.tinfo h2{font-size:clamp(28px,3.6vw,42px);margin:6px 0 4px}
+.tinfo p{color:var(--soft)}
+.tnav{position:absolute;right:max(2.2vw,16px);bottom:34px;display:flex;gap:8px;z-index:5;align-items:center}
+.tnav .mono{margin-right:10px}
+.thead{position:absolute;left:max(2.2vw,16px);top:84px;z-index:5}
+.tbar{position:absolute;left:0;bottom:0;height:2px;background:var(--blue);width:0}
+
+/* 模擬器 */
+#sim{background:var(--night);color:#e7eef4}
+#sim .lab,#sim .soft{color:#a9c8ea}
+.simg{margin-top:46px}
+.simsel{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.simsel select{background:var(--night2);color:#e7eef4;border-color:#2a64a8}
+.list{display:flex;flex-direction:column;gap:2px;max-height:560px;overflow:auto;padding-right:6px}
+.list h4{font-family:var(--mono);font-weight:400;font-size:12px;color:#86a9d1;margin:14px 0 6px}
+.list button{display:flex;justify-content:space-between;gap:8px;text-align:left;padding:9px 12px;border-radius:3px;font-size:14px;transition:background .25s}
+.list button small{font-family:var(--mono);font-size:11.5px;color:#86a9d1}
+.list button:hover{background:var(--night2)}
+.list button[aria-pressed=true]{background:#e7eef4;color:var(--night)}
+.list button[aria-pressed=true] small{color:var(--blue)}
+.scene{position:relative;border-radius:4px;overflow:hidden;background:#061f40}
+.scene svg{display:block;width:100%;height:auto}
+.readout{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2vw;margin-top:22px}
+.readout div{border-top:1px solid #1d4f8f;padding-top:10px}
+.readout dt{font-size:12.5px;color:#a9c8ea}
+.readout dd{font-family:var(--mono);font-size:16px;margin-top:2px}
+.tl{margin-top:22px}
+.tl .bar{height:16px}
+.tl .ticks{display:flex;justify-content:space-between;font-family:var(--mono);font-size:11.5px;color:#86a9d1;margin-top:6px}
+#est{font-size:13px;color:#a9c8ea;margin-top:10px;min-height:1.5em}
+.game{margin-top:70px;border-top:1px solid #1d4f8f;padding-top:30px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:4vw}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:16px}
+.opts button{border:1px solid #2a64a8;border-radius:3px;padding:12px;min-height:44px;text-align:left;transition:background .25s,border-color .25s}
+.opts button:hover{border-color:#8fb4d4}
+.opts button.ok{background:#1f6b4c;border-color:#2c9b6c}
+.opts button.no{background:#6a2a2a;border-color:#9b3c3c}
+#sim .btn{border-color:#e7eef4}
+#sim .btn:hover{background:#e7eef4;color:var(--night)}
+#gmsg{margin-top:12px;min-height:1.9em}
+
+/* dialog */
+dialog{border:0;padding:0;width:min(1100px,94vw);max-height:90vh;margin:auto;background:#fff;color:var(--ink);border-radius:4px;overflow:hidden;opacity:0;transform:translateY(24px);transition:opacity .45s,transform .6s cubic-bezier(.2,.7,.2,1)}
+dialog[open].show{opacity:1;transform:none}
+dialog::backdrop{background:rgba(10,26,43,.55);backdrop-filter:blur(3px)}
+.dl{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);height:90vh;overflow-y:auto;overscroll-behavior:contain;scroll-behavior:smooth}
+.dpics{position:sticky;top:0;height:90vh;background:var(--pale);overflow:hidden}
+.dpics img{position:absolute;inset:24px;width:calc(100% - 48px);height:calc(100% - 48px);object-fit:contain;opacity:0;transform:scale(.96);transition:opacity .7s,transform .9s cubic-bezier(.2,.7,.2,1)}
+.dpics img.on{opacity:1;transform:none}
+.dpics .cnt{position:absolute;left:24px;bottom:18px;font-family:var(--mono);font-size:12px;color:var(--soft)}
+.dsec{min-height:62vh;padding-bottom:8vh}
+.dsec:first-child{min-height:calc(90vh - 76px);display:flex;flex-direction:column;justify-content:center}
+.dsec:last-child{min-height:0;padding-bottom:40px}
+.dr{opacity:0;transform:translateY(30px);transition:opacity .8s,transform .9s cubic-bezier(.2,.7,.2,1)}
+.dr.in{opacity:1;transform:none}
+.dhint{margin-top:34px;font-family:var(--mono);font-size:12.5px;color:var(--soft);animation:bob 1.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(5px)}}
+.dtxt{padding:38px 40px 0}
+.dtxt h2{margin:4px 0 12px}
+.dtxt blockquote{color:var(--ink);font-weight:300;font-size:17px;margin-bottom:18px}
+.dtxt p{color:#33434f;margin-bottom:.8em}
+.dtxt dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px;margin:22px 0}
+.dtxt dl div{border-top:1px solid var(--line);padding:9px 0}
+.dtxt dt{font-size:12.5px;color:var(--soft)}
+.dtxt dd{font-size:14px}
+.dtxt dd.m{font-family:var(--mono)}
+.x{position:absolute;right:14px;top:10px;font-family:var(--mono);font-size:12.5px;padding:10px;z-index:2}
+
+/* contact + footer */
+.contact{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap}
+footer{padding:28px max(2.2vw,16px);border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;color:var(--soft)}
+
+@media(max-width:900px){
+ nav{display:none}
+ .hero{grid-template-columns:repeat(6,minmax(0,1fr))}
+ .h-title{grid-column:1/-1!important;grid-row:auto!important;order:-1;margin-bottom:24px}
+ .tinfo{top:auto;bottom:86px}.tcard{top:42%;width:min(72vw,44vh)}.thead{top:70px}
+ .hero figure{grid-column:span 3!important;grid-row:auto!important}
+ .idea .a,.idea .b,.idea .c{grid-column:1/-1}
+ .read,.pc,.game,.simg,.dl{grid-template-columns:1fr}
+ .mats,.steps,.notes,.pillars{grid-template-columns:1fr 1fr}
+ .list{flex-direction:row;flex-wrap:wrap;max-height:none}
+ .list h4{width:100%}
+ .readout{grid-template-columns:1fr 1fr}
+ .pane:nth-child(even){right:auto;left:0}
+ #tape{--W:clamp(200px,26vw,300px)}
+ .pane{padding:22px 22px;width:min(360px,calc(50% - var(--W) * .5 - 2vw))}
+ .dpics{height:42vh;z-index:1}
+}
+@media(max-width:600px){
+ #tape{--W:170px}
+ .panes{top:auto;bottom:22px;transform:none;left:14px;right:14px;height:44vh}
+ .pane,.pane:nth-child(even){left:0;right:0;width:auto;top:auto;bottom:0;transform:translateY(12px);background:#fff;padding:20px 20px;border-radius:0}
+ .pane.on{transform:none}
+ .pane h2{font-size:24px}.pane p{font-size:14px}
+ .mats,.steps,.notes,.pillars,.opts{grid-template-columns:1fr}
+ .src{grid-template-columns:100px 1fr}
+ .dtxt{padding:28px 20px}.dtxt dl{grid-template-columns:1fr}
+ .parts div{grid-template-columns:90px 1fr}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.rv{opacity:1;transform:none}}
 </style>
 </head>
 <body>
-<div id="intro" aria-hidden="true"></div>
-<header><div class="wrap"><a class="brand" href="#top">拾光</a>
-<nav><a href="#groups">燈塔內容</a><a href="#featured">創作理念</a><a class="btn" id="cta" href="#contact">聯絡資訊</a></nav></div></header>
-
-<main id="main">
-<div id="home">
-  <div class="wrap" id="top">
-    <section class="hero">
-      <div>
-        <h1>拾光<br>拾起韶華：<br>在紙層與頻率間，重繪島嶼的百年光芒</h1>
-        <p>了解燈塔的故事與人文歷史 學習電路與手作、拼貼的樂趣</p>
-        <a class="btn" style="padding:16px 40px;font-size:16px" href="#groups">瀏覽所有設計</a>
-      </div>
-      <div class="hero-art" id="heroart"></div>
-    </section>
-  </div>
-  <section class="sec alt" id="groups"><div class="wrap">
-    <div class="sec-h"><h2>所有燈塔</h2><p>從淡水到三貂角 </p></div>
-    <div class="cards" id="cards"></div>
-  </div></section>
-  <section class="sec" id="featured"><div class="wrap">
-    <div class="sec-h"><h2>特色項目</h2><p>六座最具代表性的燈塔，從極北到極東。</p></div>
-    <div class="feat" id="feat"></div>
-  </div></section>
-  <section class="alt" style="background:var(--paper)"><div class="wrap contact" id="contact">
-    <div><h2>與我們合作或看更完整的作品</h2><p class="mail">hello@shiguang-studio.com　@shiguang.studio</p></div>
-    <a class="btn" href="mailto:hello@shiguang-studio.com">聯絡資訊</a>
-  </div></section>
+<div id="prog"></div>
+<div id="intro" aria-hidden="true">
+  <div class="badge"><svg viewBox="0 0 40 80"><path d="M13 78 L16 30 H24 L27 78 Z" fill="#0a3468"/><path d="M10 30 H30 V27 H10Z M14 27 V17 H26 V27" fill="#0a3468"/><path d="M14 17 Q20 9 26 17Z" fill="#0a3468"/><rect class="lp" x="16" y="19" width="8" height="7"/><path d="M15 48h10M14 62h12" stroke="#fff" stroke-width="2.2"/></svg><div><i class="logo" style="width:clamp(170px,22vw,280px);color:var(--blue)"></i><small>Pick up the light · 燈塔 × 紙電路</small></div></div>
+  <div class="rings"><i style="--k:0;background:#289eff"></i><i style="--k:1;background:#42fafe"></i><i style="--k:2;background:#d6ffd1"></i><i style="--k:3;background:#ffffff"></i></div>
+  <button id="skip" style="right:auto;left:24px;z-index:9;color:#d6ffd1">[ 略過 ]</button>
 </div>
 
-<div id="detail" hidden>
-  <div class="wrap">
-    <div class="head"><span class="tag" id="tag"></span><h1 class="t" id="title"></h1></div>
-    <div class="cols">
-      <aside class="story">
-        <div class="story-bar"><h2>介紹</h2><div class="sz"><button id="dn" aria-label="縮小字級">−</button><button id="up" aria-label="放大字級">+</button></div></div>
-        <div id="text"></div>
-        <div class="credit">海洋文學<b id="by"></b></div>
-      </aside>
-      <div class="imgs" id="imgs"></div>
+<header>
+  <a class="brand" href="#top" aria-label="拾光"><i class="logo" style="height:18px"></i></a>
+  <nav id="nav">
+    <a href="#idea">[ <span>理念</span> ]</a><a href="#paper">[ <span>紙電路</span> ]</a><a href="#towers">[ <span>燈塔</span> ]</a><a href="#sim">[ <span>模擬器</span> ]</a>
+  </nav>
+  <a class="brand" href="#contact">關於專題</a>
+</header>
+
+<main id="top">
+<section class="hero" id="hero"></section>
+
+<section id="tape" aria-label="專題動機">
+  <div class="stage">
+    <div class="roll"><svg viewBox="0 0 220 200" aria-hidden="true">
+      <defs>
+        <linearGradient id="cyl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a4c2e"/><stop offset=".25" stop-color="#e3a77c"/><stop offset=".42" stop-color="#f8d8bb"/><stop offset=".6" stop-color="#cf895d"/><stop offset="1" stop-color="#7d4428"/></linearGradient>
+        <radialGradient id="face" cx=".45" cy=".4"><stop offset="0" stop-color="#d9946a"/><stop offset="1" stop-color="#9a5634"/></radialGradient>
+      </defs>
+      <path d="M60 28 H170 A26 72 0 0 1 170 172 H60 Z" fill="url(#cyl)"/>
+      <ellipse cx="60" cy="100" rx="26" ry="72" fill="url(#face)"/>
+      <g id="rings" fill="none" stroke="#f3c7a6" stroke-opacity=".55" stroke-width=".8" stroke-dasharray="14 9">
+        <ellipse cx="60" cy="100" rx="23" ry="64"/><ellipse cx="60" cy="100" rx="20" ry="56"/><ellipse cx="60" cy="100" rx="17.5" ry="49"/>
+      </g>
+      <ellipse cx="60" cy="100" rx="15" ry="42" fill="#fbfaf7" stroke="#d8d2c8"/>
+      <ellipse cx="60" cy="100" rx="10" ry="30" fill="var(--pale2)" stroke="#cfc7bb"/>
+    </svg></div>
+    <div id="strip"><div id="led"></div></div>
+    <div class="panes">
+      <div class="pane"><span class="lab">專題動機</span><h2>燈亮了，然後呢？</h2><p>傳統電路教學常止步於讓燈泡發亮：接上電池、燈亮了，課也就結束了。我們想再往前問一步——那盞光是為了誰而亮？它想說什麼？</p></div>
+      <div class="pane"><span class="lab">專題理念</span><h2>燈塔，是最溫柔的電路</h2><p>每一座燈塔都有自己的明暗節奏，在黑夜裡告訴船隻「我在這裡，我是誰」。拾光把傳統航海導航技術（燈塔）與現代創客工藝（紙電路）結合，讓生硬的電路學變得有溫度、有故事。</p></div>
+      <div class="pane"><span class="lab">怎麼做</span><h2>一條銅箔膠帶，<br>拉出一條光</h2><p>銅箔膠帶、鈕扣電池、貼片 LED，在一張紙上就能接成會發光的線路。我們依《中華民國燈表》記載的真實燈質，讓每一座紙燈塔照著自己的節奏閃爍。</p></div>
+      <div class="pane"><span class="lab">電路接通</span><h2>拾起韶華</h2><p>「拾光」取自「拾起韶華」：在紙層與頻率之間，重繪島嶼的百年光芒。往下捲動，從讀懂燈質開始。</p></div>
     </div>
-    <dl id="meta"></dl>
+    <span class="tick mono soft" id="tick">拉開膠帶 ↓</span>
   </div>
-  <section class="all"><div class="wrap"><h2>北海岸燈塔</h2><ol id="list"></ol></div></section>
-</div>
+</section>
+
+<section class="band" id="idea"><div class="wrap">
+  <div class="idea">
+    <div class="a rv"><span class="lab">理念</span><h2>把光裁成紙，<br>把頻率縫進電路</h2></div>
+    <div class="b rv" style="--d:.1s"><span class="lab">設計理念</span><blockquote>「把光裁成紙，把頻率縫進電路，讓百年的光芒重新亮起來。」</blockquote><div class="col"><p>用紙層拼貼重現燈塔的外型與歷史，再以電路讓它們依真實燈質閃爍。每座燈塔的閃光週期，就是作品裡的「頻率」。</p></div></div>
+    <div class="c rv" style="--d:.2s"><span class="lab">田野調查</span><blockquote>「走過的每一段海岸線，都是一頁沒有標點的田野筆記。」</blockquote><div class="col"><p>我們實地走訪從淡水到三貂角的北海岸與東北角，記錄每座燈塔的位置、外型、光色與周邊風景，作為拼貼與電路作品的資料基礎。</p></div></div>
+  </div>
+  <div class="pillars">
+    <div class="rv"><span class="mono soft">一</span><h3>認識燈塔</h3><p>十座北海岸與東北角燈塔的歷史、構造與位置。</p></div>
+    <div class="rv" style="--d:.1s"><span class="mono soft">二</span><h3>讀懂燈質</h3><p>定光、閃光、聯閃光、明暗光——海上的摩斯密碼。</p></div>
+    <div class="rv" style="--d:.2s"><span class="mono soft">三</span><h3>做出紙電路</h3><p>用銅箔膠帶與 LED，讓紙燈塔照真實節奏發光。</p></div>
+  </div>
+</div></section>
+
+
+<section class="band" id="paper"><div class="wrap">
+  <div class="pc">
+    <div class="rv"><span class="lab">紙電路原理與設計解析</span><h2>如何用一張紙，<br>做出會閃爍的電路</h2><div class="col" style="margin-top:22px"><p>紙電路（Paper Circuits）用導電銅箔膠帶取代電線，把電池與 LED 直接「貼」在紙上。線路看得見、摸得到，電流從哪裡走、在哪裡斷，一眼就懂。</p></div>
+      <div class="pros"><span>輕薄</span><span>可摺疊</span><span>摺頁就是開關</span><span>結合立體卡片</span><span>材料便宜好取得</span></div>
+    </div>
+    <div class="card rv" style="--d:.15s">
+      <svg id="pcsvg" viewBox="0 0 520 330" role="img" aria-label="紙電路示意：電池、銅箔線路與 LED">
+        <defs><linearGradient id="cu" x1="0" x2="1"><stop offset="0" stop-color="#b16b43"/><stop offset=".5" stop-color="#f0c39f"/><stop offset="1" stop-color="#b16b43"/></linearGradient><radialGradient id="glow"><stop offset="0" stop-color="#fff6c8"/><stop offset=".35" stop-color="#ffe38a" stop-opacity=".6"/><stop offset="1" stop-color="#ffe38a" stop-opacity="0"/></radialGradient></defs>
+        <rect x="10" y="10" width="500" height="310" fill="#fff" stroke="#d6dfe6"/>
+        <line x1="200" y1="200" x2="200" y2="300" stroke="#9fb3c2" stroke-dasharray="4 4"/>
+        <g fill="none" stroke="url(#cu)" stroke-width="12" stroke-linejoin="miter">
+          <path d="M110 250 V70 H400 V120"/>
+          <path d="M400 150 V250 H270"/>
+        </g>
+        <circle id="glowc" cx="400" cy="135" r="70" fill="url(#glow)" opacity="0"/>
+        <rect x="388" y="122" width="24" height="26" rx="2" fill="#f4f1e8" stroke="#a79d8f"/><rect id="ledc" x="393" y="128" width="14" height="14" fill="#fffbe6" stroke="#cfc6b6"/>
+        <circle cx="150" cy="250" r="44" fill="#d7dde2" stroke="#8d99a3"/><text x="150" y="246" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="11" fill="#4f5d68">CR2032</text><text x="150" y="262" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="11" fill="#4f5d68">+ 3V</text>
+        <g id="flap" style="transform-origin:200px 250px;transition:transform .7s cubic-bezier(.6,0,.3,1)"><path d="M200 212 H272 V288 H200 Z" fill="#eef4f8" fill-opacity=".92" stroke="#b9c8d3"/><path d="M272 250 H214" stroke="url(#cu)" stroke-width="12"/></g>
+        <g font-size="12" fill="#5d6d79" font-family="Roboto Mono, GenSen Rounded TW, sans-serif"><text x="118" y="60">銅箔膠帶（正極線）</text><text x="418" y="140">貼片 LED</text><text x="38" y="306">鈕扣電池</text><text x="206" y="306">摺頁開關（沿虛線摺到電池上）</text></g>
+      </svg>
+      <div class="ctl"><button class="btn" id="sw" aria-pressed="false">[ 摺下開關 ]</button><select id="pcmode" aria-label="閃爍節奏"><option value="F">定光（直接接通）</option></select><span class="mono soft" id="pcstate">電路未接通</span></div>
+    </div>
+  </div>
+  <div class="mats">
+    <div class="rv"><svg viewBox="0 0 120 90"><ellipse cx="44" cy="45" rx="16" ry="40" fill="#b9714a"/><defs><linearGradient id="cuh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a4c2e"/><stop offset=".25" stop-color="#e3a77c"/><stop offset=".42" stop-color="#f8d8bb"/><stop offset=".6" stop-color="#cf895d"/><stop offset="1" stop-color="#7d4428"/></linearGradient></defs><path d="M44 5 H96 A16 40 0 0 1 96 85 H44" fill="url(#cuh)"/><ellipse cx="44" cy="45" rx="9" ry="24" fill="#fbfaf7"/></svg><h3>導電銅箔膠帶</h3><p>當作電線使用。背膠也導電的款式，上下兩層膠帶交疊時更容易接通。轉角請用「摺」的，不要剪斷，電流才不會中斷。</p></div>
+    <div class="rv" style="--d:.1s"><svg viewBox="0 0 120 90"><ellipse cx="60" cy="52" rx="44" ry="14" fill="#8d99a3"/><rect x="16" y="38" width="88" height="14" fill="#aab4bc"/><ellipse cx="60" cy="38" rx="44" ry="14" fill="#d7dde2"/><text x="60" y="42" text-anchor="middle" font-size="12" font-family="Roboto Mono, monospace" fill="#4f5d68">+</text></svg><h3>鈕扣電池 CR2032</h3><p>3V，刻字的大平面是正極、背面是負極。內阻較高，小型紙電路常可直接驅動一顆 LED。電池請放在幼兒拿不到的地方，誤吞非常危險。</p></div>
+    <div class="rv" style="--d:.2s"><svg viewBox="0 0 120 90"><rect x="34" y="34" width="52" height="28" rx="2" fill="#f4f1e8" stroke="#a79d8f"/><rect x="46" y="38" width="28" height="20" fill="#fffbe6"/><rect x="34" y="34" width="10" height="28" fill="#c7c0b2"/><rect x="76" y="34" width="10" height="28" fill="#c7c0b2"/></svg><h3>貼片式 LED</h3><p>極小、極薄，適合藏在紙卡裡。LED 有方向性，請依元件上的極性記號對準正負極；接反了不會亮，翻過來再試即可。</p></div>
+  </div>
+  <span class="lab rv">製作步驟</span>
+  <ol class="steps">
+    <li class="rv"><b>畫線路</b>在紙上用鉛筆畫出電池、LED 位置與兩條不相交的線路（正極線、負極線）。</li>
+    <li class="rv" style="--d:.08s"><b>貼銅箔</b>沿線貼上銅箔膠帶，轉角處摺疊轉向；兩條線路之間留出空隙避免短路。</li>
+    <li class="rv" style="--d:.16s"><b>放 LED</b>把 LED 兩端分別壓在正、負極銅箔上，再以一小段銅箔膠帶覆蓋固定。</li>
+    <li class="rv"><b>夾電池</b>電池放在一端線路上，另一端線路做成可摺下的紙翼，壓住電池另一面。</li>
+    <li class="rv" style="--d:.08s"><b>摺下即亮</b>摺頁壓下，電路接通，燈塔亮起；放開就熄滅——紙本身就是開關。</li>
+    <li class="rv" style="--d:.16s"><b>照燈質閃爍</b>想讓燈依真實節奏閃爍，可加入 ATtiny85 等小型微控制器，寫入燈表上的明暗秒數。</li>
+  </ol>
+  <div class="rv" style="margin-top:60px"><span class="lab">本專題的 Arduino 程式：目前選擇的燈塔（與模擬器同步）</span><pre id="code2"></pre><div class="ctl"><button class="btn" id="cp">[ 複製 ]</button><span class="mono soft" id="cpm"></span></div></div>
+</div></section>
+
+<section id="towers" aria-label="燈塔介紹">
+  <div class="stage">
+    <div class="thead"><span class="lab">燈塔介紹</span><h2 style="font-size:clamp(26px,3vw,36px)">從淡水到三貂角</h2></div>
+    <div id="tcards"></div>
+    <div class="tinfo"><span class="mono soft" id="tno"></span><h2 id="tname"></h2><p id="ttag"></p><button class="go" id="topen">[ 查看介紹 ]</button></div>
+    <div class="tnav"><span class="mono soft">捲動瀏覽</span><button class="btn" id="tprev" aria-label="上一座">←</button><button class="btn" id="tnext" aria-label="下一座">→</button></div>
+    <div class="tbar" id="tbar"></div>
+  </div>
+</section>
+
+<section class="band" id="sim"><div class="wrap">
+  <span class="lab">線上燈頻模擬器</span><h2>選一座燈塔，<br>看它用真實的秒數發光</h2>
+  <div class="simg">
+    <div>
+      <label class="simsel"><span class="mono soft">選擇燈塔</span><select id="simsel"></select></label>
+      <div class="scene"><svg viewBox="0 0 1240 440" id="scene" aria-label="夜海燈塔模擬">
+        <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#061f40"/><stop offset="1" stop-color="#123f7a"/></linearGradient>
+        <radialGradient id="halo"><stop offset="0" stop-color="#fff"/><stop offset=".18" stop-color="currentColor" stop-opacity=".9"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></radialGradient>
+        <linearGradient id="ray" x1="0" x2="1"><stop offset="0" stop-color="currentColor" stop-opacity=".75"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></linearGradient><linearGradient id="ray2" x1="1" x2="0"><stop offset="0" stop-color="currentColor" stop-opacity=".45"/><stop offset=".6" stop-color="currentColor" stop-opacity="0"/></linearGradient></defs>
+        <rect width="1240" height="440" fill="url(#sky)"/>
+        <g fill="#d6ffd1" id="stars"></g>
+        <path d="M120 330 Q200 250 300 262 Q380 270 440 330 Z" fill="#051a36"/>
+        <g fill="#082b57" stroke="#42fafe" stroke-opacity=".5" stroke-width="1.2"><path d="M234 270 L240 168 H260 L266 270 Z"/><path d="M228 168 H272 V160 H228 Z"/><path d="M238 160 V136 H262 V160"/><path d="M238 136 Q250 120 262 136"/></g>
+        <rect id="lampc" x="241" y="140" width="18" height="18" fill="#1d4a85"/>
+        <g id="light" style="opacity:0;mix-blend-mode:screen">
+          <polygon points="252,142 1240,70 1240,230 252,156" fill="url(#ray)"/>
+          <polygon points="248,142 0,96 0,204 248,156" fill="url(#ray2)"/>
+          <circle cx="250" cy="149" r="40" fill="url(#halo)"/>
+        </g>
+        <rect y="320" width="1240" height="120" fill="#072a55"/>
+        <g id="waves" stroke="#289eff" stroke-opacity=".35" stroke-width="1.2" fill="none"></g>
+        <text x="24" y="40" fill="#a9c8ea" font-family="Roboto Mono, monospace" font-size="14" id="sclock"></text>
+      </svg></div>
+      <div class="tl"><div class="bar" id="tlbar"></div><div class="ticks" id="ticks"></div></div>
+      <dl class="readout" id="readout"></dl>
+      <p id="est"></p>
+    </div>
+  </div>
+  <div class="game">
+    <div><span class="lab">互動小遊戲</span><h3 style="font-size:22px;font-weight:400">猜猜是哪座燈塔？</h3><p class="soft" style="margin-top:8px">模擬器會只播放節奏、不告訴你名字。數一數幾秒閃幾下，從四個選項中找出答案。</p><div class="ctl"><button class="btn" id="gstart">[ 開始出題 ]</button><span class="mono soft" id="gscore">得分 0 / 10</span></div></div>
+    <div><div class="night-strip" style="padding:16px"><span class="bulb" id="gbulb" style="width:26px;height:26px"></span><div class="bar" id="gbar" style="height:14px"></div></div><div class="opts" id="opts"></div><p id="gmsg" class="soft"></p></div>
+  </div>
+</div></section>
+
+<section class="band" id="contact"><div class="wrap contact">
+  <div class="rv"><span class="lab">關於專題</span><h2>與我們合作，<br>或看更完整的作品</h2><p class="soft" style="margin-top:16px">hello@shiguang-studio.com　@shiguang.studio</p></div>
+  <a class="btn rv" href="mailto:hello@shiguang-studio.com" style="text-decoration:none">[ 寫信給我們 ]</a>
+</div></section>
 </main>
-<footer>© 2026 拾光</footer>
-<div id="peek"></div>
-<button id="totop" aria-label="回到頁面頂部"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+<footer class="mono"><span>© 2026 拾光</span><span>燈質數據：《中華民國燈表》第十版（2012）</span><a href="#top">[ 回到頂部 ]</a></footer>
 
+<dialog id="dlg" data-lenis-prevent><button class="x" id="dx">[ 關閉 ]</button><div class="dl"><div class="dpics" id="dpics"></div><div class="dtxt" id="dtxt"></div></div></dialog>
+
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
 <script>
-const G=[
-['淡水燈塔','台灣唯一位於河口的燈塔','「退下高台，它將雙足浸入河海交會的泥沙，在日落的餘暉裡，用最貼近水面的光芒，指引遊子駛進平穩的港灣。」',5,'主燈：白長閃光 8 秒<br>分弧導燈（位於主燈下方）：紅、白、綠等相光，週期 4 秒','前身為 1796 年居民募款興建的「望高樓」，是臺灣本島歷史最悠久的燈塔開端；1888 年由海關改建鐵塔，1969 年遷建至現址並改為白色方形鋼架塔。\n臺灣本島唯一位於河口的燈塔，塔高 32.7 公尺，採白色方形鋼架結構，無看守人，主燈搭配導燈指示船舶進出淡水港航道。','新北市淡水區中正路一段87巷','https://www.motcmpb.gov.tw/Lighthouse/Detail/328fe567-3204-4672-b6db-2d5cad8ca57b?SiteId=1&NodeId=50091','1969 遷建現塔（前身 1796）'],
-['富貴角燈塔','首設霧笛','「浪從極北的礁岸退去，黑白條紋仍在風裡站成一枚刻度，替整座北海岸數著夜裡的潮聲。」',6,'白光，每 15 秒閃 2 次<br>霧號：每 30 秒 1 響（3 秒）','富貴角位於台灣本島最北端，現存八角形混凝土塔身建於 1962 年，外塗黑白相間的條紋。\n主燈每 15 秒閃兩次白光，並設有霧號，守著北海岸多暗礁的海面。','新北市石門區富基里（台2線約25公里處，經富基漁港進入）','A12-00196','現塔 1962 · 初設 1897'],
-['野柳燈桿','燭臺造型','「岬角盡頭沒有塔身，只有一支細長的燭，把海風剪成光的形狀。」',4,'燈質資料待查證','野柳燈桿位在野柳岬龜頭山的最高處，現存結構建於 1967 年。\n與常見的塔身不同，它以立在岬角上的細長桿身，為過往船隻指路。','新北市萬里區野柳（野柳岬龜頭山最高處）','A12-00206','現結構 1967'],
-['球子山燈塔','第一座國人自行設計','「它在山頂安靜了好些年，卻從未忘記港口的方向，只是把光折進了風裡。」',7,'已於 1991 年起暫停發光','1956 年啟用，位於基隆港西岸的球子山頂，是第一座由國人自行設計與施工的燈塔。\n它與基隆燈塔連成一線，引導船隻入港；1991 年後因航道改善而暫停發光，2018 年修復並漆回原本的白色。','基隆市中山區中山三路103巷底（球子山頂）','A12-00199','1956（1991 暫停發光）'],
-['基隆燈塔','基隆港西岸的引航之塔','「港灣的夜很長，它守在西岸的坡上，把每一艘歸來的船，都數成一盞小小的家燈。」',5,'燈質資料待查證','位於基隆港西岸光華路，靠近白米甕砲台，長年指引船隻進出臺灣最北的商港。\n2020 年登錄為基隆市定古蹟，園區的觀景平台可遠眺基隆港與基隆嶼。','基隆市中山區光華路51號','A12-00197','現塔 1962 · 2020 登錄市定古蹟'],
-['光華塔','可以喝咖啡的觀景塔','「站上塔頂，一杯熱咖啡的蒸氣與港口的霧交疊，看見船正慢慢靠岸。」',6,'非航行燈塔，無燈質資料','光華塔位於基隆燈塔與白米甕砲台一帶，塔頂可近眺基隆港、遠望台灣海峽。\n被稱為「台灣第一座可以喝咖啡的燈塔」。','基隆市中山區光華路一帶（基隆燈塔、白米甕砲台旁）','','基隆燈塔旁的觀景塔'],
-['基隆嶼燈塔','黑白條紋的海上孤塔','「八公里外的海面上，一座黑白相間的孤島，替港口把夜色挑亮。」',5,'光力約 3,500 燭光<br>光程 13.8 浬','基隆嶼位於基隆港東北約 8 公里的海上，島上最高處立著八角形混凝土燈塔，塔高約 12.3 公尺。\n外觀為黑白直條紋，以太陽能供電，與和平島同為基隆港的海上門神。','基隆市中正區基隆嶼（基隆港東北約 8 公里）','A12-00407','1980 年代興建'],
-['彭佳嶼燈塔','距基隆港約 56 公里的離島燈塔','「它立在最遠的浪尖，一年又一年，把白光遞給看不見岸的人。」',4,'白光，每 15 秒閃 1 次<br>光程約 25.3 浬','彭佳嶼距基隆港約 56 公里，船程約三小時，島上的現塔於 1909 年點燈，是日治時期完成的磚造燈塔。\n因位於軍事管制的離島，目前未開放一般民眾參觀。','基隆市中正區彭佳嶼（距基隆港約 56 公里）','A12-00200','1909 現塔（初設 1897）'],
-['鼻頭角燈塔','白色圓塔俯瞰東北角海岸','「岬角把海切成兩種藍，白色的塔站在中間，一明一暗地呼吸。」',5,'白光，每 11 秒明暗 1 次<br>光程約 16.6 浬','鼻頭角燈塔位於東北角突出的鼻頭角岬，初建於 1897 年，現塔為 1971 年重建的白色圓形混凝土塔，高約 12.3 公尺。\n前往燈塔的步道段曾因岩層風化而封閉，造訪前請先確認開放狀況。','新北市瑞芳區鼻頭角（鼻頭龍洞地質公園一帶）','A12-00201','1971 現塔 · 初設 1897'],
-['三貂角燈塔','台灣極東的燈塔','「在島嶼最早迎接日出的地方，它把第一道光，寫進東邊的海。」',4,'白紅光，每 28 秒閃 2 次<br>光程：白 24 浬、紅 20 浬','三貂角是台灣本島最東的岬角，燈塔完工於 1935 年，塔高 16.5 公尺，素有「台灣的眼睛」之稱。\n2026 年 9 月完成無障礙動線與廁所修復後重新開放，可免費參觀。','新北市貢寮區福連里馬崗街38號','A12-00202','1935'],
-['田野調查','專題紀錄','「走過的每一段海岸線，都是一頁沒有標點的田野筆記。」',6,'—','我們實地走訪從淡水到三貂角的北海岸與東北角，記錄每座燈塔的位置、外型、光色與周邊風景。\n這些田野紀錄，成為後續拼貼與電路作品的資料基礎。','走訪範圍：新北淡水 → 貢寮三貂角','','專題進行中'],
-['設計理念','專題核心','「把光裁成紙，把頻率縫進電路，讓百年的光芒重新亮起來。」',5,'依各座燈塔的真實燈質，製作閃爍電路','「拾光」取自「拾起韶華」：用紙層拼貼重現燈塔的外型與歷史，再以電路讓它們依真實燈質閃爍。\n每座燈塔的閃光週期，就是作品裡的「頻率」。','—','','專題核心']];
-const F=[['淡水燈塔','河口燈塔','臺灣本島唯一位於河口的燈塔，白色方形鋼架塔。',1],['富貴角燈塔','極北之塔','黑白條紋的八角形塔身，守著台灣本島最北端。',2],['球子山燈塔','國人自設第一塔','第一座由國人自行設計施工的燈塔，與基隆燈塔連成引航直線。',4],['鼻頭角燈塔','東北角岬燈','白色圓塔立在鼻頭角岬上，每 11 秒明暗一次。',9],['彭佳嶼燈塔','離島百年塔','距基隆港約 56 公里，1909 年點燈的磚造燈塔。',8],['三貂角燈塔','極東之塔','台灣本島最東的燈塔，有「台灣的眼睛」之稱。',10]];
-const pal=[['#cfe6e4','#f3e6c4','#2e928d'],['#f2d9a8','#e8b66a','#4f6a74'],['#b8cfd6','#e6efe9','#1f5f63'],['#e5d8b6','#f7efe0','#bb9c4c'],['#a9c4d0','#dfe9e6','#4f6a74'],['#f0c987','#f9ecd0','#2e928d']];
-function art(i,k,h){h=h||[800,1000,700][k%3];const w=800,[a,b,c]=pal[(i+k)%6],x=240+((k*97+i*61)%320),y=h*.34;
-return 'data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="${w}" height="${h}" fill="url(#g)"/><rect y="${h*.72}" width="${w}" height="${h*.28}" fill="${c}"/><polygon points="${x},${y+24} ${w},${y-60} ${w},${y+110}" fill="#fff" fill-opacity=".35"/><polygon points="${x-34},${h*.72} ${x+34},${h*.72} ${x+20},${y+40} ${x-20},${y+40}" fill="#fff"/><rect x="${x-24}" y="${y+8}" width="48" height="32" fill="#2b3b40"/><polygon points="${x-30},${y+8} ${x+30},${y+8} ${x},${y-22}" fill="#2b3b40"/><text x="40" y="${h-36}" font-size="24" fill="#fff" fill-opacity=".85" font-family="sans-serif">示意圖</text></svg>`)}
-const $=s=>document.querySelector(s),main=$('#main'),peek=$('#peek'),sizes=[15,17,19,21],pad=n=>String(n).padStart(2,'0');
-let cur=-1,sz=1,view='';
-$('#heroart').innerHTML=`<img class="a1" src="${art(0,1,1000)}" alt=""><img class="a2" src="${art(3,0,800)}" alt="">`;
-$('#cards').innerHTML=G.map((g,i)=>`<a class="card" href="#g${i+1}"><div class="ph"><img src="${art(i,1,1000)}" alt="${g[0]}作品示意" loading="lazy"></div><div class="cap"><span>${pad(i+1)}</span><b>${g[0]}</b><em>${g[1]}</em></div></a>`).join('');
-$('#feat').innerHTML=F.map((f,i)=>`<a href="#g${f[3]}"><div class="ph"><span class="pill">${G[f[3]-1][1]}</span><img src="${art(i+2,0,600)}" alt="${f[0]}" loading="lazy"></div><h3>${f[0]}</h3><p>${f[2]}</p><small>${f[1]}</small></a>`).join('');
-$('#list').innerHTML=G.map((g,i)=>`<li><a href="#g${i+1}" data-i="${i}"><span>${pad(i+1)}</span>${g[0]}<em>${g[1]}</em></a></li>`).join('');
-function fill(i){const g=G[i];document.title=g[0]+' — 拾光';
-$('#tag').textContent=g[1];$('#title').textContent=g[0];$('#by').textContent=g[2];
-$('#text').innerHTML=g[5].split('\n').map(x=>`<p>${x}</p>`).join('');applySize();
-$('#imgs').innerHTML=Array.from({length:g[3]},(_,k)=>`<figure class="pg"><img src="${art(i,k)}" alt="${g[0]} 示意圖 ${k+1}"><span>${k+1} / ${g[3]}</span></figure>`).join('');
-const L=g[7]?(g[7].startsWith('http')?g[7]:'https://www.taiwan.net.tw/m1.aspx?sNo=0001016&id='+g[7]):'',ln=L?`<a class="ext" href="${L}" target="_blank" rel="noopener">${g[7].startsWith('http')?'交通部航港局':'交通部觀光署'} ↗</a>`:'—';
-$('#meta').innerHTML=[['手冊編號',pad(i+1)+' / 12'],['燈塔特色',g[1]],['燈塔地址',g[6]],['燈頻',g[4]],['興建年代',g[8]],['相關資訊',ln]].map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('');
-reveal();
-document.querySelectorAll('ol a').forEach(a=>a.classList.toggle('on',+a.dataset.i===i))}
-function setView(v){if(v===view)return;view=v;$('#home').hidden=v!=='h';$('#detail').hidden=v!=='d';
-const c=$('#cta');if(v==='d'){c.textContent='返回';c.href='#groups'}else{c.textContent='聯絡資訊';c.href='#contact';document.title='拾光'}}
-function showD(i,wasHome){if(wasHome||cur<0){cur=i;fill(i);scrollTo({top:0,behavior:'instant'});return}
-if(i===cur)return;cur=i;main.classList.add('out');setTimeout(()=>{fill(i);scrollTo({top:0,behavior:'instant'});main.classList.remove('out')},250)}
-function route(){const h=location.hash,m=/^#g(\d+)$/.exec(h),was=view!=='d';
-if(m&&G[m[1]-1]){setView('d');showD(m[1]-1,was)}
-else{setView('h');const el=h.length>1&&document.getElementById(h.slice(1));requestAnimationFrame(()=>el?el.scrollIntoView():scrollTo({top:0,behavior:'instant'}))}}
-function applySize(){$('#text').style.fontSize=sizes[sz]+'px';$('#dn').disabled=sz===0;$('#up').disabled=sz===sizes.length-1}
-$('#dn').onclick=()=>{sz--;applySize()};$('#up').onclick=()=>{sz++;applySize()};
-document.querySelectorAll('ol a').forEach(a=>{
-a.addEventListener('mouseenter',()=>{peek.style.backgroundImage=`url("${art(+a.dataset.i,1,1000)}")`;peek.style.opacity=1});
-a.addEventListener('mouseleave',()=>peek.style.opacity=0);
-a.addEventListener('mousemove',e=>{peek.style.transform=`translate(${e.clientX+28}px,${e.clientY-150}px) rotate(-3deg)`})});
-let rio;
-function wrapT(el){const f=el.firstElementChild;if(!(f&&f.classList.contains('rv-in')))el.innerHTML='<span class="rv-in">'+el.innerHTML+'</span>'}
-function blk(el){const im=el.querySelector('img');if(!im||!im.complete||!im.naturalWidth)return;try{const c=document.createElement('canvas');c.width=c.height=1;const x=c.getContext('2d');x.drawImage(im,0,0,1,1);const d=x.getImageData(0,0,1,1).data;el.style.setProperty('--blk','rgb('+d[0]+','+d[1]+','+d[2]+')')}catch(e){}}
-function reveal(){rio&&rio.disconnect();
-const T=document.querySelectorAll('#detail .tag,#text p,#by,#meta dd,#detail .pg');
-T.forEach(el=>{el.classList.add('rv');el.classList.remove('go');if(!el.matches('.pg,li'))wrapT(el)});
-void document.body.offsetWidth;
-if(!('IntersectionObserver' in window)){T.forEach(e=>e.classList.add('go'));return}
-rio=new IntersectionObserver(es=>{const v=es.filter(e=>e.isIntersecting).sort((a,b)=>a.boundingClientRect.top-b.boundingClientRect.top||a.boundingClientRect.left-b.boundingClientRect.left);
-v.forEach((e,n)=>{const el=e.target;el.style.setProperty('--d',Math.min(n*.09,.8)+'s');if(el.matches('.pg'))blk(el);el.classList.add('go');rio.unobserve(el)})},{rootMargin:'0px 0px -8% 0px'});
-T.forEach(e=>rio.observe(e))}
-const tt=$('#totop');addEventListener('scroll',()=>tt.classList.toggle('show',scrollY>400),{passive:true});tt.onclick=()=>scrollTo({top:0,behavior:'smooth'});
-addEventListener('hashchange',route);route();
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const C={w:'#fff3c4',r:'#ff6a5c',g:'#79efa6',y:'#ffd35a'};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+/* seq: [光色,秒] 交替；光色 0 = 暗 */
+const T=[
+{n:'淡水燈塔',tag:'臺灣本島唯一位於河口的燈塔',img:['n0','0_0','0_1','0_2'],q:'退下高台，它將雙足浸入河海交會的泥沙，在日落的餘暉裡，用最貼近水面的光芒，指引遊子駛進平穩的港灣。',t:'前身為 1796 年居民募款興建的「望高樓」，是臺灣本島燈塔歷史的開端；1888 年由海關改建鐵塔，1969 年遷建至現址並改為白色方形鋼架塔。\n臺灣本島唯一位於河口的燈塔，無看守人。主燈之下 2 公尺另設白紅綠等相光導燈，白色光弧指示進入淡水港的航道。',addr:'新北市淡水區中正路一段87巷',yr:'1969 遷建現塔（前身 1796）',no:'10640',code:'LFl.8s',zh:'長閃光 8 秒',seq:[['w',2],[0,6]],h:'35.2',r:'16.6*',st:'白色方形構架鐵塔；32.7 m',pos:'25°10′37.6″N 121°25′13.6″E',cd:'28,000'},
+{n:'富貴角燈塔',tag:'本島最北端・首設霧號',img:['n1','1_0'],q:'浪從極北的礁岸退去，黑白條紋仍在風裡站成一枚刻度，替整座北海岸數著夜裡的潮聲。',t:'富貴角位於臺灣本島最北端，現存八角形鋼筋混凝土塔身外塗黑白相間橫紋。\n燈表記載設有電霧號：頻率 300 赫，每 30 秒鳴 3 秒、靜 27 秒，音程約 3 浬，守著北海岸多暗礁的海面。',addr:'新北市石門區富基里（經富基漁港進入）',yr:'現塔 1962・初設 1897',no:'10570',code:'Fl(2)15s',zh:'聯閃光(2) 15 秒',seq:[['w',1],[0,1],['w',1],[0,12]],proj:1,fog:'https://www.facebook.com/share/v/1DejhkUT79/',h:'31.4',r:'26.8*',st:'黑白相間橫紋八角形鋼筋混凝土塔；14.3 m',pos:'25°17′53.6″N 121°32′11.7″E',cd:'1,500,000'},
+{n:'野柳燈桿',tag:'燭臺造型・全臺最美燈塔',img:['n2','2_0','2_1'],q:'岬角盡頭沒有塔身，只有一支細長的燭，把海風剪成光的形狀。',t:'野柳燈桿建於 1967 年，立在野柳地質公園第三區龜頭山的最高處。附近海域暗礁危岩密布，它位在富貴角與基隆兩座燈塔的照射範圍之間，補足兩者之間的空隙，加強基隆港的導航。\n造型取自野柳的「燭台石」：白色圓盤托著細長燈身，頂端是紅色火炬，圓盤下方還設有供遊客休憩的桌椅，素有「全臺最美燈塔」之稱。燈桿無人看守，需步行約 1.5 公里進入園區，開放時間依野柳地質公園營運時間。',addr:'新北市萬里區野柳地質公園第三區',yr:'1967',no:'—',code:'LFl.10s',zh:'白長閃光 10 秒',seq:[['w',3],[0,7]],h:'99.0',r:'16.6',st:'白色混凝土圓柱架於支腳上；11.3 m',pos:'25°12.825′N 121°41.853′E',cd:'28,000',src:'燈質依交通部航港局燈塔資訊（燈表第十版未以此名列載）'},
+{n:'球子山燈塔',tag:'第一座國人自行設計',img:['n3','3_0'],q:'它在山頂安靜了好些年，卻從未忘記港口的方向，只是把光折進了風裡。',t:'1956 年啟用，位於基隆港西岸球子山頂，是第一座由國人自行設計與施工的燈塔。\n它與基隆燈塔連成一線引導船隻入港；後因航道改善停止發光，燈表記為「熄」。2018 年修復並漆回原本的白色。',addr:'基隆市中山區中山三路103巷底',yr:'1956（停止發光）',no:'11370',code:'exting',zh:'熄（停止發光）',seq:[['w',3],[0,2]],hist:1,note:'球子山燈塔已熄燈；此為停止發光前的燈質：白頓光，每 5 秒亮 3 秒、暗 2 秒。',h:'122.2',r:'—',st:'白色四方形鋼筋混凝土塔；11.9 m',pos:'25°08′46.5″N 121°44′38.1″E'},
+{n:'基隆燈塔',tag:'用摩斯電碼說話的港口燈塔',img:['n4','4_0','4_1','4_2'],q:'港灣的夜很長，它守在西岸的坡上，把每一艘歸來的船，都數成一盞小小的家燈。',t:'位於基隆港口萬人堆鼻，靠近白米甕砲台。燈表記載它以摩斯電碼「A」（・－）發光：先短後長，每 7 秒一次——真的是一座會打電報的燈塔。\n2020 年登錄為基隆市定古蹟，觀景平台可遠眺基隆港與基隆嶼。',addr:'基隆市中山區光華路51號',yr:'現塔 1962・2020 市定古蹟',no:'11330',code:'Mo(A)7s',zh:'摩斯電碼光(A) 7 秒',seq:[['w',.5],[0,1.5],['w',1],[0,4]],h:'40.2',r:'16.0*',st:'白色圓形磚塔；11.0 m',pos:'25°09′19.5″N 121°44′51.9″E',cd:'21,000'},
+{n:'光華塔',tag:'兼具導航與觀光的燈塔',img:['n5','5_0'],q:'站上塔頂，一杯熱咖啡的蒸氣與港口的霧交疊，看見船正慢慢靠岸。',t:'光華塔矗立在基隆港西岸碎波堤的堤頭，造型仿照荷蘭鹿特丹的觀光塔，是一座深藍色、傘狀的鋼筋混凝土塔，高約 30 公尺。1965 年奠基，1966 年興建塔身時遭寇拉颱風摧毀，重新復工後於 1967 年竣工，同年 10 月 31 日舉行「放光儀式」。\n早年是港務局接待貴賓的場所，2000 年起開放民眾登塔，並設有 360 度環景咖啡廳，被稱為「臺灣第一座可以喝咖啡的燈塔」。登塔可近看大船進出內港、遠望基隆嶼與臺灣海峽，須從基隆火車站前的小艇碼頭搭船前往。',addr:'基隆市中山區・基隆港西岸碎波堤堤頭',yr:'1967（2000 開放登塔）',no:'—',code:'F.R.',zh:'紅定光（已熄）',seq:[['r',4]],hist:1,note:'光華塔目前已熄燈；原本為紅定光，連續發光、沒有明滅變化。',st:'深藍色傘狀鋼筋混凝土塔；約 30 m'},
+{n:'基隆嶼燈塔',tag:'黑白條紋的海上孤塔',img:['n6','6_0','6_1'],q:'八公里外的海面上，一座黑白相間的孤島，替港口把夜色挑亮。',t:'基隆嶼位於基隆港東北約 8 公里的海上，八角形混凝土燈塔立在島頂，因此燈高達 189.3 公尺，是北海岸燈高最高的燈塔之一。\n外觀為黑白垂直條紋，以太陽能供電，與和平島同為基隆港的海上門神。',addr:'基隆市中正區基隆嶼',yr:'1980 年代興建',no:'11160',code:'Fl.5s',zh:'白閃光 5 秒',seq:[['w',.5],[0,4.5]],h:'189.3',r:'13.8',st:'黑白色垂直條紋八角形混凝土塔；12.3 m',pos:'25°11′33.9″N 121°47′13.1″E',cd:'8,000'},
+{n:'彭佳嶼燈塔',tag:'距基隆港約 56 公里的離島燈塔',img:['n7','7_0','7_1','7_2'],q:'它立在最遠的浪尖，一年又一年，把白光遞給看不見岸的人。',t:'彭佳嶼距基隆港約 56 公里，現塔於 1909 年點燈，是日治時期完成的磚造燈塔，光力 864,000 燭光，四周皆見燈光。\n因位於軍事管制的離島，目前未開放一般民眾參觀。',addr:'基隆市中正區彭佳嶼',yr:'1909 現塔（初設 1897）',no:'10020',code:'Fl.15s',zh:'白閃光 15 秒',seq:[['w',1],[0,14]],est:1,h:'145.4',r:'25.3*',st:'白色圓形磚塔；26.2 m',pos:'25°37′48.5″N 122°04′49.8″E',cd:'864,000'},
+{n:'鼻頭角燈塔',tag:'一明一暗地呼吸',img:['n8','8_0'],q:'岬角把海切成兩種藍，白色的塔站在中間，一明一暗地呼吸。',t:'位於東北角突出的鼻頭角岬，初建於 1897 年，現塔為白色混凝土圓塔。它是少見的「頓光」燈塔：亮 6 秒、暗 5 秒，亮的時間比暗的長。\n前往燈塔的步道段曾因岩層風化而封閉，造訪前請先確認開放狀況。',addr:'新北市瑞芳區鼻頭角',yr:'1971 現塔・初設 1897',no:'10200',code:'Oc.11s',zh:'白頓光 11 秒',seq:[['w',6],[0,5]],h:'65.3',r:'16.6*',st:'白色混凝土圓塔；12.3 m',pos:'25°07′43.5″N 121°55′24.7″E',cd:'28,000'},
+{n:'三貂角燈塔',tag:'臺灣的眼睛',img:['n9','9_0'],q:'在島嶼最早迎接日出的地方，它把第一道光，寫進東邊的海。',t:'三貂角是臺灣本島最東的岬角，燈塔完工於 1935 年，塔高 16.5 公尺，素有「臺灣的眼睛」之稱。\n燈表記載：自 011° 至 021° 方位見紅光，其餘皆見白光；白光 650,000、紅光 110,000 燭光。',addr:'新北市貢寮區福連里馬崗街38號',yr:'1935',no:'10010',code:'Fl(2)WR.28s',zh:'白紅聯閃光(2) 28 秒',seq:[['w',1],[0,13],['r',1],[0,13]],proj:1,h:'100.6',r:'白 24.5*／紅 20.0*',st:'白色混凝土圓塔；16.5 m',pos:'25°00′30.5″N 122°00′05.6″E',cd:'白 650,000／紅 110,000'}
+];
+const X=[
+{n:'白沙岬燈塔',code:'Al.Fl.WR.20s',zh:'白紅換色閃光 20 秒',seq:[['w',.2],[0,9.8],['r',.2],[0,9.8]],h:'36.6',r:'白 25.7／紅 22.6',no:'12170'},
+{n:'芳苑燈塔',code:'Iso.10s',zh:'等相光 10 秒',seq:[['w',5],[0,5]],h:'35.7',r:'16.6*',no:'21060'},
+{n:'高雄燈塔',code:'Fl(4)30s',zh:'聯閃光(4) 30 秒',seq:[['w',.4],[0,4.6],['w',.4],[0,4.6],['w',.4],[0,4.6],['w',.4],[0,14.6]],h:'58.2',r:'25.2*',no:'31340'},
+{n:'琉球嶼燈塔',code:'LFl.8s',zh:'長閃光 8 秒',seq:[['w',2],[0,6]],h:'88.7',r:'14.3*',no:'32260'},
+{n:'鵝鑾鼻燈塔',code:'Fl.10s',zh:'白閃光 10 秒',seq:[['w',1],[0,9]],h:'56.4',r:'27.2*',no:'32470'},
+{n:'花蓮港燈塔',code:'Fl(3)G.12s',zh:'綠聯閃光(3) 12 秒',seq:[['g',1],[0,1],['g',1],[0,1],['g',1],[0,7]],h:'45.1',r:'9.8*',no:'41050'},
+{n:'蘇澳燈塔',code:'Fl.WR.7s',zh:'白紅閃光 7 秒（依方位分弧）',seq:[['w',1],[0,6]],h:'56.1',r:'白 16.0*／紅 12.0*',no:'42210'},
+{n:'漁翁島燈塔',code:'LFl(2)30s',zh:'聯長閃光(2) 30 秒',seq:[['w',1],[0,7],['w',1],[0,21]],h:'60.7',r:'25.1*',no:'51040'},
+{n:'東引島燈塔',code:'Fl(3)15s',zh:'聯閃光(3) 15 秒',seq:[['w',.5],[0,1.5],['w',.5],[0,1.5],['w',.5],[0,10.5]],h:'97.8',r:'12.1',no:'52140'}
+];
+const TY=[
+{n:'定光',c:'F',d:'持續發光、不閃爍。常見於港口燈杆。',seq:[['w',4]],ex:'例：麥寮港疊標 綠定光 F.G.',col:'g'},
+{n:'閃光',c:'Fl',d:'亮的時間比暗短，規律地單次閃光。',seq:[['w',1],[0,9]],ex:'例：鵝鑾鼻燈塔 Fl.10s'},
+{n:'長閃光',c:'LFl',d:'單次閃光持續 2 秒以上。',seq:[['w',2],[0,6]],ex:'例：淡水港燈塔 LFl.8s'},
+{n:'聯閃光',c:'Fl(n)',d:'每組連閃數次，再接一段長暗。',seq:[['w',.4],[0,4.6],['w',.4],[0,4.6],['w',.4],[0,4.6],['w',.4],[0,14.6]],ex:'例：高雄燈塔 Fl(4)30s'},
+{n:'頓光',c:'Oc',d:'亮的時間比暗長，像在呼吸時短暫閉眼。',seq:[['w',6],[0,5]],ex:'例：鼻頭角燈塔 Oc.11s'},
+{n:'等相光',c:'Iso',d:'亮與暗的時間完全相等。',seq:[['w',5],[0,5]],ex:'例：芳苑燈塔 Iso.10s'},
+{n:'摩斯電碼光',c:'Mo',d:'以長短閃光拼出一個摩斯字母。',seq:[['w',.5],[0,1.5],['w',1],[0,4]],ex:'例：基隆燈塔 Mo(A)7s（・－）'},
+{n:'換色光',c:'Al',d:'同一節奏中輪流發出不同顏色。',seq:[['w',.2],[0,9.8],['r',.2],[0,9.8]],ex:'例：白沙岬燈塔 Al.Fl.WR.20s'}
+];
+const ARD={"鼻頭角燈塔": "const int ledPin = 13;\n\nvoid setup() {\n  pinMode(ledPin, OUTPUT);\n}\n\n// 這裡面的程式碼會一直「重複循環」\nvoid loop() {\n  // 【步驟 1】燈泡亮起，並維持 6 秒\n  digitalWrite(ledPin, HIGH);\n  delay(6000); \n\n  // 【步驟 2】燈泡熄滅，並維持 5 秒\n  digitalWrite(ledPin, LOW);\n  delay(5000); \n  \n  // 執行到這裡後，Arduino 會自動跳回 loop() 的第一行\n  // 重新執行【步驟 1】，無限循環下去...\n}", "基隆燈塔": "// 定義控制 LED 的引腳為 Pin 13\nconst int ledPin = 13;\n\nvoid setup() {\n  // 將 Pin 13 設定為輸出模式\n  pinMode(ledPin, OUTPUT);\n}\n\nvoid loop() {\n  // === 第一階段：亮 0.5 秒 ===\n  digitalWrite(ledPin, HIGH);\n  delay(500);  // 500 毫秒 = 0.5 秒\n\n  // === 第二階段：暗 1.5 秒 ===\n  digitalWrite(ledPin, LOW);\n  delay(1500); // 1500 毫秒 = 1.5 秒\n\n  // === 第三階段：亮 1 秒 ===\n  digitalWrite(ledPin, HIGH);\n  delay(1000); // 1000 毫秒 = 1 秒\n\n  // === 第四階段：暗 4 秒 ===\n  digitalWrite(ledPin, LOW);\n  delay(4000); // 4000 毫秒 = 4 秒\n\n  // 總計：0.5 + 1.5 + 1 + 4 = 7 秒\n  // 執行到此處後，會自動跳回 loop() 開頭重新循環\n}", "富貴角燈塔": "// 模擬台灣最北端：富貴角燈塔燈質 Fl(2) W 15s\n// 每 15 秒連續閃爍白光 2 次\nconst int ledPin = 13;\n\nvoid setup() {\n  // 將 Pin 13 設定為輸出模式\n  pinMode(ledPin, OUTPUT);\n}\n\nvoid loop() {\n  // === 【第一閃】 ===\n  digitalWrite(ledPin, HIGH);\n  delay(1000);  // 亮 1 秒\n\n  // === 【兩閃之間的小間隔】 ===\n  digitalWrite(ledPin, LOW);\n  delay(1000);  // 暗 1 秒\n\n  // === 【第二閃】 ===\n  digitalWrite(ledPin, HIGH);\n  delay(1000);  // 亮 1 秒\n\n  // === 【週期結束後的長暗滅（大間隔）】 ===\n  digitalWrite(ledPin, LOW);\n  delay(12000); // 暗 12 秒（讓總週期剛好 1 + 1 + 1 + 12 = 15 秒）\n\n  // 自動跳回 loop() 開頭，無限重複富貴角燈塔的閃爍節奏\n}", "基隆嶼燈塔": "// 模擬台灣最早太陽能燈塔：基隆嶼（基隆島）燈塔燈質 Fl W 5s\n// 每 5 秒閃爍一次純白光（明 0.5 秒、暗 4.5 秒）\n\nconst int whitePin = 13; // 白色 LED 依然接在 Pin 13\n\nvoid setup() {\n  // 將 Pin 13 設定為輸出模式\n  pinMode(whitePin, OUTPUT);\n}\n\nvoid loop() {\n  // === 【白閃光】 ===\n  digitalWrite(whitePin, HIGH);\n  delay(500);   // 白燈短暫亮起 0.5 秒（500 毫秒）\n\n  // === 【長暗滅】 ===\n  digitalWrite(whitePin, LOW);\n  // 0.5秒(亮) + 4.5秒(暗) = 總共 5 秒一個完整週期\n  delay(4500);  // 全暗 4.5 秒（4500 毫秒）\n\n  // 自動跳回 loop() 開頭重新循環\n}", "三貂角燈塔": "int whiteLED = 12;\nint redLED = 13;\n\nvoid setup() {\n  pinMode(whiteLED, OUTPUT);\n  pinMode(redLED, OUTPUT);\n}\n\nvoid loop() {\n\n  // 白光亮\n  digitalWrite(whiteLED, HIGH);\n  delay(1000); // 白光1秒\n\n  digitalWrite(whiteLED, LOW);\n  delay(13000); // 暗13秒\n\n  // 紅光亮\n  digitalWrite(redLED, HIGH);\n  delay(1000); // 紅光1秒\n\n  digitalWrite(redLED, LOW);\n  delay(13000); // 暗13秒\n\n}", "淡水燈塔": "// 淡水燈塔\nint mainLight = 13;   // 主燈\nint whiteLight = 12;  // 導燈白\nint redLight = 11;    // 導燈紅\nint greenLight = 10;  // 導燈綠\n\nvoid setup() {\n  pinMode(mainLight, OUTPUT);\n  pinMode(whiteLight, OUTPUT);\n  pinMode(redLight, OUTPUT);\n  pinMode(greenLight, OUTPUT);\n}\n\nvoid loop() {\n\n  // =====================\n  // 主燈：亮2秒，暗6秒\n  // =====================\n\n  digitalWrite(mainLight, HIGH);\n\n  // 導燈：亮2秒\n  digitalWrite(whiteLight, HIGH);\n  digitalWrite(redLight, HIGH);\n  digitalWrite(greenLight, HIGH);\n\n  delay(2000);\n\n  // 主燈、導燈全部熄滅\n  digitalWrite(mainLight, LOW);\n  digitalWrite(whiteLight, LOW);\n  digitalWrite(redLight, LOW);\n  digitalWrite(greenLight, LOW);\n\n  // 暗2秒（導燈週期）\n  delay(2000);\n\n  // =====================\n  // 主燈繼續暗\n  // 導燈再次亮2秒\n  // =====================\n\n  digitalWrite(whiteLight, HIGH);\n  digitalWrite(redLight, HIGH);\n  digitalWrite(greenLight, HIGH);\n\n  delay(2000);\n\n  // 導燈熄滅\n  digitalWrite(whiteLight, LOW);\n  digitalWrite(redLight, LOW);\n  digitalWrite(greenLight, LOW);\n\n  // 主燈暗到滿6秒\n  delay(2000);\n\n}", "球子山燈塔": "int ledPin = 13;\n\nvoid setup() {\n  pinMode(ledPin, OUTPUT);\n}\n\nvoid loop() {\n\n  // 燈亮 3 秒\n  digitalWrite(ledPin, HIGH);\n  delay(3000);\n\n  // 燈暗 2 秒\n  digitalWrite(ledPin, LOW);\n  delay(2000);\n\n}", "光華塔": "int redLED = 13;\n\nvoid setup() {\n  pinMode(redLED, OUTPUT);\n}\n\nvoid loop() {\n  digitalWrite(redLED, HIGH);  // 紅燈持續亮\n}", "野柳燈桿": "// 定義控制 LED 的引腳為 Pin 13\nconst int ledPin = 13;\n\nvoid setup() {\n  // 將 Pin 13 設定為輸出模式\n  pinMode(ledPin, OUTPUT);\n}\n\nvoid loop() {\n  // 1. 讓燈泡亮起白長閃光（每 10 秒亮 3 秒、暗 7 秒，即明 3 秒、暗 7 秒） \n  digitalWrite(ledPin, HIGH);\n  delay(3000); // 持續 3000 毫秒（3 秒）\n\n  // 2. 讓燈泡熄滅\n  digitalWrite(ledPin, LOW);\n  delay(7000); // 持續 7000 毫秒（7 秒）\n\n  // 總計：3 + 7 = 10 秒一個週期，隨後自動重新循環\n}", "彭佳嶼燈塔": "// 模擬彭佳嶼燈塔燈質 Fl W 15s（控制引腳改為 Pin 13）\n// 每 15 秒閃爍一次純白光\n\nconst int whitePin = 13; // 白色 LED 改接在 Pin 13\n\nvoid setup() {\n  // 將 Pin 13 設定為輸出模式\n  pinMode(whitePin, OUTPUT);\n}\n\nvoid loop() {\n  // === 【大閃光】 ===\n  digitalWrite(whitePin, HIGH);\n  delay(1000);  // 白燈亮 1 秒\n\n  // === 【長暗滅（大間隔）】 ===\n  digitalWrite(whitePin, LOW);\n  // 1秒(亮) + 14秒(暗) = 總共 15 秒一個週期\n  delay(14000); // 全暗 14 秒\n\n  // 自動跳回 loop() 開頭重新循環\n}"};
+const per=s=>s.reduce((a,b)=>a+b[1],0);
+const state=(s,t)=>{const P=per(s);let x=t%P;for(const [c,d] of s){if(x<d)return c;x-=d}return 0};
+const barHTML=(s,col)=>{const P=per(s);return s.map(([c,d])=>`<i style="width:${d/P*100}%;background:${c?C[col&&c==='w'?col:c]:'transparent'}"></i>`).join('')+'<b class="ph"></b>'};
+const players=[]; // {bulb,bar,seq,col}
+const t0=performance.now();
 
-(function(){const it=$('#intro');
-if(matchMedia('(prefers-reduced-motion:reduce)').matches||/^#g\d/.test(location.hash)){it.remove();return}
-const sheet=`<div class="sheet"><div class="np-top"><span>第 1 版</span><span>2026 年</span><span>北海岸燈塔特刊</span></div><div class="np-mast">拾光日報</div><div class="np-rule"></div><div class="np-head">從淡水到三貂角<br>十座燈塔的百年光芒</div><div class="np-cols"><i></i><i></i><i></i></div></div>`;
-const ph=[['1/1/5/6',0,'淡水燈塔',1000],['1/6/4/9',1,'富貴角燈塔',800],['1/9/3/13',2,'三貂角燈塔',600],['3/9/7/13',7,'彭佳嶼燈塔',900],['4/6/7/9',4,'基隆燈塔',900],['5/1/7/6',8,'鼻頭角燈塔',700]];
-it.innerHTML=`<div class="inside">${ph.map(p=>`<figure style="grid-area:${p[0]}"><img src="${art(p[1],0,p[3])}" alt=""><figcaption>${p[2]}</figcaption></figure>`).join('')}</div><div class="half l">${sheet}</div><div class="half r">${sheet}</div><button id="skip">略過</button>`;
-document.body.style.overflow='hidden';
-let t1,t2;const end=()=>{clearTimeout(t1);clearTimeout(t2);scrollTo({top:0,behavior:'instant'});document.body.style.overflow='';it.classList.add('done');setTimeout(()=>it.remove(),1000)};
-t1=setTimeout(()=>it.classList.add('open'),1300);t2=setTimeout(end,5000);
-it.addEventListener('click',end)})();
+/* intro */
+const intro=$('#intro');let iT;
+const endIntro=()=>{clearTimeout(iT);intro.classList.add('done');document.documentElement.classList.add('pop');document.body.classList.remove('intro');document.documentElement.style.overflow='';setTimeout(()=>intro.remove(),1000);$$('.hero .rv').forEach(e=>e.classList.add('in'))};
+if(matchMedia('(prefers-reduced-motion:reduce)').matches||location.hash.length>1){intro.remove();document.body.classList.remove('intro');document.documentElement.classList.add('pop')}
+else{document.documentElement.style.overflow='hidden';document.body.classList.add('intro');
+
+ iT=setTimeout(endIntro,3000);$('#skip').onclick=endIntro;intro.addEventListener('click',endIntro)}
+
+/* hero */
+const H=[[0,'1/span 2','1/span 3'],[1,'10/span 3','1/span 2'],[3,'3/span 2','4/span 2'],[4,'10/span 2','3/span 2'],[6,'1/span 2','5/span 2'],[7,'3/span 2','1/span 2'],[8,'12/span 1','5/span 2'],[9,'9/span 3','5/span 2']];
+$('#hero').innerHTML=`<div class="h-title rv"><span class="lab">燈塔 × 紙電路</span><h1><span class="sr">拾光 Pick up the light</span><i class="logo en" aria-hidden="true"></i></h1><p class="sub">拾起韶華：在紙層與頻率間，重繪島嶼的百年光芒</p><div class="col"><p>了解燈塔的故事與人文歷史，讀懂每一座燈塔獨一無二的閃爍節奏，再用一條銅箔膠帶，讓紙上的燈塔重新亮起來。</p></div><a class="go" href="#tape">[ 開始探索 ↓ ]</a></div>`;
+
+/* reveal */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+const watch=()=>$$('.rv:not(.in)').forEach(e=>{if(!e.closest('.hero')||!document.body.contains(intro))io.observe(e)});
+
+/* 燈質 types */
+if($('#types'))$('#types').innerHTML=TY.map((y,i)=>`<div class="type rv" style="--d:${(i%4)*.07}s"><div class="top"><h3>${y.n}</h3><span class="mono">${y.c}</span></div><p>${y.d}</p><div class="night-strip"><span class="bulb"></span><div class="bar">${barHTML(y.seq,y.col)}</div></div><div class="ex">${y.ex}</div></div>`).join('');
+$$('#types .type').forEach((el,i)=>players.push({bulb:el.querySelector('.bulb'),ph:el.querySelector('.ph'),seq:TY[i].seq,col:TY[i].col}));
+const hi=k=>{$$('#code span').forEach(s=>s.classList.toggle('hi',s.dataset.k===k))};
+$$('#parts div,#code span').forEach(d=>{d.addEventListener('mouseenter',()=>hi(d.dataset.k));d.addEventListener('mouseleave',()=>hi(''))});
+
+/* simulator data */
+const SIM=T.map((t,i)=>({...t,i})).filter(t=>t.seq);
+let cur=SIM[1];
+$('#simsel').innerHTML=SIM.map((s,k)=>`<option value="${k}">${s.n}　${s.nodata?'燈質待查':s.code}</option>`).join('');
+const st=$('#stars');let sh='';for(let i=0;i<120;i++){const r=Math.random(),x=(Math.random()*1240).toFixed(1),y=(Math.pow(Math.random(),1.3)*300).toFixed(1);sh+=`<circle cx="${x}" cy="${y}" r="${(r<.75?.4+Math.random()*.5:.9+Math.random()*.7).toFixed(2)}" opacity="${(.2+Math.random()*.7).toFixed(2)}"/>`}st.innerHTML=sh;
+let wv='';for(let i=0;i<6;i++)wv+=`<path d="M${-40+i*13} ${340+i*16} q20 -6 40 0${' t40 0'.repeat(33)}" opacity="${1-i*.13}"/>`;$('#waves').innerHTML=wv;
+let simStart=performance.now();
+const pick=k=>{cur=SIM[k];simStart=performance.now();$('#simsel').value=k;
+ const P=per(cur.seq);$('#tlbar').innerHTML=barHTML(cur.seq);
+ $('#ticks').innerHTML=[0,.25,.5,.75,1].map(f=>`<span>${(P*f).toFixed(P<10?1:0)}s</span>`).join('');
+ $('#readout').innerHTML=[['燈質',cur.code],['中文',cur.zh],['燈高 (m)',cur.h||'—'],['光程 (浬)',cur.r||'—']].map(([a,b])=>`<div><dt>${a}</dt><dd>${esc(b)}</dd></div>`).join('');
+ $('#est').textContent=cur.note?cur.note:cur.proj?`燈號 ${cur.no}｜明暗秒數依本專題的紙電路程式。`:cur.dark?'此燈已停止發光，燈表記為「熄」。':cur.est?`燈號 ${cur.no}｜燈表只記週期，閃光長度為示意。`:cur.src?cur.src+'。':`燈號 ${cur.no}｜明暗秒數依燈表記載。`;
+ const ms=cur.seq.map(([c,d])=>(c?'+':'-')+Math.round(d*1000));$('#code2').textContent=ARD[cur.n]||`// ${cur.n}  ${cur.code}`;
+ const o=$('#pcmode');if(o.value!=='F')o.value=String(k);};
+$('#simsel').addEventListener('change',e=>pick(+e.target.value));
+$('#pcmode').innerHTML='<option value="F">定光（直接接通）</option><optgroup label="北海岸燈塔燈質">'+SIM.map((t,k)=>`<option value="${k}">${esc(t.n)}　${esc(t.code)}</option>`).join('')+'</optgroup>';
+$('#pcmode').addEventListener('change',e=>{if(e.target.value!=='F')pick(+e.target.value)});
+pick(1);
+
+/* paper circuit */
+let swOn=false;
+$('#sw').onclick=()=>{swOn=!swOn;$('#sw').setAttribute('aria-pressed',swOn);$('#flap').style.transform=swOn?'scaleX(-1)':'none';$('#sw').textContent=swOn?'[ 掀起開關 ]':'[ 摺下開關 ]';$('#pcstate').textContent=swOn?'電路接通':'電路未接通'};
+$('#cp').onclick=async()=>{try{await navigator.clipboard.writeText($('#code2').textContent);$('#cpm').textContent='已複製'}catch(e){$('#cpm').textContent='請手動選取複製'}};
+
+/* tower gallery */
+const N=T.length;
+$('#tcards').innerHTML=T.map((t,i)=>`<div class="tcard"><button data-i="${i}" aria-label="${t.n}介紹"><div class="ph"><img src="img/${t.img[0]}.webp" alt="${t.n}插畫" loading="lazy"></div><div class="cap">${String(i+1).padStart(2,'0')}. ${t.n}</div></button></div>`).join('');
+const cards=$$('.tcard');let tIdx=-1;
+const towers=$('#towers');
+const tProg=()=>{const r=towers.getBoundingClientRect();return Math.min(1,Math.max(0,-r.top/(r.height-innerHeight)))};
+const drawT=()=>{const p=tProg(),fr=p*(N-1),fk=Math.min(N-2,Math.floor(fr)),fe=Math.min(1,Math.max(0,(fr-fk-.3)/.55)),f=fk+fe*fe*(3-2*fe),sx=innerWidth<700?52:34,sy=innerWidth<700?16:21;
+ cards.forEach((c,i)=>{const d=i-f,a=Math.abs(d);c.style.transform=`translate(calc(-50% + ${d*sx}vw), calc(-50% + ${-d*sy}vh)) scale(${Math.max(.35,1-a*.26)}) rotate(${d*3}deg)`;c.style.opacity=Math.max(0,1-a*.5);c.style.zIndex=100-Math.round(a*10);c.style.pointerEvents=a<.5?'auto':'none';c.classList.toggle('act',a<.5)});
+ $('#tbar').style.width=p*100+'%';const k=Math.min(N-1,Math.round(f));if(k!==tIdx){tIdx=k;const t=T[k];$('#tno').textContent=`${String(k+1).padStart(2,'0')} / ${N}　${t.code!=='—'?t.code:''}`;$('#tname').textContent=t.n;$('#ttag').textContent=t.tag}};
+const goT=k=>{k=Math.max(0,Math.min(N-1,k));const y=towers.offsetTop+(towers.offsetHeight-innerHeight)*(k===0?0:(k-.15)/(N-1))+2;lenis?lenis.scrollTo(y,{duration:1.1}):scrollTo({top:y,behavior:'smooth'})};
+$('#tprev').onclick=()=>goT(tIdx-1);$('#tnext').onclick=()=>goT(tIdx+1);
+addEventListener('keydown',e=>{const r=towers.getBoundingClientRect();if(r.top<=1&&r.bottom>=innerHeight-1&&!dlg.open){if(e.key==='ArrowRight'){goT(tIdx+1);e.preventDefault()}if(e.key==='ArrowLeft'){goT(tIdx-1);e.preventDefault()}}});
+
+/* dialog */
+const dlg=$('#dlg');
+const openD=i=>{const t=T[i];$('#dpics').innerHTML=t.img.map((s,k)=>`<img src="img/${s}.webp" alt="${t.n}插畫 ${k+1}"${k?'':' class="on"'}>`).join('')+(t.img.length>1?`<span class="cnt">1 / ${t.img.length}</span>`:'');
+ const rows=[['燈號',t.no,1],['燈質',t.code,1],['光態',t.zh],['燈高 (m)',t.h||'—',1],['光程 (浬)',t.r||'—',1],['光力 (燭光)',t.cd||'—',1],['構造',t.st||'—'],['位置',t.pos||'—',1],['地址',t.addr],['興建年代',t.yr]];
+ $('#dtxt').innerHTML=`<section class="dsec"><span class="lab dr">${String(i+1).padStart(2,'0')} / ${N}　${esc(t.tag)}</span><h2 class="dr">${esc(t.n)}</h2><blockquote class="dr">「${esc(t.q)}」</blockquote><span class="dhint dr">向下捲動 ↓</span></section><section class="dsec"><span class="lab dr">介紹</span>${t.t.split('\n').map(p=>`<p class="dr">${esc(p)}</p>`).join('')}</section><section class="dsec"><span class="lab dr">燈塔資料</span><dl class="dr">${rows.filter(r=>r[1]&&r[1]!=='—').map(([a,b,m])=>`<div><dt>${a}</dt><dd${m?' class="m"':''}>${esc(b)}</dd></div>`).join('')}</dl>${t.fog?`<p class="dr" style="margin-bottom:14px"><a class="go" href="${t.fog}" target="_blank" rel="noopener">[ 觀看富貴角電霧號影片 ↗ ]</a></p>`:''}${t.src?`<p class="mono soft dr" style="font-size:12px;margin-bottom:14px">${esc(t.src)}</p>`:''}${t.seq&&!t.dark?`<button class="btn dr" id="dsim">[ 在模擬器中點亮 ]</button>`:''}</section>`;
+ const box=$('#dlg .dl');box.scrollTop=0;
+ dlg.showModal();lenis&&lenis.stop();document.documentElement.style.overflow='hidden';requestAnimationFrame(()=>dlg.classList.add('show'));
+ dio&&dio.disconnect();dio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');dio.unobserve(e.target)}}),{root:box,rootMargin:'0px 0px -12% 0px'});
+ $$('#dtxt .dr').forEach((e,k)=>{e.style.transitionDelay=(k<4?k*.1+.15:0)+'s';dio.observe(e)});
+ const ims=$$('#dpics img'),cnt=$('#dpics .cnt');box.onscroll=()=>{if(ims.length<2)return;const p=box.scrollTop/Math.max(1,box.scrollHeight-box.clientHeight),k=Math.min(ims.length-1,Math.floor(p*ims.length*.999));ims.forEach((m,n)=>m.classList.toggle('on',n===k));if(cnt)cnt.textContent=`${k+1} / ${ims.length}`};
+ const b=$('#dsim');if(b)b.onclick=()=>{closeD();pick(SIM.findIndex(s=>s.i===i));setTimeout(()=>{const y=$('#sim').offsetTop;lenis?lenis.scrollTo(y,{duration:1.4}):scrollTo({top:y,behavior:'smooth'})},350)}};
+let dio=null;
+const closeD=()=>{dlg.classList.remove('show');setTimeout(()=>{dlg.close();document.documentElement.style.overflow='';lenis&&lenis.start()},350)};
+$('#dx').onclick=closeD;dlg.addEventListener('click',e=>{if(e.target===dlg)closeD()});dlg.addEventListener('cancel',e=>{e.preventDefault();closeD()});
+$('#tcards').addEventListener('click',e=>{const b=e.target.closest('button');if(b)openD(+b.dataset.i)});
+$('#topen').onclick=()=>openD(tIdx);
+document.addEventListener('click',e=>{const a=e.target.closest('.hopen');if(a){e.preventDefault();goT(+a.dataset.i);setTimeout(()=>openD(+a.dataset.i),1300)}});
+
+/* game */
+const GP=SIM.filter(s=>!s.dark&&!s.hist);let gq=null,gs=0,gn=0,gStart=0,gDone=false;
+const ask=()=>{if(gn>=10){gs=0;gn=0;$('#gscore').textContent='得分 0 / 10'}const pool=[...GP];gq=pool.splice(Math.floor(Math.random()*pool.length),1)[0];const ch=[gq];const P=per(gq.seq);
+ const others=pool.filter(s=>s.code!==gq.code);
+ while(ch.length<4&&others.length)ch.push(others.splice(Math.floor(Math.random()*others.length),1)[0]);ch.sort(()=>Math.random()-.5);
+ gStart=performance.now();gDone=false;$('#gbar').innerHTML=barHTML(gq.seq);$('#gbar').style.visibility='hidden';
+ $('#opts').innerHTML=ch.map(s=>`<button data-n="${esc(s.n)}">${esc(s.n)}</button>`).join('');$('#gmsg').textContent=`第 ${gn+1} / 10 題｜觀察燈光，週期約 ${P} 秒。`;$('#gstart').textContent='[ 下一題 ]'};
+$('#gstart').onclick=ask;
+$('#opts').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||gDone)return;gDone=true;gn++;const ok=b.dataset.n===gq.n;if(ok)gs++;
+ $$('#opts button').forEach(x=>{if(x.dataset.n===gq.n)x.classList.add('ok');else if(x===b)x.classList.add('no')});$('#gbar').style.visibility='visible';
+ $('#gmsg').textContent=(ok?'答對了！':'差一點。')+`這是${gq.n}：${gq.code}（${gq.zh}）。`+(gn>=10?`　10 題完成，總分 ${gs} / 10！`:'');$('#gscore').textContent=`得分 ${gs} / 10　第 ${gn} / 10 題`;if(gn>=10)$('#gstart').textContent='[ 再玩一次 ]'});
+
+/* scroll-driven */
+const tape=$('#tape'),strip=$('#strip'),panes=$$('.pane'),led=$('#led'),rings=$('#rings'),prog=$('#prog');
+const secs=['idea','paper','towers','sim'].map(id=>document.getElementById(id));const navA=$$('#nav a');
+const hdr=document.querySelector('header');
+const onScroll=()=>{hdr.classList.toggle('sc',scrollY>8);const r=tape.getBoundingClientRect(),p=Math.min(1,Math.max(0,-r.top/(r.height-innerHeight)));
+ const top=strip.offsetTop,max=innerHeight-top-40;strip.style.height=Math.max(0,p*max*1.04)+'px';rings.style.strokeDashoffset=-p*900;
+ const k=p<.24?0:p<.5?1:p<.8?2:3;panes.forEach((e,i)=>e.classList.toggle('on',i===k&&p>.02));
+ led.classList.toggle('on',p>.72);led.classList.toggle('lit',p>.84);$('#tick').style.opacity=p>.05?0:1;
+ drawT();const h=document.documentElement;prog.style.width=scrollY/(h.scrollHeight-innerHeight)*100+'%';
+ let a=-1;secs.forEach((s,i)=>{if(s.getBoundingClientRect().top<innerHeight*.4)a=i});navA.forEach((n,i)=>n.classList.toggle('on',i===a))};
+let lenis=null;
+try{if(window.Lenis&&!matchMedia('(prefers-reduced-motion:reduce)').matches){lenis=new Lenis({lerp:.075,smoothWheel:true,wheelMultiplier:.9,touchMultiplier:1.2});lenis.on('scroll',onScroll);const raf=t=>{lenis.raf(t);requestAnimationFrame(raf)};requestAnimationFrame(raf)}}catch(e){lenis=null}
+addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a||a.classList.contains('hopen'))return;const el=document.getElementById(a.getAttribute('href').slice(1));if(!el)return;e.preventDefault();lenis?lenis.scrollTo(el,{duration:1.3,offset:el.id==='top'?0:0}):el.scrollIntoView({behavior:'smooth'})});
+
+/* light engine */
+const scene=$('#scene'),lamp=$('#lampc'),light=$('#light'),clock=$('#sclock');
+const tick=now=>{const t=(now-t0)/1000;
+ players.forEach(p=>{const c=state(p.seq,t),P=per(p.seq);const col=c?C[p.col&&c==='w'?p.col:c]:0;p.bulb.style.background=col||'#1d4a85';p.bulb.style.boxShadow=col?`0 0 12px 3px ${col}`:'none';p.ph.style.left=(t%P)/P*100+'%'});
+ const ts=(now-simStart)/1000,c=cur.dark?0:state(cur.seq,ts),P=per(cur.seq);light.style.opacity=c?1:0;if(c)scene.style.color=C[c];lamp.setAttribute('fill',c?C[c]:'#1d4a85');
+ const ph=$('#tlbar .ph');if(ph){ph.style.left=(ts%P)/P*100+'%';ph.classList.toggle('dk',!!c)}clock.textContent=`${cur.n}　t = ${(ts%P).toFixed(1).padStart(4,' ')} s / ${P} s`;
+ const pm=$('#pcmode').value,ledOn=swOn&&(pm==='F'||state(SIM[+pm].seq,ts));$('#glowc').setAttribute('opacity',ledOn?1:0);$('#ledc').setAttribute('fill',ledOn?'#fff3a8':'#fffbe6');
+ if(gq){const gt=(now-gStart)/1000,gc=state(gq.seq,gt),gb=$('#gbulb');gb.style.background=gc?C[gc]:'#1d4a85';gb.style.boxShadow=gc?`0 0 18px 5px ${C[gc]}`:'none';const gp=$('#gbar .ph');if(gp){gp.style.left=(gt%per(gq.seq))/per(gq.seq)*100+'%';gp.classList.toggle('dk',!!gc)}}
+ requestAnimationFrame(tick)};
+requestAnimationFrame(tick);
+watch();onScroll();
+if(!document.body.contains(intro))$$('.hero .rv').forEach(e=>e.classList.add('in'));
+}
 </script>
 </body>
 </html>
