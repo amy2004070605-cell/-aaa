@@ -582,7 +582,9 @@ $('#hero').innerHTML=`<div class="h-title rv"><span class="lab">燈塔 × 紙電
  let W=0,H=0,R=1,B=60,boxes=[],ok=true,vis=true,dirty=true,init=false;const m={x:0,y:0,x2:0,y2:0,s:0};
  const size=()=>{R=Math.min(2,devicePixelRatio||1);const r=hero.getBoundingClientRect();W=Math.round(r.width*R);H=Math.round(r.height*R);if(!W||!H)return;
   cv.width=src.width=W;cv.height=src.height=H;
-  sctx.fillStyle='#fff';sctx.fillRect(0,0,W,H);if(img.naturalWidth){const k=(W/H<1?Math.min:Math.max)(W/img.naturalWidth,H/img.naturalHeight),iw=img.naturalWidth*k,ih=img.naturalHeight*k;sctx.drawImage(img,(W-iw)/2,(H-ih)/2,iw,ih)}
+  sctx.fillStyle='#fff';sctx.fillRect(0,0,W,H);if(img.naturalWidth){const k=(W/H<1?Math.min:Math.max)(W/img.naturalWidth,H/img.naturalHeight),iw=img.naturalWidth*k,ih=img.naturalHeight*k;const ix=(W-iw)/2,iy=(H-ih)/2,t=document.createElement('canvas');t.width=W;t.height=H;const tc=t.getContext('2d');tc.drawImage(img,ix,iy,iw,ih);
+   const y0=Math.max(0,iy),y1=Math.min(H,iy+ih),gr=tc.createLinearGradient(0,y0,0,y1);[[0,0],[.1,1],[.7,1],[.86,.45],[1,0]].forEach(([o,a])=>gr.addColorStop(o,`rgba(0,0,0,${a})`));
+   tc.globalCompositeOperation='destination-in';tc.fillStyle=gr;tc.fillRect(0,0,W,H);sctx.drawImage(t,0,0)}
   B=Math.round((innerWidth<700?44:64)*R);boxes=[];for(let x=0;x<=W;x+=B)for(let y=0;y<=H;y+=B)boxes.push({x,y,s:0});
   if(!init){init=true;m.x=m.x2=W/2;m.y=m.y2=H*.46}dirty=true};
  const draw=()=>{ctx.clearRect(0,0,W,H);ctx.drawImage(src,0,0);if(RM)return;
