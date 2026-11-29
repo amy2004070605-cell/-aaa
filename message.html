@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>留言給我們｜拾光</title>
+<link rel="preload" as="image" href="img/logo.png">
+<link rel="preload" as="image" href="img/logo-en.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:'GenSen Rounded TW';src:url(fonts/gensen-L.woff) format('woff');font-weight:300;font-style:normal;font-display:swap}
+@font-face{font-family:'GenSen Rounded TW';src:url(fonts/gensen-R.woff) format('woff');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'GenSen Rounded TW';src:url(fonts/gensen-M.woff) format('woff');font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:'GenSen Rounded TW';src:url(fonts/gensen-B.woff) format('woff');font-weight:700;font-style:normal;font-display:swap}
+:root{color-scheme:light;--bg:#fff;--ink:#0a3468;--soft:#4f6a8a;--line:#d3e4f2;--blue:#289eff;--blue2:#289eff;--aqua:#42fafe;--mint:#d6ffd1;--pale:#e3f2ff;--grid:#eef0f2 url(img/grid.webp) center/cover no-repeat;--pale2:#f2fbff;--cu:#c27a4f;--night:#0a3468;--night2:#123f7a;--lw:#fff3c4;--lr:#ff6a5c;--lg:#79efa6;
+--mono:'Roboto Mono','GenSen Rounded TW',ui-monospace,monospace;--sans:'Roboto Mono','GenSen Rounded TW','Noto Sans TC',system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0;margin:0;padding:0}
+html{scroll-padding-top:64px}
+body{background:var(--bg);color:var(--ink);font:15px/1.9 var(--sans);letter-spacing:.02em;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--blue2);outline-offset:3px}
+.mono{font-family:var(--mono);font-size:12.5px;letter-spacing:-.02em;line-height:1.4}
+.band{padding:clamp(72px,10vw,150px) max(5vw,18px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lab{font-family:var(--mono);font-size:12.5px;letter-spacing:-.02em;color:var(--soft);display:block;margin-bottom:18px}
+h2{font-weight:400;font-size:clamp(30px,4.2vw,48px);line-height:1.2;letter-spacing:.04em;text-wrap:balance}
+h3{font-weight:500;font-size:17px;letter-spacing:.04em}
+.col{max-width:380px}
+.col p+p{margin-top:1.1em}
+header{position:fixed;inset:0 0 auto;z-index:40;transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1),box-shadow .4s;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px max(2.2vw,16px);color:var(--ink);background:rgba(255,255,255,.94);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 1px 0 transparent;pointer-events:none}
+header.sc{box-shadow:0 1px 0 var(--line)}
+header a,header button{pointer-events:auto;text-decoration:none}
+.brand{font-family:var(--mono);font-size:12.5px;letter-spacing:-.02em}
+nav{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
+nav a{font-family:var(--mono);font-size:12.5px;letter-spacing:-.02em;padding:6px 0}
+nav a span{font-family:var(--sans);font-size:13px;letter-spacing:.06em}
+.logo{display:inline-block;background:currentColor;-webkit-mask:url(img/logo.png) center/contain no-repeat;mask:url(img/logo.png) center/contain no-repeat;aspect-ratio:1525/460;vertical-align:middle}
+.logo.en{-webkit-mask-image:url(img/logo-en.png);mask-image:url(img/logo-en.png);aspect-ratio:1525/687}
+.btn{font-family:var(--mono);font-size:12.5px;letter-spacing:-.02em;border:1px solid var(--ink);border-radius:30px;padding:10px 18px;min-height:44px;transition:background .3s,color .3s}
+.btn:hover,.btn[aria-pressed=true]{background:var(--ink);color:#fff}
+footer{padding:28px max(5vw,18px,calc((100% - 1240px) / 2));border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;color:var(--soft)}
+footer .btn{color:var(--ink)}footer .btn:hover{color:#fff}
+.rv{opacity:0;transform:translateY(26px);transition:opacity 1s cubic-bezier(.2,.7,.2,1),transform 1s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.rv.in{opacity:1;transform:none}
+main{background:var(--grid);background-attachment:fixed;min-height:100vh;padding:clamp(110px,14vw,170px) max(5vw,18px) clamp(90px,10vw,140px);position:relative}
+.mwrap{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,6vw,90px);align-items:start}
+.intro h1{font-weight:400;font-size:clamp(32px,4.4vw,54px);line-height:1.2;letter-spacing:.04em;margin-bottom:22px}
+.intro p{max-width:380px;color:var(--soft)}
+.intro .back{display:inline-flex;align-items:center;margin-top:30px;text-decoration:none}
+.note{position:relative;background:#fff;border-radius:4px;padding:clamp(30px,4vw,52px) clamp(22px,4vw,52px) clamp(26px,3vw,40px);box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 0 0 1px rgba(10,52,104,.05),0 30px 60px -30px rgba(20,60,100,.35)}
+.note::before{content:"";position:absolute;left:50%;top:-16px;width:150px;height:36px;margin-left:-75px;background:#fff59d;opacity:.7;transform:rotate(-2.5deg);clip-path:polygon(3.5% 0,96.5% 0,100% 4.5%,96.5% 9.1%,100% 13.6%,96.5% 18.2%,100% 22.7%,96.5% 27.3%,100% 31.8%,96.5% 36.4%,100% 40.9%,96.5% 45.5%,100% 50%,96.5% 54.5%,100% 59.1%,96.5% 63.6%,100% 68.2%,96.5% 72.7%,100% 77.3%,96.5% 81.8%,100% 86.4%,96.5% 90.9%,100% 95.5%,96.5% 100%,3.5% 100%,0 95.5%,3.5% 90.9%,0 86.4%,3.5% 81.8%,0 77.3%,3.5% 72.7%,0 68.2%,3.5% 63.6%,0 59.1%,3.5% 54.5%,0 50%,3.5% 45.5%,0 40.9%,3.5% 36.4%,0 31.8%,3.5% 27.3%,0 22.7%,3.5% 18.2%,0 13.6%,3.5% 9.1%,0 4.5%)}
+.f{display:grid;gap:22px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.f label,.f legend{display:block;font-family:var(--mono);font-size:12.5px;letter-spacing:-.02em;color:var(--soft);margin-bottom:6px}
+.f label em{font-style:normal;color:var(--blue)}
+.f input[type=text],.f input[type=email],.f textarea{width:100%;font:inherit;color:var(--ink);background:transparent;border:0;border-bottom:1px solid var(--line);padding:8px 0;border-radius:0;transition:border-color .3s}
+.f textarea{min-height:170px;resize:vertical;line-height:1.9;background-image:repeating-linear-gradient(transparent 0 calc(1.9em - 1px),var(--line) calc(1.9em - 1px) 1.9em);background-position:0 7px;border-bottom:0}
+.f input:focus,.f textarea:focus{outline:0;border-color:var(--blue)}
+fieldset{border:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips input{position:absolute;opacity:0;pointer-events:none}
+.chips label{margin:0;cursor:pointer;color:var(--ink);border:1px solid var(--line);border-radius:30px;padding:7px 14px;transition:background .3s,color .3s,border-color .3s}
+.chips input:checked+label{background:var(--ink);color:#fff;border-color:var(--ink)}
+.chips input:focus-visible+label{outline:2px solid var(--blue);outline-offset:2px}
+.cnt{text-align:right;font-family:var(--mono);font-size:11.5px;color:var(--soft);margin-top:4px}
+.act{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:6px}
+.st{font-family:var(--mono);font-size:12.5px;color:var(--soft);min-height:1.4em}
+.st.ok{color:#1f8a4c}.st.err{color:#c0392b}
+.btn[disabled]{opacity:.45;pointer-events:none}
+.boardwrap{max-width:1240px;margin:clamp(70px,9vw,120px) auto 0}
+.bhead{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.bhead h2{font-weight:400;font-size:clamp(26px,3.4vw,40px);letter-spacing:.04em;line-height:1.2}
+.bhead .hint{font-family:var(--mono);font-size:12px;color:var(--soft)}
+.board{position:relative;border-radius:6px;padding:clamp(14px,1.6vw,20px);background:linear-gradient(180deg,#f4f6f8,#d5dadf 45%,#eef1f3 55%,#c9cfd5);box-shadow:0 30px 60px -30px rgba(20,40,70,.45),0 2px 0 rgba(255,255,255,.8) inset,0 -2px 0 rgba(0,0,0,.08) inset}
+.board::before,.board::after{display:none;content:"";position:absolute;width:34px;height:34px;background:linear-gradient(135deg,#e9ecef,#b9c0c7);border-radius:4px;box-shadow:0 1px 2px rgba(0,0,0,.2)}
+.board::before{left:4px;top:4px}.board::after{right:4px;bottom:4px}
+.cork{position:relative;z-index:1;min-height:420px;border-radius:2px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .2 0 0 0 0 .08 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E"),radial-gradient(120% 90% at 30% 20%,#d6a874,#b98653 70%,#a87445);box-shadow:inset 0 2px 6px rgba(60,30,10,.45),inset 0 0 0 1px rgba(80,45,15,.25);padding:clamp(30px,4vw,56px) clamp(18px,3vw,44px) clamp(26px,3vw,40px);column-width:250px;column-gap:clamp(22px,3vw,40px)}
+.card{position:relative;break-inside:avoid;display:inline-block;width:100%;margin:0 0 clamp(26px,3vw,38px);background:var(--pc,#fff);color:#23324a;padding:22px 20px 18px;border-radius:2px;transform:translate(var(--tx,0),var(--ty,0)) rotate(var(--rot,0deg));box-shadow:0 2px 3px rgba(40,20,5,.25),6px 12px 18px -8px rgba(40,20,5,.45)}
+.card.pc{padding:12px 12px 16px;background:#fff}
+.card .ln{position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(transparent 0 27px,rgba(40,120,200,.16) 27px 28px);opacity:var(--lines,0)}
+.card .mh{position:relative;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:baseline;font-family:var(--mono);font-size:11.5px;color:#6b7a8c;margin-bottom:8px}
+.card .mh b{font-family:var(--sans);font-weight:500;font-size:15px;color:#0a3468;letter-spacing:.04em}
+.card .tg{display:inline-block;font-family:var(--mono);font-size:11px;border:1px solid rgba(10,52,104,.25);border-radius:20px;padding:0 8px;margin-bottom:6px;color:#0a3468}
+.card p{position:relative;white-space:pre-wrap;overflow-wrap:anywhere;font-size:14.5px;line-height:1.95}
+.card .em{position:relative;margin-top:10px;font-family:var(--mono);font-size:11.5px;color:#4f6a8a;overflow-wrap:anywhere}
+.card .del{position:relative;margin-top:10px;font-family:var(--mono);font-size:11.5px;color:#c0392b;text-decoration:underline;text-underline-offset:3px}
+.pin{position:absolute;left:var(--px,50%);top:-9px;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0 2px,var(--pin,#e53935) 3px 60%,color-mix(in srgb,var(--pin,#e53935) 60%,#000) 100%);box-shadow:2px 4px 4px rgba(0,0,0,.35);z-index:2}
+.pin::after{content:"";position:absolute;left:8px;top:14px;width:2px;height:7px;background:linear-gradient(#999,#666);transform:rotate(18deg);opacity:.5;z-index:-1}
+.card.out{transition:opacity .45s,transform .45s;opacity:0;transform:translate(var(--tx,0),calc(var(--ty,0px) + 30px)) rotate(calc(var(--rot,0deg) * 3)) scale(.96)}
+.card .del[disabled]{opacity:.6}
+.card.new{animation:pinin .9s cubic-bezier(.2,.8,.25,1) both}
+@keyframes pinin{from{opacity:0;transform:translate(var(--tx,0),calc(var(--ty,0px) - 40px)) rotate(calc(var(--rot,0deg) * 3)) scale(1.06)}to{opacity:1}}
+.empty{column-span:all;max-width:300px;margin:30px auto;--rot:-2deg;text-align:center}
+[hidden]{display:none!important}
+/* 左側選單 */
+.burger{display:inline-flex;flex-direction:column;justify-content:center;gap:3px;width:34px;height:34px;padding:0 4px}
+.burger i{display:block;height:4px;border-radius:4px;background:var(--ink);transition:background .3s}
+.burger:hover i,.burger[aria-expanded=true] i{background:var(--blue)}
+#mback{position:fixed;inset:0;z-index:60;background:rgba(10,26,43,.4);opacity:0;pointer-events:none;transition:opacity .5s}
+#mback.on{opacity:1;pointer-events:auto}
+#mdrawer{position:fixed;top:0;left:0;bottom:0;z-index:61;width:min(300px,86vw);background:#fff;color:var(--ink);border-radius:0 14px 14px 0;overflow-y:auto;overscroll-behavior:contain;transform:translate3d(-100%,0,0);visibility:hidden;transition:transform .55s cubic-bezier(.2,.7,.2,1),visibility 0s .55s;box-shadow:24px 0 50px -24px rgba(10,52,104,.4)}
+#mdrawer.on{transform:none;visibility:visible;transition:transform .55s cubic-bezier(.2,.7,.2,1),visibility 0s}
+#mdrawer .mtop{display:flex;justify-content:space-between;align-items:center;padding:18px 22px;border-bottom:1px solid var(--line)}
+#mdrawer .mtop b{font-weight:700;font-size:16px;letter-spacing:.08em}
+#mdrawer .mx{font-family:var(--mono);font-size:12px;color:var(--soft);padding:6px 0}
+#mdrawer .mx:hover{color:var(--blue)}
+#mdrawer .mg{padding:18px 22px 16px;border-bottom:1px solid var(--line)}
+#mdrawer .mg:last-child{border-bottom:0}
+#mdrawer .mg h4{display:flex;align-items:center;gap:10px;font-weight:700;font-size:16px;letter-spacing:.06em;margin-bottom:6px}
+#mdrawer .mg h4 a{text-decoration:none}
+#mdrawer .mg h4 a:hover{color:var(--blue)}
+#mdrawer .mg svg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#mdrawer .mg ul{list-style:none}
+#mdrawer .mg li a{display:block;padding:6px 0;font-size:14.5px;letter-spacing:.06em;text-decoration:none;color:#33434f;transition:color .25s}
+#mdrawer .mg li a:hover{color:var(--blue)}
+@media(max-width:860px){main{background-attachment:scroll}.mwrap{grid-template-columns:1fr}.row2{grid-template-columns:1fr}nav{display:none}}
+</style>
+</head>
+<body>
+<header class="sc">
+  <span style="display:flex;gap:14px;align-items:center"><button class="burger" type="button" data-mopen aria-label="開啟選單" aria-expanded="false" aria-controls="mdrawer"><i></i><i></i><i></i></button><a class="brand" href="index.html" aria-label="回到拾光首頁"><i class="logo" style="height:18px"></i></a></span>
+  <nav><a href="index.html#idea">[ <span>理念</span> ]</a><a href="index.html#paper">[ <span>紙電路</span> ]</a><a href="index.html#towers">[ <span>燈塔</span> ]</a><a href="index.html#sim">[ <span>模擬器</span> ]</a></nav>
+  <a class="brand" href="index.html#contact">關於專題</a>
+</header>
+<div id="mback"></div>
+<aside id="mdrawer" aria-hidden="true" aria-label="選單">
+  <div class="mtop"><b>選單</b><button class="mx" id="mx" type="button">[ 關閉 ]</button></div>
+  <div class="mg"><h4><svg viewBox="0 0 24 24"><path d="M10 21l1-12h2l1 12z"/><path d="M8 9h8M10 9V5h4v4M11 5l1-2 1 2"/></svg><a href="index.html">網站導覽</a></h4>
+    <ul><li><a href="index.html#idea">理念</a></li><li><a href="index.html#paper">紙電路</a></li><li><a href="index.html#towers">燈塔</a></li><li><a href="index.html#sim">模擬器</a></li><li><a href="index.html#contact">關於專題</a></li></ul></div>
+  <div class="mg"><h4><svg viewBox="0 0 24 24"><path d="M5 4h10l4 4v12H5z"/><path d="M15 4v4h4M8.5 12h7M8.5 15.5h5"/></svg><a href="#top">留言板</a></h4>
+    <ul><li><a href="#top">寫一張紙條</a></li></ul></div>
+</aside>
+<main id="top">
+<div class="mwrap">
+  <div class="intro rv">
+    <span class="lab" style="font-family:var(--mono);font-size:12.5px;color:var(--soft);display:block;margin-bottom:18px">留言給我們</span>
+    <h1>寫一張紙條，<br>寄給拾光</h1>
+    <p>合作邀約、展覽或課程、一段你和燈塔的記憶，或只是想說聲你好——都歡迎留在這裡。我們會親自讀每一則留言。</p>
+    <a class="btn back" href="index.html">[ ← 回到首頁 ]</a>
+  </div>
+  <div class="rv" style="--d:.12s">
+    <form class="note f" id="form" novalidate>
+      <div class="row2">
+        <div><label for="nm">稱呼 <em>*</em></label><input id="nm" name="nm" type="text" maxlength="40" autocomplete="name" required></div>
+        <div><label for="em">Email（選填，只有拾光團隊看得到）</label><input id="em" name="em" type="email" maxlength="120" autocomplete="email"></div>
+      </div>
+      <fieldset><legend>留言類型</legend><div class="chips">
+        <input type="radio" name="tp" id="t5" value="建議" checked><label for="t5">建議</label>
+        <input type="radio" name="tp" id="t2" value="展覽・課程"><label for="t2">展覽・課程</label>
+        <input type="radio" name="tp" id="t3" value="燈塔故事"><label for="t3">燈塔故事</label>
+        <input type="radio" name="tp" id="t1" value="合作邀約"><label for="t1">合作邀約</label>
+        <input type="radio" name="tp" id="t4" value="其他"><label for="t4">其他</label>
+      </div></fieldset>
+      <div><label for="tx">留言 <em>*</em></label><textarea id="tx" name="tx" maxlength="600" required placeholder="想對我們說些什麼？"></textarea><div class="cnt"><span id="cn">0</span> / 600</div></div>
+      <div class="act"><span class="st" id="st" role="status" aria-live="polite"></span><button class="btn" id="sb" type="submit">[ 送出留言 ]</button></div>
+    </form>
+    
+  </div>
+</div>
+<section class="boardwrap rv" id="wall" hidden style="--d:.2s"><div class="bhead"><div><span class="lab" style="font-family:var(--mono);font-size:12.5px;color:var(--soft);display:block;margin-bottom:12px">留言牆</span><h2>大家留下的紙條</h2></div><span class="hint" id="bhint">載入中…</span></div><div class="board"><div class="cork" id="cork"></div></div></section>
+</main>
+<footer class="mono"><span>© 2026 拾光</span><a class="btn" href="index.html" style="text-decoration:none;display:inline-flex;align-items:center">[ 回到首頁 ]</a></footer>
+<script>
+(()=>{
+const q=s=>document.querySelector(s);
+const dr=q('#mdrawer'),bk=q('#mback');let lastF=null;
+const setExp=v=>document.querySelectorAll('[data-mopen]').forEach(b=>b.setAttribute('aria-expanded',v));
+const openM=()=>{if(dr.classList.contains('on'))return;lastF=document.activeElement;dr.classList.add('on');bk.classList.add('on');dr.setAttribute('aria-hidden','false');setExp('true');setTimeout(()=>q('#mx').focus({preventScroll:true}),80)};
+const closeM=keep=>{dr.classList.remove('on');bk.classList.remove('on');dr.setAttribute('aria-hidden','true');setExp('false');if(!keep&&lastF&&lastF.focus)lastF.focus({preventScroll:true})};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-mopen]');if(b){e.preventDefault();dr.classList.contains('on')?closeM():openM()}});
+q('#mx').onclick=()=>closeM();bk.onclick=()=>closeM();
+dr.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;e.preventDefault();closeM(true);const t=document.getElementById(a.getAttribute('href').slice(1));if(t)setTimeout(()=>(t.id==='top'?scrollTo({top:0,behavior:'smooth'}):t.scrollIntoView({behavior:'smooth',block:'start'})),200)});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&dr.classList.contains('on'))closeM()});
+})();
+</script>
+<script>
+const $=s=>document.querySelector(s);
+const MAIL='aaaaaaa070605@gmail.com';
+const form=$('#form'),st=$('#st'),sb=$('#sb'),tx=$('#tx'),cn=$('#cn'),cork=$('#cork'),bh=$('#bhint');
+const say=(t,c)=>{st.textContent=t;st.className='st'+(c?' '+c:'')};
+tx.addEventListener('input',()=>{cn.textContent=tx.value.length});
+requestAnimationFrame(()=>document.querySelectorAll('.rv').forEach(e=>e.classList.add('in')));
+const el=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e};
+const fmt=t=>{try{return new Date(t).toLocaleDateString('zh-TW',{year:'numeric',month:'2-digit',day:'2-digit'})}catch(e){return''}};
+const hash=str=>{let h=2166136261;for(const c of String(str))h=Math.imul(h^c.charCodeAt(0),16777619);return h>>>0};
+const PAPER=['#ffffff','#fff8c6','#e3f2ff','#e6ffe1','#fdeee6','#ffffff'],PINS=['#e53935','#43a047','#1e88e5','#8e24aa','#fb8c00','#00acc1'];
+let db=null,uid=null,canWrite=false,isOwn=false,isAdm=false,ready=false,emails={},lastItems=[],seen=new Set(),firstPaint=true,myNew=null;
+function card(it){const h=hash(it.id||it.at),c=el('article','card');
+  const rot=((h%900)/100-4.5).toFixed(2),tx=((h>>>4)%14-7)+'px',ty=((h>>>8)%10)+'px';
+  c.style.cssText=`--rot:${rot}deg;--tx:${tx};--ty:${ty};--pc:${PAPER[(h>>>12)%PAPER.length]};--pin:${PINS[(h>>>16)%PINS.length]};--px:${30+(h>>>20)%40}%;--lines:${(h>>>24)%3===0?1:0}`;
+  c.append(el('span','ln'),el('i','pin'));
+  if(it.type)c.append(el('span','tg',String(it.type)));
+  const mh=el('div','mh');mh.append(el('b',null,String(it.name||'匿名')),el('span',null,fmt(it.at)));c.append(mh,el('p',null,String(it.text||'')));
+  if(isAdm&&emails[it.id])c.append(el('div','em','✉ '+emails[it.id]));
+  if(isOwn){const d=el('button','del','移除這張紙條');d.type='button';let arm=0,t=0;d.onclick=()=>{if(!arm){arm=1;d.textContent='再按一次確認移除（無法復原）';clearTimeout(t);t=setTimeout(()=>{arm=0;d.textContent='移除這張紙條'},4000);return}clearTimeout(t);d.disabled=true;d.textContent='移除中…';removeItem(it,c,d)};c.append(d)}
+  if(!firstPaint&&!seen.has(it.id))c.classList.add('new');
+  return c}
+function paint(){cork.textContent='';
+  if(!lastItems.length){const e=el('article','card empty');e.append(el('i','pin'),el('p',null,'還沒有人留言。\n成為第一個留下紙條的人吧！'));cork.append(e)}
+  lastItems.forEach(it=>cork.append(card(it)));
+  lastItems.forEach(it=>seen.add(it.id));firstPaint=false}
+function setBoard(snap){const all=[];snap.docs.forEach(d=>{const v=d.data()||{};(Array.isArray(v.items)?v.items:[]).forEach(it=>all.push({...it,_doc:d.id}))});
+  all.sort((a,b)=>(b.at||0)-(a.at||0));lastItems=all.slice(0,300);
+  bh.textContent=lastItems.length?`共 ${lastItems.length} 張紙條`:'';paint()}
+function setInbox(snap){emails={};snap.docs.forEach(d=>{const v=d.data()||{};(Array.isArray(v.items)?v.items:[]).forEach(it=>{if(it.email)emails[it.id]=String(it.email)})});if(!firstPaint)paint()}
+async function removeItem(it,c,d){c.classList.add('out');
+  try{const ref=db.doc('board/'+it._doc),cur=await ref.get();if(!cur.exists)return;const v=cur.data()||{};
+    await ref.set({...v,items:(v.items||[]).filter(x=>x.id!==it.id),updatedAt:Date.now()})}
+  catch(e){c.classList.remove('out');d.disabled=false;d.textContent='移除失敗，再按一次重試'}}
+paint();bh.textContent='';
+(async()=>{if(!(window.claude&&claude.use)){bh.textContent='目前的版本無法顯示留言牆';return}
+  const [d,u]=await Promise.all([claude.use('db'),claude.use('user')]);if(!d||!u){bh.textContent='登入後即可看到留言牆';return}
+  try{uid=await u.id()}catch(e){uid=null}
+  db=d;let w=null;try{w=await u.can('data.write')}catch(e){}canWrite=!!uid&&w!==false;
+  try{isOwn=!!(await u.isOwner());isAdm=isOwn||!!(await u.canEdit())}catch(e){}
+  ready=true;bh.textContent='載入中…';
+  if(isOwn){const w=$('#wall');w.hidden=false;w.classList.add('in');const l=w.querySelector('.lab');if(l)l.textContent='留言牆（只有你看得到）'}
+  const tm=setTimeout(()=>{bh.textContent='留言牆暫時無法讀取，請稍後再看'},10000);
+  db.collection('board').onSnapshot(s=>{if(!s.metadata.fromCache)clearTimeout(tm);setBoard(s)},()=>{clearTimeout(tm);bh.textContent='留言牆暫時無法讀取'});
+  if(isAdm)db.collection('inbox').onSnapshot(setInbox,()=>{});
+})();
+function mailFallback(o){const body=`稱呼：${o.name}\nEmail：${o.email||'（未填）'}\n類型：${o.type}\n\n${o.text}`;
+  location.href=`mailto:${MAIL}?subject=${encodeURIComponent('【拾光留言】'+o.type)}&body=${encodeURIComponent(body)}`;
+  say('已開啟你的郵件程式，寄出後我們就會收到。','ok')}
+async function append(path,item,keep){const ref=db.doc(path),cur=await ref.get(),v=cur.exists?(cur.data()||{}):{};
+  await ref.set({items:(Array.isArray(v.items)?v.items.slice():[]).concat([item]).slice(-keep),updatedAt:Date.now()})}
+let busy=false;
+form.addEventListener('submit',async e=>{e.preventDefault();if(busy)return;
+  const o={name:$('#nm').value.trim(),email:$('#em').value.trim(),type:(form.querySelector('input[name=tp]:checked')||{}).value||'其他',text:tx.value.trim()};
+  if(!o.name){say('請填寫稱呼。','err');$('#nm').focus();return}
+  if(!o.text){say('請寫下留言內容。','err');tx.focus();return}
+  if(o.email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(o.email)){say('Email 格式好像不太對。','err');$('#em').focus();return}
+  if(!ready||!canWrite){mailFallback(o);return}
+  busy=true;sb.disabled=true;say('送出中…');
+  const id=Date.now().toString(36)+Math.random().toString(36).slice(2,6),at=Date.now();
+  try{await append('board/'+uid,{id,name:o.name,type:o.type,text:o.text,at},50);
+    if(o.email){try{await append('inbox/'+uid,{id,email:o.email,at},50)}catch(e){}}
+    form.reset();cn.textContent='0';say('已收到你的留言，謝謝！','ok');
+    0}
+  catch(err){const c=err&&err.code;
+    if(c==='invalid_argument'||c==='not_granted'||c==='capability_disabled'||c==='revoked'){canWrite=false;say('這裡暫時無法直接留言，改用 Email 寄給我們。','err');setTimeout(()=>mailFallback(o),900)}
+    else if(c==='quota_exceeded'){say('留言牆已滿，請改用 Email 寄給我們：'+MAIL,'err')}
+    else say('送出失敗，請稍後再試一次。','err')}
+  finally{busy=false;sb.disabled=false}});
+</script>
+</body>
+</html>

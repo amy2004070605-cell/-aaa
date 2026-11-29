@@ -81,7 +81,7 @@ html.pop .h-title h1 .logo{animation:shw 0s linear .7s both}
 @keyframes blk{0%{transform:scaleX(0);transform-origin:0 50%}50%{transform:scaleX(1);transform-origin:0 50%}50.01%{transform:scaleX(1);transform-origin:100% 50%}100%{transform:scaleX(0);transform-origin:100% 50%}}
 @keyframes shw{from{opacity:0}to{opacity:1}}
 .hblk{position:relative;width:fit-content;max-width:100%}
-a.hblk{display:inline-block}
+a.hblk,.hblk.hs{display:inline-block}
 .hblk::after{content:"";position:absolute;inset:-2px -6px;background:currentColor;transform:scaleX(0);transform-origin:0 50%;pointer-events:none}
 html:not(.pop) .hblk .hin{opacity:0}
 html.pop .hblk::after{animation:blk 1.1s cubic-bezier(.7,0,.25,1) var(--bd,0s) both}
@@ -324,10 +324,30 @@ footer .btn{color:var(--ink)}footer .btn:hover{color:#fff}
  .parts div{grid-template-columns:90px 1fr}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.rv{opacity:1;transform:none}}
+/* 左側選單 */
+.burger{display:inline-flex;flex-direction:column;justify-content:center;gap:3px;width:34px;height:34px;padding:0 4px}
+.burger i{display:block;height:4px;border-radius:4px;background:var(--ink);transition:background .3s}
+.burger:hover i,.burger[aria-expanded=true] i{background:var(--blue)}
+#mback{position:fixed;inset:0;z-index:60;background:rgba(10,26,43,.4);opacity:0;pointer-events:none;transition:opacity .5s}
+#mback.on{opacity:1;pointer-events:auto}
+#mdrawer{position:fixed;top:0;left:0;bottom:0;z-index:61;width:min(300px,86vw);background:#fff;color:var(--ink);border-radius:0 14px 14px 0;overflow-y:auto;overscroll-behavior:contain;transform:translate3d(-100%,0,0);visibility:hidden;transition:transform .55s cubic-bezier(.2,.7,.2,1),visibility 0s .55s;box-shadow:24px 0 50px -24px rgba(10,52,104,.4)}
+#mdrawer.on{transform:none;visibility:visible;transition:transform .55s cubic-bezier(.2,.7,.2,1),visibility 0s}
+#mdrawer .mtop{display:flex;justify-content:space-between;align-items:center;padding:18px 22px;border-bottom:1px solid var(--line)}
+#mdrawer .mtop b{font-weight:700;font-size:16px;letter-spacing:.08em}
+#mdrawer .mx{font-family:var(--mono);font-size:12px;color:var(--soft);padding:6px 0}
+#mdrawer .mx:hover{color:var(--blue)}
+#mdrawer .mg{padding:18px 22px 16px;border-bottom:1px solid var(--line)}
+#mdrawer .mg:last-child{border-bottom:0}
+#mdrawer .mg h4{display:flex;align-items:center;gap:10px;font-weight:700;font-size:16px;letter-spacing:.06em;margin-bottom:6px}
+#mdrawer .mg h4 a{text-decoration:none}
+#mdrawer .mg h4 a:hover{color:var(--blue)}
+#mdrawer .mg svg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#mdrawer .mg ul{list-style:none}
+#mdrawer .mg li a{display:block;padding:6px 0;font-size:14.5px;letter-spacing:.06em;text-decoration:none;color:#33434f;transition:color .25s}
+#mdrawer .mg li a:hover{color:var(--blue)}
 </style>
 </head>
 <body>
-<div id="prog"></div>
 <div id="intro" aria-hidden="true">
   <div class="badge"><svg viewBox="0 0 40 80"><path d="M13 78 L16 30 H24 L27 78 Z" fill="#0a3468"/><path d="M10 30 H30 V27 H10Z M14 27 V17 H26 V27" fill="#0a3468"/><path d="M14 17 Q20 9 26 17Z" fill="#0a3468"/><rect class="lp" x="16" y="19" width="8" height="7"/><path d="M15 48h10M14 62h12" stroke="#fff" stroke-width="2.2"/></svg><div><i class="logo" style="width:clamp(170px,22vw,280px);color:var(--blue)"></i><small>Pick up the light · 燈塔 × 紙電路</small></div></div>
   <script>(()=>{const lg=document.querySelector('.badge .logo'),sm=document.querySelector('.badge small');if(!lg||!sm)return;const fit=()=>{sm.style.letterSpacing='0px';const n=[...sm.textContent].length,d=lg.offsetWidth-sm.scrollWidth;sm.style.letterSpacing=(n>1?d/(n-1):0)+'px';sm.style.marginRight=(n>1?-d/(n-1):0)+'px'};fit();document.fonts&&document.fonts.ready.then(fit);addEventListener('resize',fit)})();</script>
@@ -336,7 +356,7 @@ footer .btn{color:var(--ink)}footer .btn:hover{color:#fff}
 </div>
 
 <header>
-  <a class="brand" href="#top" aria-label="拾光"><i class="logo" style="height:18px"></i></a>
+  <span style="display:flex;gap:14px;align-items:center"><button class="burger" type="button" data-mopen aria-label="開啟留言板" aria-expanded="false" aria-controls="mdrawer"><i></i><i></i><i></i></button><a class="brand" href="#top" aria-label="拾光"><i class="logo" style="height:18px"></i></a></span>
   <nav id="nav">
     <a href="#idea">[ <span>理念</span> ]</a><a href="#paper">[ <span>紙電路</span> ]</a><a href="#towers">[ <span>燈塔</span> ]</a><a href="#sim">[ <span>模擬器</span> ]</a>
   </nav>
@@ -406,10 +426,11 @@ footer .btn{color:var(--ink)}footer .btn:hover{color:#fff}
         <circle id="glowc" cx="400" cy="135" r="70" fill="url(#glow)" opacity="0"/>
         <rect x="388" y="122" width="24" height="26" rx="2" fill="#f4f1e8" stroke="#a79d8f"/><rect id="ledc" x="393" y="128" width="14" height="14" fill="#fffbe6" stroke="#cfc6b6"/>
         <circle cx="150" cy="250" r="44" fill="#d7dde2" stroke="#8d99a3"/><text x="150" y="246" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="11" fill="#4f5d68">CR2032</text><text x="150" y="262" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="11" fill="#4f5d68">+ 3V</text>
-        <g id="flap" style="transform-origin:200px 250px;transition:transform .7s cubic-bezier(.6,0,.3,1)"><path d="M200 212 H272 V288 H200 Z" fill="#eef4f8" fill-opacity=".92" stroke="#b9c8d3"/><path d="M272 250 H214" stroke="url(#cu)" stroke-width="12"/></g>
+        <rect x="196" y="244" width="78" height="12" fill="url(#cu)"/>
+        <g id="flap" style="transform-origin:200px 250px;transition:transform .7s cubic-bezier(.6,0,.3,1)"><path d="M200 212 H272 V288 H200 Z" fill="#eef4f8" fill-opacity=".92" stroke="#b9c8d3"/><rect x="199" y="244" width="75" height="12" fill="url(#cu)"/></g>
         <g font-size="12" fill="#5d6d79" font-family="Roboto Mono, GenSen Rounded TW, sans-serif"><text x="118" y="60">銅箔膠帶（正極線）</text><text x="418" y="140">貼片 LED</text><text x="38" y="306">鈕扣電池</text><text x="206" y="306">摺頁開關（沿虛線摺到電池上）</text></g>
       </svg>
-      <div class="ctl"><button class="btn" id="sw" aria-pressed="false">[ 摺下開關 ]</button><select id="pcmode" aria-label="閃爍節奏"><option value="F">定光（直接接通）</option></select><span class="mono soft" id="pcstate">電路未接通</span></div>
+      <div class="ctl"><select id="pcmode" aria-label="閃爍節奏"><option value="F">定光（直接接通）</option></select><button class="btn" id="sw" aria-pressed="false">[ 摺下開關 ]</button><span class="mono soft" id="pcstate">電路未接通</span></div>
     </div>
   </div>
   <div class="mats">
@@ -468,17 +489,25 @@ footer .btn{color:var(--ink)}footer .btn:hover{color:#fff}
     </div>
   </div>
   <div class="game">
-    <div><span class="lab">互動小遊戲</span><h3 style="font-size:22px;font-weight:400">猜猜是哪座燈塔？</h3><p class="soft" style="margin-top:8px">模擬器會只播放節奏、不告訴你名字。數一數幾秒閃幾下，從四個選項中找出答案。</p><div class="ctl"><button class="btn" id="gstart">[ 開始出題 ]</button><span class="mono soft" id="gscore">得分 0 / 10</span></div></div>
+    <div><span class="lab">小試身手</span><h3 style="font-size:22px;font-weight:400">猜猜是哪座燈塔？</h3><p class="soft" style="margin-top:8px">模擬器會只播放節奏、不告訴你名字。數一數幾秒閃幾下，從四個選項中找出答案。</p><div class="ctl"><button class="btn" id="gstart">[ 開始出題 ]</button><span class="mono soft" id="gscore">得分 0 / 10</span></div></div>
     <div><div class="night-strip" style="padding:16px"><span class="bulb" id="gbulb" style="width:26px;height:26px"></span><div class="bar" id="gbar" style="height:14px"></div></div><div class="opts" id="opts"></div><p id="gmsg" class="soft"></p></div>
   </div>
 </div></section>
 
 <section class="band" id="contact"><div class="wrap contact">
-  <div class="rv"><span class="lab">關於專題</span><h2>與我們合作，<br>或看更完整的作品</h2><p class="soft" style="margin-top:16px">hello@shiguang-studio.com　@shiguang.studio</p></div>
-  <a class="btn rv" href="mailto:hello@shiguang-studio.com" style="text-decoration:none">[ 寫信給我們 ]</a>
+  <div class="rv"><span class="lab">關於專題</span><h2>與我們合作，<br>或看更完整的作品</h2><p class="soft" style="margin-top:16px">aaaaaaa070605@gmail.com　@shiguang.studio</p></div>
+  <a class="btn rv" href="message.html" style="text-decoration:none">[ 留言給我們 ]</a>
 </div></section>
 </main>
-<footer class="mono"><span>© 2026 拾光</span><a class="btn" href="#top" style="text-decoration:none;display:inline-flex;align-items:center">[ 回到頂部 ]</a></footer>
+
+<div id="mback"></div>
+<aside id="mdrawer" data-lenis-prevent aria-hidden="true" aria-label="選單">
+  <div class="mtop"><b>選單</b><button class="mx" id="mx" type="button">[ 關閉 ]</button></div>
+  <div class="mg"><h4><svg viewBox="0 0 24 24"><path d="M10 21l1-12h2l1 12z"/><path d="M8 9h8M10 9V5h4v4M11 5l1-2 1 2"/></svg>網站導覽</h4>
+    <ul><li><a href="#idea">理念</a></li><li><a href="#paper">紙電路</a></li><li><a href="#towers">燈塔</a></li><li><a href="#sim">模擬器</a></li><li><a href="#contact">關於專題</a></li></ul></div>
+  <div class="mg"><h4><svg viewBox="0 0 24 24"><path d="M5 4h10l4 4v12H5z"/><path d="M15 4v4h4M8.5 12h7M8.5 15.5h5"/></svg><a href="message.html">留言板</a></h4>
+    <ul><li><a href="message.html">寫一張紙條</a></li></ul></div>
+</aside>
 
 <dialog id="dlg" data-lenis-prevent><button class="x" id="dx">[ 關閉 ]</button><div class="dl"><div class="dpics" id="dpics"></div><div class="dtxt" id="dtxt"></div></div></dialog>
 
@@ -539,7 +568,8 @@ else{document.body.classList.add('intro');
 
 /* hero */
 const H=[[0,'1/span 2','1/span 3'],[1,'10/span 3','1/span 2'],[3,'3/span 2','4/span 2'],[4,'10/span 2','3/span 2'],[6,'1/span 2','5/span 2'],[7,'3/span 2','1/span 2'],[8,'12/span 1','5/span 2'],[9,'9/span 3','5/span 2']];
-$('#hero').innerHTML=`<div class="h-title rv"><span class="lab">燈塔 × 紙電路</span><h1><span class="sr">拾光 Pick up the light</span><i class="logo en" aria-hidden="true"></i></h1><p class="sub hblk" style="--bd:.35s"><span class="hin">拾起韶華：在紙層與頻率間，重繪島嶼的百年光芒</span></p><div class="col"><p class="hblk" style="--bd:.55s"><span class="hin">了解燈塔的故事與人文歷史，讀懂每一座燈塔獨一無二的閃爍節奏，再用一條銅箔膠帶，讓紙上的燈塔重新亮起來。</span></p></div><a class="go hblk" style="--bd:.75s" href="#tape"><span class="hin">[ 開始探索 ↓ ]</span></a></div>`;
+const sent=(t,b,st)=>t.match(/[^：，。；！？]+[：，。；！？]?/g).map((x,k)=>`<span class="hblk hs" style="--bd:${(b+k*st).toFixed(2)}s"><span class="hin">${x}</span></span>`).join('');
+$('#hero').innerHTML=`<div class="h-title rv"><span class="lab">燈塔 × 紙電路</span><h1><span class="sr">拾光 Pick up the light</span><i class="logo en" aria-hidden="true"></i></h1><p class="sub">${sent('拾起韶華：在紙層與頻率間，重繪島嶼的百年光芒',.35,.2)}</p><div class="col"><p>${sent('了解燈塔的故事與人文歷史，讀懂每一座燈塔獨一無二的閃爍節奏，再用一條銅箔膠帶，讓紙上的燈塔重新亮起來。',.95,.2)}</p></div><a class="go hblk" style="--bd:1.85s" href="#tape"><span class="hin">[ 開始探索 ↓ ]</span></a></div>`;
 
 /* reveal */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
@@ -566,7 +596,6 @@ const pick=k=>{cur=SIM[k];simStart=performance.now();$('#simsel').value=k;
  const ms=cur.seq.map(([c,d])=>(c?'+':'-')+Math.round(d*1000));$('#code2').textContent=ARD[cur.n]||`// ${cur.n}  ${cur.code}`;
  const o=$('#pcmode');if(o.value!=='F')o.value=String(k);};
 $('#simsel').addEventListener('change',e=>pick(+e.target.value));
-$('#pcmode').innerHTML='<option value="F">定光（直接接通）</option><optgroup label="北海岸燈塔燈質">'+SIM.map((t,k)=>`<option value="${k}">${esc(t.n)}　${esc(t.code)}</option>`).join('')+'</optgroup>';
 $('#pcmode').addEventListener('change',e=>{if(e.target.value!=='F')pick(+e.target.value)});
 pick(1);
 
@@ -667,11 +696,11 @@ const onScroll=()=>{hdr.classList.toggle('sc',scrollY>8);const r=tape.getBoundin
  const top=strip.offsetTop,max=innerHeight-top-40;strip.style.height=Math.max(0,p*max*1.04)+'px';rings.style.strokeDashoffset=-p*900;
  const k=p<.24?0:p<.5?1:p<.8?2:3;panes.forEach((e,i)=>e.classList.toggle('on',i===k&&p>.02));
  $('#tick').style.opacity=p>.05?0:1;
- drawT();const h=document.documentElement;prog.style.width=scrollY/(h.scrollHeight-innerHeight)*100+'%';
+ drawT();
  let a=-1;secs.forEach((s,i)=>{if(s.getBoundingClientRect().top<innerHeight*.4)a=i});navA.forEach((n,i)=>n.classList.toggle('on',i===a))};
 let lenis=null;
 try{if(window.Lenis&&!matchMedia('(prefers-reduced-motion:reduce)').matches){lenis=new Lenis({lerp:.075,smoothWheel:true,wheelMultiplier:.9,touchMultiplier:1.2});lenis.on('scroll',onScroll);const raf=t=>{lenis.raf(t);requestAnimationFrame(raf)};requestAnimationFrame(raf)}}catch(e){lenis=null}
-addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);
+window.__lenis=lenis;addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a||a.classList.contains('hopen'))return;const el=document.getElementById(a.getAttribute('href').slice(1));if(!el)return;e.preventDefault();lenis?lenis.scrollTo(el,{duration:1.3,offset:el.id==='top'?0:0}):el.scrollIntoView({behavior:'smooth'})});
 
 /* light engine */
@@ -687,6 +716,20 @@ requestAnimationFrame(tick);
 watch();onScroll();
 if(!document.body.contains(intro))$$('.hero .rv').forEach(e=>e.classList.add('in'));
 }
+</script>
+<script>
+(()=>{
+const $=s=>document.querySelector(s);
+const dr=$('#mdrawer'),bk=$('#mback');let lastF=null;
+const setExp=v=>document.querySelectorAll('[data-mopen]').forEach(b=>b.setAttribute('aria-expanded',v));
+const openM=()=>{if(dr.classList.contains('on'))return;lastF=document.activeElement;dr.classList.add('on');bk.classList.add('on');dr.setAttribute('aria-hidden','false');setExp('true');window.__lenis&&window.__lenis.stop();setTimeout(()=>$('#mx').focus({preventScroll:true}),80)};
+const closeM=(keep)=>{dr.classList.remove('on');bk.classList.remove('on');dr.setAttribute('aria-hidden','true');setExp('false');window.__lenis&&window.__lenis.start();if(!keep&&lastF&&lastF.focus)lastF.focus({preventScroll:true})};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-mopen]');if(b){e.preventDefault();dr.classList.contains('on')?closeM():openM()}});
+$('#mx').onclick=()=>closeM();bk.onclick=()=>closeM();
+dr.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a)closeM(true)});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&dr.classList.contains('on'))closeM()});
+bk.addEventListener('wheel',e=>e.preventDefault(),{passive:false});bk.addEventListener('touchmove',e=>e.preventDefault(),{passive:false});
+})();
 </script>
 </body>
 </html>
