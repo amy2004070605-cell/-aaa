@@ -93,6 +93,8 @@ html.pop .hblk .hin{animation:shw 0s linear calc(var(--bd,0s) + .55s) both}
 /* hero */
 .hero{min-height:100vh;padding:96px max(5vw,18px) 56px;display:grid;place-items:center}
 .hero figure{position:relative}
+#hgrid{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;display:block}
+.hero .h-title{position:relative;z-index:1}
 .hero figcaption,.cap{font-family:var(--mono);font-size:12.5px;letter-spacing:-.02em;color:var(--soft);margin-bottom:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hero figure img{width:100%;height:clamp(150px,22vh,240px);object-fit:contain;object-position:left bottom;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
 .hero figure:hover img{transform:translateY(-6px)}
@@ -573,6 +575,27 @@ else{document.body.classList.add('intro');
 const H=[[0,'1/span 2','1/span 3'],[1,'10/span 3','1/span 2'],[3,'3/span 2','4/span 2'],[4,'10/span 2','3/span 2'],[6,'1/span 2','5/span 2'],[7,'3/span 2','1/span 2'],[8,'12/span 1','5/span 2'],[9,'9/span 3','5/span 2']];
 const sent=(t,b,st)=>t.match(/[^：，。；！？]+[：，。；！？]?/g).map((x,k)=>`<span class="hblk hs" style="--bd:${(b+k*st).toFixed(2)}s"><span class="hin">${x}</span></span>`).join('');
 $('#hero').innerHTML=`<div class="h-title rv"><span class="lab">燈塔 × 紙電路</span><h1><span class="sr">拾光 Pick up the light</span><i class="logo en" aria-hidden="true"></i></h1><p class="sub">${sent('拾起韶華：在紙層與頻率間，重繪島嶼的百年光芒',.35,.2)}</p><div class="col"><p>${sent('了解燈塔的故事與人文歷史，讀懂每一座燈塔獨一無二的閃爍節奏，再用一條銅箔膠帶，讓紙上的燈塔重新亮起來。',.95,.2)}</p></div><a class="go hblk" style="--bd:1.85s" href="#tape"><span class="hin">[ 開始探索 ↓ ]</span></a></div>`;
+/* 首頁背景：方格紙隨游標放大（參考 Tom Miller〈Canvas Grid Mouse Effect〉） */
+{const hero=$('#hero'),cv=document.createElement('canvas');cv.id='hgrid';cv.setAttribute('aria-hidden','true');hero.prepend(cv);
+ const ctx=cv.getContext('2d'),src=document.createElement('canvas'),sctx=src.getContext('2d'),img=new Image(),RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+ let W=0,H=0,R=1,B=60,boxes=[],ok=false,vis=true,dirty=true,init=false;const m={x:0,y:0,x2:0,y2:0,s:0};
+ const size=()=>{R=Math.min(2,devicePixelRatio||1);const r=hero.getBoundingClientRect();W=Math.round(r.width*R);H=Math.round(r.height*R);if(!W||!H)return;
+  cv.width=src.width=W;cv.height=src.height=H;
+  if(ok){const k=Math.max(W/img.naturalWidth,H/img.naturalHeight),iw=img.naturalWidth*k,ih=img.naturalHeight*k;sctx.drawImage(img,(W-iw)/2,(H-ih)/2,iw,ih)}
+  B=Math.round((innerWidth<700?44:64)*R);boxes=[];for(let x=0;x<=W;x+=B)for(let y=0;y<=H;y+=B)boxes.push({x,y,s:0});
+  if(!init){init=true;m.x=m.x2=W/2;m.y=m.y2=H*.46}dirty=true};
+ const draw=()=>{ctx.clearRect(0,0,W,H);ctx.drawImage(src,0,0);if(RM)return;
+  for(const c of boxes){const d=Math.hypot(c.x-m.x,c.y-m.y);c.s=1-Math.min(1,d/W/Math.max(m.s,1e-4));if(c.s<.001)continue;const b=B*c.s;
+   ctx.drawImage(src,c.x+b/2,c.y+b/2,Math.max(.5,B-b),Math.max(.5,B-b),c.x,c.y,B,B)}
+  ctx.fillStyle='#289eff';for(const c of boxes){if(c.s<.001)continue;ctx.beginPath();ctx.arc(c.x,c.y,B*.15*c.s,0,Math.PI*2);ctx.fill()}};
+ const loop=()=>{requestAnimationFrame(loop);if(!ok||!vis||RM)return;
+  m.x+=(m.x2-m.x)*.06;m.y+=(m.y2-m.y)*.06;m.s+=(Math.hypot(m.x2-m.x,m.y2-m.y)/W*2-m.s)*.03;
+  if(!dirty&&Math.abs(m.x2-m.x)<.3&&Math.abs(m.y2-m.y)<.3&&m.s<.002)return;dirty=false;draw()};
+ hero.addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();m.x2=(e.clientX-r.left)*R;m.y2=(e.clientY-r.top)*R});
+ img.onload=()=>{ok=true;size();draw()};img.src='img/grid.webp';size();
+ addEventListener('resize',()=>{size();if(ok)draw()});
+ new IntersectionObserver(es=>{vis=es[0].isIntersecting;dirty=true}).observe(hero);
+ requestAnimationFrame(loop)}
 
 /* reveal */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
