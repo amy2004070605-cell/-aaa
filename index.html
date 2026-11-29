@@ -699,9 +699,17 @@ const buildFlip=(g,B,ph)=>{const f=document.createElement('div');f.className='fl
 const bRect=()=>{const r=dlg.getBoundingClientRect();return{w:r.width,h:r.height,cx:r.left+r.width/2,cy:r.top+r.height/2}};
 const flipSnd=new Audio('audio/flipcard.mp3');flipSnd.preload='auto';flipSnd.volume=.8;
 const dropSnd=new Audio('audio/carddrop.mp3');dropSnd.preload='auto';dropSnd.volume=.5;
-const playDrop=()=>{try{dropSnd.pause();dropSnd.currentTime=.6;const p=dropSnd.play();p&&p.catch(()=>{})}catch(e){}};
-const playFlip=()=>{try{flipSnd.pause();flipSnd.currentTime=.1;const p=flipSnd.play();p&&p.catch(()=>{})}catch(e){}};
-const openD=i=>{if(flipBusy||dlg.open)return;playFlip();const g=RMo?null:cardGeo(i);if(!g){flipI=-1;openD0(i);return}
+const playDrop0=()=>{try{dropSnd.pause();dropSnd.currentTime=.6;const p=dropSnd.play();p&&p.catch(()=>{})}catch(e){}};
+const playFlip0=()=>{try{flipSnd.pause();flipSnd.currentTime=.1;const p=flipSnd.play();p&&p.catch(()=>{})}catch(e){}};
+/* Web Audio：每次點擊都是新的播放，連續點也不會被前一次吃掉；不支援時退回 <audio> */
+const ACx=window.AudioContext||window.webkitAudioContext;let actx=null;const sbuf={};
+try{if(ACx){actx=new ACx();[['flip','audio/flipcard.mp3'],['drop','audio/carddrop.mp3']].forEach(([k,u])=>fetch(u).then(r=>r.arrayBuffer()).then(a=>new Promise((ok,no)=>actx.decodeAudioData(a,ok,no))).then(b=>{sbuf[k]=b}).catch(()=>{}))}}catch(e){actx=null}
+const wake=()=>{if(actx&&actx.state!=='running')actx.resume().catch(()=>{})};['pointerdown','touchend','click','keydown'].forEach(t=>addEventListener(t,wake,{capture:true,passive:true}));
+const sfx=(k,off,vol,fb)=>{if(actx&&sbuf[k]){try{wake();const src=actx.createBufferSource(),g=actx.createGain();g.gain.value=vol;src.buffer=sbuf[k];src.connect(g);g.connect(actx.destination);src.start(0,off);return}catch(e){}}fb()};
+const playDrop=()=>sfx('drop',.6,.5,playDrop0);
+const playFlip=()=>sfx('flip',.1,.8,playFlip0);
+let pendI=-1;
+const openD=i=>{if(flipBusy){if(!dlg.open)pendI=i;return}if(dlg.open)return;pendI=-1;playFlip();const g=RMo?null:cardGeo(i);if(!g){flipI=-1;openD0(i);return}
  flipBusy=true;flipI=i;dlg.classList.add('hold','snap','show');openD0(i);
  requestAnimationFrame(()=>{const B=bRect(),x=buildFlip(g,B,g.ph);g.c.style.visibility='hidden';
   x.F.animate([{transform:x.fa[0],opacity:g.op},{transform:x.fa[1],opacity:1}],{duration:D/2,easing:EIN,fill:'forwards'});
@@ -714,7 +722,7 @@ const closeD=()=>{if(flipBusy||!dlg.open)return;const i=flipI,g=i>=0?cardGeo(i):
   const C1=Math.round(DC*.36),C2=DC-C1;x.K.animate(x.ka.slice().reverse().map(t=>({transform:t})),{duration:C1,easing:'cubic-bezier(.45,0,.85,.5)',fill:'forwards'});x.F.animate([{transform:x.fa[1],opacity:1,easing:'cubic-bezier(.2,.55,.35,1)'},{transform:T3(g.cx,g.cy-4,g.lw,g.lh,0,g.rot,g.sc*1.012),opacity:1,offset:.6,easing:'cubic-bezier(.3,0,.2,1)'},{transform:x.fa[0],opacity:g.op}],{duration:C2,delay:C1,fill:'both'});x.K.animate(VOUT,{duration:C1,fill:'forwards'});x.F.animate(VIN,{duration:C2,delay:C1,fill:'both'});
   
   flipBg.style.opacity='';flipBg.animate([{opacity:1},{opacity:0}],{duration:DC*.85,easing:'cubic-bezier(.4,0,.2,1)'});
-  setTimeout(()=>{g.c.style.visibility='';requestAnimationFrame(()=>{x.f.remove();dlg.classList.remove('snap','hold');flipBusy=false;lenis&&lenis.start()})},DC+30)})};
+  setTimeout(()=>{g.c.style.visibility='';requestAnimationFrame(()=>{x.f.remove();dlg.classList.remove('snap','hold');flipBusy=false;lenis&&lenis.start();if(pendI>=0){const k=pendI;pendI=-1;openD(k)}})},DC+30)})};
 dlg.addEventListener('wheel',e=>{if(!e.target.closest('.dl'))e.preventDefault()},{passive:false});dlg.addEventListener('touchmove',e=>{if(!e.target.closest('.dl'))e.preventDefault()},{passive:false});
 $('#dx').onclick=closeD;dlg.addEventListener('click',e=>{if(e.target===dlg)closeD()});dlg.addEventListener('cancel',e=>{e.preventDefault();closeD()});
 $('#tcards').addEventListener('click',e=>{const b=e.target.closest('button');if(b)openD(+b.dataset.i)});
