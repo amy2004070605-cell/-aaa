@@ -180,6 +180,8 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&dr.classList.contains('on'))
 <script>
 const $=s=>document.querySelector(s);
 const MAIL='aaaaaaa070605@gmail.com';
+/* 沒填 Email 的留言：送到 Google Apps Script，存成 Word 檔到 Google 雲端硬碟（部署方式見 apps-script/README.md） */
+const DRIVE_URL='';
 const form=$('#form'),st=$('#st'),sb=$('#sb'),tx=$('#tx'),cn=$('#cn'),cork=$('#cork'),bh=$('#bhint');
 const say=(t,c)=>{st.textContent=t;st.className='st'+(c?' '+c:'')};
 tx.addEventListener('input',()=>{cn.textContent=tx.value.length});
@@ -229,12 +231,17 @@ function mailFallback(o){const body=`稱呼：${o.name}\nEmail：${o.email||'（
 async function append(path,item,keep){const ref=db.doc(path),cur=await ref.get(),v=cur.exists?(cur.data()||{}):{};
   await ref.set({items:(Array.isArray(v.items)?v.items.slice():[]).concat([item]).slice(-keep),updatedAt:Date.now()})}
 let busy=false;
+async function driveSave(o){busy=true;sb.disabled=true;say('送出中…');
+  try{const r=await fetch(DRIVE_URL,{method:'POST',body:JSON.stringify({name:o.name,type:o.type,text:o.text})});const j=await r.json();
+    if(!j.ok)throw new Error(j.error||'failed');form.reset();cn.textContent='0';say('已收到你的留言，謝謝！','ok')}
+  catch(e){say('送出失敗，請稍後再試，或來信 '+MAIL,'err')}
+  finally{busy=false;sb.disabled=false}}
 form.addEventListener('submit',async e=>{e.preventDefault();if(busy)return;
   const o={name:$('#nm').value.trim(),email:$('#em').value.trim(),type:(form.querySelector('input[name=tp]:checked')||{}).value||'其他',text:tx.value.trim()};
   if(!o.name){say('請填寫稱呼。','err');$('#nm').focus();return}
   if(!o.text){say('請寫下留言內容。','err');tx.focus();return}
   if(o.email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(o.email)){say('Email 格式好像不太對。','err');$('#em').focus();return}
-  if(!ready||!canWrite){mailFallback(o);return}
+  if(!ready||!canWrite){if(!o.email&&DRIVE_URL){driveSave(o);return}mailFallback(o);return}
   busy=true;sb.disabled=true;say('送出中…');
   const id=Date.now().toString(36)+Math.random().toString(36).slice(2,6),at=Date.now();
   try{await append('board/'+uid,{id,name:o.name,type:o.type,text:o.text,at},50);
