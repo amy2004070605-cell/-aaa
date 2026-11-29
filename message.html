@@ -181,7 +181,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&dr.classList.contains('on'))
 const $=s=>document.querySelector(s);
 const MAIL='aaaaaaa070605@gmail.com';
 /* 沒填 Email 的留言：送到 Google Apps Script，存成 Word 檔到 Google 雲端硬碟（部署方式見 apps-script/README.md） */
-const DRIVE_URL='';
+const DRIVE_URL='https://script.google.com/macros/s/AKfycbxMwWSRHXVbjFgOW69UgfQpCY1UBpwzSqpfQEBX74zKjrGmg2U1cuHziF1H-E1Y7hfndQ/exec';
 const form=$('#form'),st=$('#st'),sb=$('#sb'),tx=$('#tx'),cn=$('#cn'),cork=$('#cork'),bh=$('#bhint');
 const say=(t,c)=>{st.textContent=t;st.className='st'+(c?' '+c:'')};
 tx.addEventListener('input',()=>{cn.textContent=tx.value.length});
