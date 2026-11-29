@@ -206,6 +206,9 @@ pre{font-family:var(--mono);font-size:12.5px;line-height:1.6;background:var(--ni
 .tnav .mono{margin-right:10px}
 .thead{position:absolute;left:max(2.2vw,16px);top:84px;z-index:5}
 .tbar{position:absolute;left:0;bottom:0;height:2px;background:var(--blue);width:0}
+#towers .stage{cursor:grab}
+#towers .stage.drag,#towers .stage.drag *{cursor:grabbing!important;user-select:none;-webkit-user-select:none}
+#towers .tcard img{-webkit-user-drag:none;user-select:none}
 
 /* 模擬器 */
 #sim{background:var(--night);color:#e7eef4}
@@ -455,7 +458,7 @@ footer .btn{color:var(--ink)}footer .btn:hover{color:#fff}
     <div class="thead"><span class="lab">燈塔介紹</span><h2 style="font-size:clamp(26px,3vw,36px)">從淡水到三貂角</h2></div>
     <div id="tcards"></div>
     <div class="tinfo"><span class="mono soft" id="tno"></span><h2 id="tname"></h2><p id="ttag"></p><button class="go" id="topen">[ 查看介紹 ]</button></div>
-    <div class="tnav"><span class="mono soft">捲動瀏覽</span><button class="btn" id="tprev" aria-label="上一座">←</button><button class="btn" id="tnext" aria-label="下一座">→</button></div>
+    <div class="tnav"><span class="mono soft">捲動或拖移瀏覽</span><button class="btn" id="tprev" aria-label="上一座">←</button><button class="btn" id="tnext" aria-label="下一座">→</button></div>
     <div class="tbar" id="tbar"></div>
   </div>
 </section>
@@ -616,6 +619,19 @@ const drawT=()=>{const p=tProg(),fr=p*(N-1),fk=Math.min(N-2,Math.floor(fr)),fe=M
 const goT=k=>{k=Math.max(0,Math.min(N-1,k));const y=towers.offsetTop+(towers.offsetHeight-innerHeight)*(k===0?0:(k-.15)/(N-1))+2;lenis?lenis.scrollTo(y,{duration:1.1}):scrollTo({top:y,behavior:'smooth'})};
 $('#tprev').onclick=()=>goT(tIdx-1);$('#tnext').onclick=()=>goT(tIdx+1);
 addEventListener('keydown',e=>{const r=towers.getBoundingClientRect();if(r.top<=1&&r.bottom>=innerHeight-1&&!dlg.open){if(e.key==='ArrowRight'){goT(tIdx+1);e.preventDefault()}if(e.key==='ArrowLeft'){goT(tIdx-1);e.preventDefault()}}});
+/* 燈塔輪播：滑鼠拖移 */
+{const stg=towers.querySelector('.stage');let dg=null,moved=false;
+ stg.addEventListener('dragstart',e=>e.preventDefault());
+ stg.addEventListener('pointerdown',e=>{if(e.pointerType==='touch'||e.button!==0||e.target.closest('.tnav,#topen'))return;const r=towers.getBoundingClientRect();if(r.top>1||r.bottom<innerHeight-1)return;dg={x:e.clientX,y:e.clientY,s:scrollY,k:tIdx,id:e.pointerId,dc:0,v:0,lt:performance.now(),ld:0};moved=false});
+ addEventListener('pointermove',e=>{if(!dg||e.pointerId!==dg.id)return;const dx=e.clientX-dg.x,dy=e.clientY-dg.y;if(!moved){if(Math.hypot(dx,dy)<6)return;moved=true;stg.classList.add('drag');try{stg.setPointerCapture(dg.id)}catch(_){}}
+  const sx=innerWidth<700?52:34,sy=innerWidth<700?16:21,ux=sx*innerWidth/100,uy=-sy*innerHeight/100,dc=-(dx*ux+dy*uy)/(ux*ux+uy*uy),now=performance.now(),dt=now-dg.lt;
+  if(dt>0){dg.v=dg.v*.6+((dc-dg.ld)/dt)*.4;dg.ld=dc;dg.lt=now}dg.dc=dc;
+  const span=(towers.offsetHeight-innerHeight)/(N-1),y=Math.max(towers.offsetTop,Math.min(towers.offsetTop+towers.offsetHeight-innerHeight,dg.s+dc*span));
+  lenis?lenis.scrollTo(y,{immediate:true}):scrollTo(0,y)});
+ const end=e=>{if(!dg||e.pointerId!==dg.id)return;const d=dg;dg=null;stg.classList.remove('drag');if(!moved)return;
+  if(performance.now()-d.lt>120)d.v=0;let k=Math.round(d.k+d.dc+d.v*180);if(k===d.k&&Math.abs(d.dc)>.12)k+=Math.sign(d.dc);goT(k);setTimeout(()=>{moved=false},0)};
+ addEventListener('pointerup',end);addEventListener('pointercancel',end);
+ stg.addEventListener('click',e=>{if(moved){e.stopPropagation();e.preventDefault()}},true)}
 
 /* dialog */
 const dlg=$('#dlg');
