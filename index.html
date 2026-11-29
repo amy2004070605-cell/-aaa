@@ -248,7 +248,7 @@ pre{font-family:var(--mono);font-size:12.5px;line-height:1.6;background:var(--ni
 #gmsg{margin-top:12px;min-height:1.9em}
 
 /* dialog */
-dialog{border:0;padding:0;width:min(1100px,94vw);max-height:90vh;margin:auto;background:#fff;color:var(--ink);border-radius:4px;overflow:hidden;opacity:0;transform:translateY(24px);transition:opacity .45s,transform .6s cubic-bezier(.2,.7,.2,1)}
+dialog{border:0;padding:0;width:min(1100px,94vw);max-height:90vh;margin:auto;background:#fff;color:var(--ink);border-radius:4px;overflow:hidden;opacity:0;transform:translateY(24px);transition:opacity .45s,transform .6s cubic-bezier(.2,.7,.2,1);box-shadow:0 40px 90px -30px rgba(0,0,0,.45)}
 dialog[open].show{opacity:1;transform:none}
 #flipbg{position:fixed;inset:0;z-index:90;background:rgba(10,26,43,.55);opacity:0;pointer-events:none;will-change:opacity}
 .flip{position:fixed;left:0;top:0;width:0;height:0;z-index:91;pointer-events:none}
@@ -263,7 +263,8 @@ dialog.hold .dr{opacity:0!important;transform:translateY(30px)!important;transit
 dialog.hold{opacity:0!important;pointer-events:none}
 dialog.hold::backdrop,dialog.bd0::backdrop{opacity:0}
 dialog::backdrop{background:rgba(10,26,43,.55)}
-.dl{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);height:90vh;overflow-y:auto;overscroll-behavior:contain;scroll-behavior:smooth}
+.dl{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);height:90vh;overflow-y:auto;overscroll-behavior:contain;scroll-behavior:smooth;scrollbar-width:none}
+.dl::-webkit-scrollbar{display:none}
 .dpics{position:sticky;top:0;height:90vh;background:var(--grid);overflow:hidden}
 .dpics img{position:absolute;inset:24px;width:calc(100% - 48px);height:calc(100% - 48px);object-fit:contain;opacity:0;transform:scale(.96);transition:opacity .7s,transform .9s cubic-bezier(.2,.7,.2,1)}
 .dpics img.on{opacity:1;transform:none}
@@ -692,7 +693,7 @@ const T3=(cx,cy,w,h,ry,rz,sc)=>`translate3d(${cx-w/2}px,${cy-h/2}px,0) perspecti
 const buildFlip=(g,B,ph)=>{const f=document.createElement('div');f.className='flip';
  const F=document.createElement('div');F.className='ff';F.style.cssText=`width:${g.lw}px;height:${g.lh}px`;F.innerHTML=`<div class="tcard">${ph.outerHTML}</div>`;
  const K=document.createElement('div');K.className='fb';K.style.cssText=`width:${B.w}px;height:${B.h}px`;
- const dl=$('#dlg .dl').cloneNode(true);dl.querySelectorAll('[id]').forEach(e=>e.removeAttribute('id'));K.append(dl);
+ const dl=$('#dlg .dl').cloneNode(true);dl.querySelectorAll('[id]').forEach(e=>e.removeAttribute('id'));K.append(dl);{const xb=$('#dx').cloneNode(true);xb.removeAttribute('id');K.append(xb)}
  f.append(F,K);document.body.append(f);dl.scrollTop=$('#dlg .dl').scrollTop;
  const mx=(g.cx+B.cx)/2,my=(g.cy+B.cy)/2,Hm=(g.h+B.h)/2,sm=Hm/g.lh,sk=Hm/B.h;
  return{f,F,K,mx,my,sm,fa:[T3(g.cx,g.cy,g.lw,g.lh,0,g.rot,g.sc),T3(mx,my,g.lw,g.lh,90.5,0,sm)],ka:[T3(mx,my,B.w,B.h,-90.5,0,sk),T3(B.cx,B.cy,B.w,B.h,0,0,1)]}};
