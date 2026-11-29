@@ -261,7 +261,7 @@ dialog[open].show{opacity:1;transform:none}
 dialog.snap,dialog.snap .dpics img{transition:none!important}
 dialog.hold .dr{opacity:0!important;transform:translateY(30px)!important;transition:none!important}
 dialog.hold{opacity:0!important;pointer-events:none}
-dialog.hold::backdrop{opacity:0}
+dialog.hold::backdrop,dialog.bd0::backdrop{opacity:0}
 dialog::backdrop{background:rgba(10,26,43,.55)}
 .dl{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);height:90vh;overflow-y:auto;overscroll-behavior:contain;scroll-behavior:smooth}
 .dpics{position:sticky;top:0;height:90vh;background:var(--grid);overflow:hidden}
@@ -715,9 +715,9 @@ const openD=i=>{if(flipBusy){if(!dlg.open)pendI=i;return}if(dlg.open)return;pend
   x.F.animate([{transform:x.fa[0],opacity:g.op},{transform:x.fa[1],opacity:1}],{duration:D/2,easing:EIN,fill:'forwards'});
   x.K.animate(x.ka.map(t=>({transform:t})),{duration:D/2,delay:D/2,easing:EOUT,fill:'both'});x.F.animate(VOUT,{duration:D/2,fill:'forwards'});x.K.animate(VIN,{duration:D/2,delay:D/2,fill:'both'});
   const bg=flipBg.animate([{opacity:0},{opacity:1}],{duration:D*.8,easing:'ease-out',fill:'forwards'});
-  setTimeout(()=>{dlg.classList.remove('hold');requestAnimationFrame(()=>requestAnimationFrame(()=>{x.f.remove();bg.cancel();dlg.classList.remove('snap');flipBusy=false}))},D+20)})};
+  setTimeout(()=>{dlg.classList.add('bd0');dlg.classList.remove('hold');requestAnimationFrame(()=>requestAnimationFrame(()=>{x.f.remove();bg.cancel();dlg.classList.remove('snap','bd0');flipBusy=false}))},D+20)})};
 const closeD=()=>{if(flipBusy||!dlg.open)return;const i=flipI,g=i>=0?cardGeo(i):null;if(i<0||!g){playDrop();if(i>=0&&cards[i])cards[i].style.visibility='';flipI=-1;closeD0();return}
- flipBusy=true;flipI=-1;let dk=false;dropSnd.muted=true;dropSnd.play().then(()=>{if(!dk){dropSnd.pause();dropSnd.muted=false}}).catch(()=>{dropSnd.muted=false});setTimeout(()=>{dk=true;dropSnd.muted=false;playDrop()},Math.round(DC*.36+DC*.64*.8)-30);const B=bRect(),x=buildFlip(g,B,g.ph);x.F.style.transform=x.fa[1];x.K.style.transform=x.ka[1];flipBg.style.opacity=1;
+ flipBusy=true;flipI=-1;let dk=false;dropSnd.muted=true;dropSnd.play().then(()=>{if(!dk){dropSnd.pause();dropSnd.muted=false}}).catch(()=>{dropSnd.muted=false});setTimeout(()=>{dk=true;dropSnd.muted=false;playDrop()},Math.round(DC*.36+DC*.64*.8)-30);const B=bRect(),x=buildFlip(g,B,g.ph);x.F.style.transform=x.fa[1];x.K.style.transform=x.ka[1];
  requestAnimationFrame(()=>{dlg.classList.add('snap','hold');dlg.classList.remove('show');dlg.close();
   const C1=Math.round(DC*.36),C2=DC-C1;x.K.animate(x.ka.slice().reverse().map(t=>({transform:t})),{duration:C1,easing:'cubic-bezier(.45,0,.85,.5)',fill:'forwards'});x.F.animate([{transform:x.fa[1],opacity:1,easing:'cubic-bezier(.2,.55,.35,1)'},{transform:T3(g.cx,g.cy-4,g.lw,g.lh,0,g.rot,g.sc*1.012),opacity:1,offset:.6,easing:'cubic-bezier(.3,0,.2,1)'},{transform:x.fa[0],opacity:g.op}],{duration:C2,delay:C1,fill:'both'});x.K.animate(VOUT,{duration:C1,fill:'forwards'});x.F.animate(VIN,{duration:C2,delay:C1,fill:'both'});
   
