@@ -625,7 +625,7 @@ const pick=k=>{cur=SIM[k];simStart=performance.now();$('#simsel').value=k;
  $('#ticks').innerHTML=[0,.25,.5,.75,1].map(f=>`<span>${(P*f).toFixed(P<10?1:0)}s</span>`).join('');
  $('#readout').innerHTML=[['燈質',cur.code],['中文',cur.zh],['燈高 (m)',cur.h||'—'],['光程 (浬)',cur.r||'—']].map(([a,b])=>`<div><dt>${a}</dt><dd>${esc(b)}</dd></div>`).join('');
  $('#est').textContent=cur.note?cur.note:cur.proj?`燈號 ${cur.no}｜明暗秒數依本專題的紙電路程式。`:cur.dark?'此燈已停止發光，燈表記為「熄」。':cur.est?`燈號 ${cur.no}｜燈表只記週期，閃光長度為示意。`:cur.src?cur.src+'。':`燈號 ${cur.no}｜明暗秒數依燈表記載。`;
- const ms=cur.seq.map(([c,d])=>(c?'+':'-')+Math.round(d*1000));$('#code2').textContent=ARD[cur.n]||`// ${cur.n}  ${cur.code}`;
+ const ms=cur.seq.map(([c,d])=>(c?'+':'-')+Math.round(d*1000));{const pre=$('#code2'),above=pre.getBoundingClientRect().top<0,h0=pre.offsetHeight;pre.textContent=ARD[cur.n]||`// ${cur.n}  ${cur.code}`;const dh=pre.offsetHeight-h0;if(above&&dh){const y=scrollY+dh;lenis?lenis.scrollTo(y,{immediate:true,force:true}):scrollTo(0,y)}}
  const o=$('#pcmode');if(o.value!=='F')o.value=String(k);};
 $('#simsel').addEventListener('change',e=>pick(+e.target.value));
 $('#pcmode').addEventListener('change',e=>{if(e.target.value!=='F')pick(+e.target.value)});
