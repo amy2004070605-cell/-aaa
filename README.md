@@ -1,4 +1,4 @@
-# 拾光 Pick up the light
+# 拾光 PICK UP THE LIGHT
 
 燈塔 × 紙電路專題網站。
 
