@@ -63,7 +63,7 @@ header.sc{box-shadow:0 1px 0 var(--line)}
 header a,header button{pointer-events:auto;text-decoration:none}
 .brand{font-family:var(--mono);font-size:12.5px;letter-spacing:-.02em}
 .brand b{font-family:var(--sans);font-weight:500;font-size:14px;margin-right:8px;letter-spacing:.1em}
-nav{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
+nav{display:flex;gap:14px;flex-wrap:nowrap;justify-content:center;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);white-space:nowrap}
 nav a{font-family:var(--mono);font-size:12.5px;letter-spacing:-.02em;padding:6px 0}
 nav a span{font-family:var(--sans);font-size:13px;letter-spacing:.06em}
 nav a.on span{text-decoration:underline;text-underline-offset:4px}

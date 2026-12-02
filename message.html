@@ -52,7 +52,7 @@ header{position:fixed;inset:0 0 auto;z-index:40;transition:opacity .9s ease,tran
 header.sc{box-shadow:0 1px 0 var(--line)}
 header a,header button{pointer-events:auto;text-decoration:none}
 .brand{font-family:var(--mono);font-size:12.5px;letter-spacing:-.02em}
-nav{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
+nav{display:flex;gap:14px;flex-wrap:nowrap;justify-content:center;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);white-space:nowrap}
 nav a{font-family:var(--mono);font-size:12.5px;letter-spacing:-.02em;padding:6px 0}
 nav a span{font-family:var(--sans);font-size:13px;letter-spacing:.06em}
 .logo{display:inline-block;background:currentColor;-webkit-mask:url(img/logo.png) center/contain no-repeat;mask:url(img/logo.png) center/contain no-repeat;aspect-ratio:1536/471;vertical-align:middle}
