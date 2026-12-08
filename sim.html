@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>模擬器｜拾光 PICK UP THE LIGHT</title>
+<meta name="description" content="選一座燈塔，看它用燈表上真實的秒數發光，再挑戰猜猜是哪座燈塔。">
+<link rel="icon" href="favicon.ico?v=3" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png?v=3">
+<link rel="icon" type="image/png" sizes="192x192" href="img/icon-192.png?v=3">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png?v=3">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="拾光 PICK UP THE LIGHT">
+<meta property="og:title" content="模擬器｜拾光 PICK UP THE LIGHT">
+<meta property="og:description" content="選一座燈塔，看它用燈表上真實的秒數發光，再挑戰猜猜是哪座燈塔。">
+<meta property="og:url" content="https://amy2004070605-cell.github.io/-aaa/sim.html">
+<meta property="og:image" content="https://amy2004070605-cell.github.io/-aaa/img/og.png?v=3">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="拾光 PICK UP THE LIGHT：燈塔 × 紙電路">
+<meta property="og:locale" content="zh_TW">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://amy2004070605-cell.github.io/-aaa/img/og.png?v=3">
+<link rel="preload" as="image" href="img/logo-bold.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@300;400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css?v=1">
+</head>
+<body data-page="sim">
+<header>
+  <span style="display:flex;gap:14px;align-items:center"><button class="burger" type="button" data-mopen aria-label="開啟選單" aria-expanded="false" aria-controls="mdrawer"><i></i><i></i><i></i></button><a class="brand" href="index.html" aria-label="拾光首頁"><i class="logo sm" style="height:22px"></i></a></span>
+  <nav id="nav">
+    <a href="idea.html">[ <span>理念</span> ]</a><a href="paper.html">[ <span>紙電路</span> ]</a><a href="towers.html">[ <span>燈塔</span> ]</a><a href="sim.html">[ <span>模擬器</span> ]</a>
+  </nav>
+  <a class="brand" href="index.html#contact">關於專題</a>
+</header>
+
+<main id="top">
+<section class="phead"><div class="wrap"><div class="rv"><span class="lab">04 / 04</span><h1>模擬器<span class="en">SIMULATOR</span></h1></div><p class="rv" style="--d:.1s">選一座燈塔，看它用燈表上真實的秒數發光，再挑戰猜猜是哪座燈塔。</p></div></section>
+<section class="band" id="sim"><div class="wrap">
+  <span class="lab">線上燈頻模擬器</span><h2>選一座燈塔，<br>看它用真實的秒數發光</h2>
+  <div class="simg">
+    <div>
+      <label class="simsel"><span class="mono soft">選擇燈塔</span><select id="simsel"></select></label>
+      <div class="scene"><svg viewBox="0 0 1240 440" id="scene" aria-label="夜海燈塔模擬">
+        <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#061f40"/><stop offset="1" stop-color="#123f7a"/></linearGradient>
+        <radialGradient id="halo"><stop offset="0" stop-color="#fff"/><stop offset=".18" stop-color="currentColor" stop-opacity=".9"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></radialGradient>
+        <linearGradient id="ray" x1="0" x2="1"><stop offset="0" stop-color="currentColor" stop-opacity=".75"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></linearGradient><linearGradient id="ray2" x1="1" x2="0"><stop offset="0" stop-color="currentColor" stop-opacity=".45"/><stop offset=".6" stop-color="currentColor" stop-opacity="0"/></linearGradient></defs>
+        <rect width="1240" height="440" fill="url(#sky)"/>
+        <g fill="#d6ffd1" id="stars"></g>
+        <path d="M120 330 Q200 250 300 262 Q380 270 440 330 Z" fill="#051a36"/>
+        <g fill="#082b57" stroke="#42fafe" stroke-opacity=".5" stroke-width="1.2"><path d="M234 270 L240 168 H260 L266 270 Z"/><path d="M228 168 H272 V160 H228 Z"/><path d="M238 160 V136 H262 V160"/><path d="M238 136 Q250 120 262 136"/></g>
+        <rect id="lampc" x="241" y="140" width="18" height="18" fill="#1d4a85"/>
+        <g id="light" style="opacity:0;mix-blend-mode:screen">
+          <polygon points="252,142 1240,70 1240,230 252,156" fill="url(#ray)"/>
+          <polygon points="248,142 0,96 0,204 248,156" fill="url(#ray2)"/>
+          <circle cx="250" cy="149" r="40" fill="url(#halo)"/>
+        </g>
+        <rect y="320" width="1240" height="120" fill="#072a55"/>
+        <g id="waves" stroke="#289eff" stroke-opacity=".35" stroke-width="1.2" fill="none"></g>
+        <text x="24" y="40" fill="#a9c8ea" font-family="Roboto Mono, monospace" font-size="14" id="sclock"></text>
+      </svg></div>
+      <div class="tl"><div class="bar" id="tlbar"></div><div class="ticks" id="ticks"></div></div>
+      <dl class="readout" id="readout"></dl>
+      <p id="est"></p>
+      <a class="go" id="sim2code" href="paper.html#arduino">[ 看這座燈塔的 Arduino 程式 → ]</a>
+    </div>
+  </div>
+  <div class="game">
+    <div><span class="lab">小試身手</span><h3 style="font-size:22px;font-weight:400">猜猜是哪座燈塔？</h3><p class="soft" style="margin-top:8px">模擬器會只播放節奏、不告訴你名字。數一數幾秒閃幾下，從四個選項中找出答案。</p><div class="ctl"><button class="btn" id="gstart">[ 開始出題 ]</button><span class="mono soft" id="gscore">得分 0 / 10</span></div></div>
+    <div><div class="night-strip" style="padding:16px"><span class="bulb" id="gbulb" style="width:26px;height:26px"></span><div class="bar" id="gbar" style="height:14px"></div></div><div class="opts" id="opts"></div><p id="gmsg" class="soft"></p></div>
+  </div>
+</div></section>
+<section class="pnext"><div class="wrap"><a class="pv" href="towers.html"><small>← 上一項</small><b>燈塔</b></a><a class="btn home" href="index.html" style="text-decoration:none">[ 回到首頁 ]</a><a class="nx" href="message.html"><small>寫張紙條給我們 →</small><b>留言板</b></a></div></section>
+</main>
+<footer class="mono"><span>© 2026 拾光</span><a class="btn" href="#top" style="text-decoration:none;display:inline-flex;align-items:center">[ 回到頂部 ]</a></footer>
+<div id="mback"></div>
+<aside id="mdrawer" data-lenis-prevent aria-hidden="true" aria-label="選單">
+  <div class="mtop"><b>選單</b><button class="mx" id="mx" type="button">[ 關閉 ]</button></div>
+  <div class="mg"><h4><svg viewBox="0 0 24 24"><path d="M10 21l1-12h2l1 12z"/><path d="M8 9h8M10 9V5h4v4M11 5l1-2 1 2"/></svg><a href="index.html">網站導覽</a></h4>
+    <ul><li><a href="index.html">首頁</a></li><li><a href="idea.html">理念</a></li><li><a href="paper.html">紙電路</a></li><li><a href="towers.html">燈塔</a></li><li><a href="sim.html">模擬器</a></li><li><a href="index.html#contact">關於專題</a></li></ul></div>
+  <div class="mg"><h4><svg viewBox="0 0 24 24"><path d="M5 4h10l4 4v12H5z"/><path d="M15 4v4h4M8.5 12h7M8.5 15.5h5"/></svg><a href="message.html">留言板</a></h4>
+    <ul><li><a href="message.html">寫一張紙條</a></li></ul></div>
+</aside>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="assets/site.js?v=1"></script>
+</body>
+</html>

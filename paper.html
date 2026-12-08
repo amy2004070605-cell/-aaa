@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>紙電路｜拾光 PICK UP THE LIGHT</title>
+<meta name="description" content="用銅箔膠帶、鈕扣電池與貼片 LED，在一張紙上做出會照著燈質閃爍的電路。">
+<link rel="icon" href="favicon.ico?v=3" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png?v=3">
+<link rel="icon" type="image/png" sizes="192x192" href="img/icon-192.png?v=3">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png?v=3">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="拾光 PICK UP THE LIGHT">
+<meta property="og:title" content="紙電路｜拾光 PICK UP THE LIGHT">
+<meta property="og:description" content="用銅箔膠帶、鈕扣電池與貼片 LED，在一張紙上做出會照著燈質閃爍的電路。">
+<meta property="og:url" content="https://amy2004070605-cell.github.io/-aaa/paper.html">
+<meta property="og:image" content="https://amy2004070605-cell.github.io/-aaa/img/og.png?v=3">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="拾光 PICK UP THE LIGHT：燈塔 × 紙電路">
+<meta property="og:locale" content="zh_TW">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://amy2004070605-cell.github.io/-aaa/img/og.png?v=3">
+<link rel="preload" as="image" href="img/logo-bold.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@300;400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css?v=1">
+</head>
+<body data-page="paper">
+<header>
+  <span style="display:flex;gap:14px;align-items:center"><button class="burger" type="button" data-mopen aria-label="開啟選單" aria-expanded="false" aria-controls="mdrawer"><i></i><i></i><i></i></button><a class="brand" href="index.html" aria-label="拾光首頁"><i class="logo sm" style="height:22px"></i></a></span>
+  <nav id="nav">
+    <a href="idea.html">[ <span>理念</span> ]</a><a href="paper.html">[ <span>紙電路</span> ]</a><a href="towers.html">[ <span>燈塔</span> ]</a><a href="sim.html">[ <span>模擬器</span> ]</a>
+  </nav>
+  <a class="brand" href="index.html#contact">關於專題</a>
+</header>
+
+<main id="top">
+<section class="phead"><div class="wrap"><div class="rv"><span class="lab">02 / 04</span><h1>紙電路<span class="en">PAPER CIRCUIT</span></h1></div><p class="rv" style="--d:.1s">用銅箔膠帶、鈕扣電池與貼片 LED，在一張紙上做出會照著燈質閃爍的電路。</p></div></section>
+<section class="band" id="paper"><div class="wrap">
+  <div class="pc">
+    <div class="rv"><span class="lab">紙電路原理與設計解析</span><h2>如何用一張紙，<br>做出會閃爍的電路</h2><div class="col" style="margin-top:22px"><p>紙電路（Paper Circuits）用導電銅箔膠帶取代電線，把電池與 LED 直接「貼」在紙上。線路看得見、摸得到，電流從哪裡走、在哪裡斷，一眼就懂。</p></div>
+      <div class="pros"><span>輕薄</span><span>可摺疊</span><span>摺頁就是開關</span><span>結合立體卡片</span><span>材料便宜好取得</span></div>
+    </div>
+    <div class="card rv" style="--d:.15s">
+      <svg id="pcsvg" viewBox="0 0 520 330" role="img" aria-label="紙電路示意：電池、銅箔線路與 LED">
+        <defs><linearGradient id="cu" x1="0" x2="1"><stop offset="0" stop-color="#b16b43"/><stop offset=".5" stop-color="#f0c39f"/><stop offset="1" stop-color="#b16b43"/></linearGradient><radialGradient id="glow"><stop offset="0" stop-color="#fff6c8"/><stop offset=".35" stop-color="#ffe38a" stop-opacity=".6"/><stop offset="1" stop-color="#ffe38a" stop-opacity="0"/></radialGradient></defs>
+        <rect x="10" y="10" width="500" height="310" fill="#fff" stroke="#d6dfe6"/>
+        <line x1="200" y1="200" x2="200" y2="300" stroke="#9fb3c2" stroke-dasharray="4 4"/>
+        <g fill="none" stroke="url(#cu)" stroke-width="12" stroke-linejoin="miter">
+          <path d="M110 250 V70 H400 V120"/>
+          <path d="M400 150 V250 H270"/>
+        </g>
+        <circle id="glowc" cx="400" cy="135" r="70" fill="url(#glow)" opacity="0"/>
+        <rect x="388" y="122" width="24" height="26" rx="2" fill="#f4f1e8" stroke="#a79d8f"/><rect id="ledc" x="393" y="128" width="14" height="14" fill="#fffbe6" stroke="#cfc6b6"/>
+        <circle cx="150" cy="250" r="44" fill="#d7dde2" stroke="#8d99a3"/><text x="150" y="246" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="11" fill="#4f5d68">CR2032</text><text x="150" y="262" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="11" fill="#4f5d68">+ 3V</text>
+        <rect x="196" y="244" width="78" height="12" fill="url(#cu)"/>
+        <g id="flap" style="transform-origin:200px 250px;transition:transform .7s cubic-bezier(.6,0,.3,1)"><path d="M200 212 H272 V288 H200 Z" fill="#eef4f8" fill-opacity=".92" stroke="#b9c8d3"/><rect x="199" y="244" width="75" height="12" fill="url(#cu)"/></g>
+        <g font-size="12" fill="#5d6d79" font-family="Roboto Mono, GenSen Rounded TW, sans-serif"><text x="118" y="60">銅箔膠帶（正極線）</text><text x="418" y="140">貼片 LED</text><text x="38" y="306">鈕扣電池</text><text x="206" y="306">摺頁開關（沿虛線摺到電池上）</text></g>
+      </svg>
+      <div class="ctl"><select id="pcmode" aria-label="閃爍節奏"><option value="F">定光（直接接通）</option></select><button class="btn" id="sw" aria-pressed="false">[ 摺下開關 ]</button><span class="mono soft" id="pcstate">電路未接通</span></div>
+    </div>
+  </div>
+  <div class="mats">
+    <div class="rv"><svg viewBox="0 0 120 90"><ellipse cx="44" cy="45" rx="16" ry="40" fill="#b9714a"/><defs><linearGradient id="cuh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a4c2e"/><stop offset=".25" stop-color="#e3a77c"/><stop offset=".42" stop-color="#f8d8bb"/><stop offset=".6" stop-color="#cf895d"/><stop offset="1" stop-color="#7d4428"/></linearGradient></defs><path d="M44 5 H96 A16 40 0 0 1 96 85 H44" fill="url(#cuh)"/><ellipse cx="44" cy="45" rx="9" ry="24" fill="#fbfaf7"/></svg><h3>導電銅箔膠帶</h3><p>當作電線使用。背膠也導電的款式，上下兩層膠帶交疊時更容易接通。轉角請用「摺」的，不要剪斷，電流才不會中斷。</p></div>
+    <div class="rv" style="--d:.1s"><svg viewBox="0 0 120 90"><ellipse cx="60" cy="52" rx="44" ry="14" fill="#8d99a3"/><rect x="16" y="38" width="88" height="14" fill="#aab4bc"/><ellipse cx="60" cy="38" rx="44" ry="14" fill="#d7dde2"/><text x="60" y="42" text-anchor="middle" font-size="12" font-family="Roboto Mono, monospace" fill="#4f5d68">+</text></svg><h3>鈕扣電池 CR2032</h3><p>3V，刻字的大平面是正極、背面是負極。內阻較高，小型紙電路常可直接驅動一顆 LED。電池請放在幼兒拿不到的地方，誤吞非常危險。</p></div>
+    <div class="rv" style="--d:.2s"><svg viewBox="0 0 120 90"><rect x="34" y="34" width="52" height="28" rx="2" fill="#f4f1e8" stroke="#a79d8f"/><rect x="46" y="38" width="28" height="20" fill="#fffbe6"/><rect x="34" y="34" width="10" height="28" fill="#c7c0b2"/><rect x="76" y="34" width="10" height="28" fill="#c7c0b2"/></svg><h3>貼片式 LED</h3><p>極小、極薄，適合藏在紙卡裡。LED 有方向性，請依元件上的極性記號對準正負極；接反了不會亮，翻過來再試即可。</p></div>
+  </div>
+  <span class="lab rv">製作步驟</span>
+  <ol class="steps">
+    <li class="rv"><b>畫線路</b>在紙上用鉛筆畫出電池、LED 位置與兩條不相交的線路（正極線、負極線）。</li>
+    <li class="rv" style="--d:.08s"><b>貼銅箔</b>沿線貼上銅箔膠帶，轉角處摺疊轉向；兩條線路之間留出空隙避免短路。</li>
+    <li class="rv" style="--d:.16s"><b>放 LED</b>把 LED 兩端分別壓在正、負極銅箔上，再以一小段銅箔膠帶覆蓋固定。</li>
+    <li class="rv"><b>夾電池</b>電池放在一端線路上，另一端線路做成可摺下的紙翼，壓住電池另一面。</li>
+    <li class="rv" style="--d:.08s"><b>摺下即亮</b>摺頁壓下，電路接通，燈塔亮起；放開就熄滅——紙本身就是開關。</li>
+    <li class="rv" style="--d:.16s"><b>照燈質閃爍</b>想讓燈依真實節奏閃爍，可加入 ATtiny85 等小型微控制器，寫入燈表上的明暗秒數。</li>
+  </ol>
+  <div class="rv" id="arduino" style="margin-top:60px;scroll-margin-top:90px"><div class="codehead"><span class="lab">本專題的 Arduino 程式</span><label class="simsel" style="margin:0"><span class="mono soft">選擇燈塔</span><select id="codesel" aria-label="選擇要看程式的燈塔"></select></label></div><pre id="code2"></pre><div class="ctl"><button class="btn" id="cp">[ 複製 ]</button><span class="mono soft" id="cpm"></span></div></div>
+</div></section>
+<section class="pnext"><div class="wrap"><a class="pv" href="idea.html"><small>← 上一項</small><b>理念</b></a><a class="btn home" href="index.html" style="text-decoration:none">[ 回到首頁 ]</a><a class="nx" href="towers.html"><small>下一項 →</small><b>燈塔</b></a></div></section>
+</main>
+<footer class="mono"><span>© 2026 拾光</span><a class="btn" href="#top" style="text-decoration:none;display:inline-flex;align-items:center">[ 回到頂部 ]</a></footer>
+<div id="mback"></div>
+<aside id="mdrawer" data-lenis-prevent aria-hidden="true" aria-label="選單">
+  <div class="mtop"><b>選單</b><button class="mx" id="mx" type="button">[ 關閉 ]</button></div>
+  <div class="mg"><h4><svg viewBox="0 0 24 24"><path d="M10 21l1-12h2l1 12z"/><path d="M8 9h8M10 9V5h4v4M11 5l1-2 1 2"/></svg><a href="index.html">網站導覽</a></h4>
+    <ul><li><a href="index.html">首頁</a></li><li><a href="idea.html">理念</a></li><li><a href="paper.html">紙電路</a></li><li><a href="towers.html">燈塔</a></li><li><a href="sim.html">模擬器</a></li><li><a href="index.html#contact">關於專題</a></li></ul></div>
+  <div class="mg"><h4><svg viewBox="0 0 24 24"><path d="M5 4h10l4 4v12H5z"/><path d="M15 4v4h4M8.5 12h7M8.5 15.5h5"/></svg><a href="message.html">留言板</a></h4>
+    <ul><li><a href="message.html">寫一張紙條</a></li></ul></div>
+</aside>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="assets/site.js?v=1"></script>
+</body>
+</html>

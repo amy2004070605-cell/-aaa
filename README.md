@@ -2,8 +2,13 @@
 
 燈塔 × 紙電路專題網站。
 
-- `index.html`：首頁（理念、紙電路、燈塔介紹、燈頻模擬器、小試身手）
-- `message.html`：留言板子頁面
+- `index.html`：首頁（開場、標題、銅箔膠帶專題動機、四個項目入口、關於專題）
+- `idea.html`：理念
+- `paper.html`：紙電路（含各燈塔 Arduino 程式）
+- `towers.html`：燈塔介紹（輪播與介紹卡）
+- `sim.html`：燈頻模擬器與小試身手
+- `message.html`：留言板
+- `assets/site.css`、`assets/site.js`：所有頁面共用的樣式與程式
 
 ## 用 GitHub Pages 發布
 Settings → Pages → Source 選 `Deploy from a branch`，分支選 `main`、資料夾選 `/ (root)`，存檔後約一分鐘即可開啟網站。
