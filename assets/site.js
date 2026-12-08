@@ -129,23 +129,32 @@ $('#tcards').innerHTML=T.map((t,i)=>`<div class="tcard"><button data-i="${i}" ar
 const cards=$$('.tcard');let tIdx=-1;
 const towers=$('#towers');
 const tProg=()=>{const r=towers.getBoundingClientRect();return Math.min(1,Math.max(0,-r.top/(r.height-innerHeight)))};
-drawT=()=>{const p=tProg(),fr=p*(N-1),fk=Math.min(N-2,Math.floor(fr)),fe=Math.min(1,Math.max(0,(fr-fk-.3)/.55)),f=fk+fe*fe*(3-2*fe),sx=innerWidth<700?52:34,sy=innerWidth<700?16:21;
- cards.forEach((c,i)=>{const d=i-f,a=Math.abs(d);c.style.transform=`translate(calc(-50% + ${d*sx}vw), calc(-50% + ${-d*sy}vh)) scale(${Math.max(.35,1-a*.26)}) rotate(${d*3}deg)`;c.style.opacity=Math.max(0,1-a*.5);c.style.zIndex=100-Math.round(a*10);c.style.pointerEvents=a<.5?'auto':'none';c.classList.toggle('act',a<.5)});
- $('#tbar').style.width=p*100+'%';const k=Math.min(N-1,Math.round(f));if(k!==tIdx){tIdx=k;const t=T[k];$('#tno').textContent=`${String(k+1).padStart(2,'0')} / ${N}　${t.code!=='—'?t.code:''}`;$('#tname').textContent=t.n;$('#ttag').textContent=t.tag}};
+let ovr=null,curF=0,anim=0;
+drawT=()=>{const p=tProg(),fr=p*(N-1),fk=Math.min(N-2,Math.floor(fr)),fe=Math.min(1,Math.max(0,(fr-fk-.3)/.55)),f=ovr!==null?ovr:fk+fe*fe*(3-2*fe),sx=innerWidth<700?52:34,sy=innerWidth<700?16:21;
+ curF=f;cards.forEach((c,i)=>{const d=i-f,a=Math.abs(d);c.style.transform=`translate(calc(-50% + ${d*sx}vw), calc(-50% + ${-d*sy}vh)) scale(${Math.max(.35,1-a*.26)}) rotate(${d*3}deg)`;c.style.opacity=Math.max(0,1-a*.5);c.style.zIndex=100-Math.round(a*10);c.style.pointerEvents=a<.5?'auto':'none';c.classList.toggle('act',a<.5)});
+ $('#tbar').style.width=(ovr!==null?f/(N-1):p)*100+'%';const k=Math.min(N-1,Math.round(f));if(k!==tIdx){tIdx=k;const t=T[k];$('#tno').textContent=`${String(k+1).padStart(2,'0')} / ${N}　${t.code!=='—'?t.code:''}`;$('#tname').textContent=t.n;$('#ttag').textContent=t.tag}};
 const goT=k=>{k=Math.max(0,Math.min(N-1,k));const y=towers.offsetTop+(towers.offsetHeight-innerHeight)*(k===0?0:(k-.15)/(N-1))+2;lenis?lenis.scrollTo(y,{duration:1.1}):scrollTo({top:y,behavior:'smooth'})};
 $('#tprev').onclick=()=>goT(tIdx-1);$('#tnext').onclick=()=>goT(tIdx+1);
 addEventListener('keydown',e=>{const r=towers.getBoundingClientRect();if(r.top<=1&&r.bottom>=innerHeight-1&&!dlg.open){if(e.key==='ArrowRight'){goT(tIdx+1);e.preventDefault()}if(e.key==='ArrowLeft'){goT(tIdx-1);e.preventDefault()}}});
-/* 燈塔輪播：滑鼠拖移 */
+/* 燈塔輪播：拖拽（滑鼠＋手機）——卡片 1:1 跟手，放開後以彈簧帶著甩動速度停到最近一張 */
 {const stg=towers.querySelector('.stage');let dg=null,moved=false;
+ const yFor=k=>towers.offsetTop+(towers.offsetHeight-innerHeight)*(k===0?0:(k-.15)/(N-1))+2;
+ const settle=(k,v0)=>{cancelAnimationFrame(anim);k=Math.max(0,Math.min(N-1,k));let x=ovr!==null?ovr:curF,v=v0||0,last=performance.now();
+  const step=now=>{const dt=Math.min(.032,Math.max(.001,(now-last)/1000));last=now;const a=-190*(x-k)-25*v;v+=a*dt;x+=v*dt;ovr=x;drawT();
+   if(Math.abs(x-k)<.003&&Math.abs(v)<.03){ovr=k;drawT();const y=yFor(k);lenis?lenis.scrollTo(y,{immediate:true,force:true}):scrollTo(0,y);ovr=null;drawT();anim=0;return}
+   anim=requestAnimationFrame(step)};anim=requestAnimationFrame(step)};
  stg.addEventListener('dragstart',e=>e.preventDefault());
- stg.addEventListener('pointerdown',e=>{if(e.button!==0||e.target.closest('.tnav,#topen'))return;const r=towers.getBoundingClientRect();if(r.top>1||r.bottom<innerHeight-1)return;dg={x:e.clientX,y:e.clientY,s:scrollY,k:tIdx,id:e.pointerId,dc:0,v:0,lt:performance.now(),ld:0,touch:e.pointerType!=='mouse'};moved=false});
- addEventListener('pointermove',e=>{if(!dg||e.pointerId!==dg.id)return;const dx=e.clientX-dg.x,dy=e.clientY-dg.y;if(!moved){if(Math.hypot(dx,dy)<(dg.touch?8:6))return;if(dg.touch&&Math.abs(dy)>Math.abs(dx)){dg=null;return}moved=true;stg.classList.add('drag');try{stg.setPointerCapture(dg.id)}catch(_){}}
-  const sx=innerWidth<700?52:34,sy=innerWidth<700?16:21,ux=sx*innerWidth/100,uy=-sy*innerHeight/100,dc=dg.touch?-dx/(innerWidth*.6):-(dx*ux+dy*uy)/(ux*ux+uy*uy),now=performance.now(),dt=now-dg.lt;
-  if(dt>0){dg.v=dg.v*.6+((dc-dg.ld)/dt)*.4;dg.ld=dc;dg.lt=now}dg.dc=dc;
-  const span=(towers.offsetHeight-innerHeight)/(N-1),y=Math.max(towers.offsetTop,Math.min(towers.offsetTop+towers.offsetHeight-innerHeight,dg.s+dc*span));
-  lenis?lenis.scrollTo(y,{immediate:true}):scrollTo(0,y)});
+ stg.addEventListener('pointerdown',e=>{if(e.button!==0||e.target.closest('.tnav,#topen'))return;const r=towers.getBoundingClientRect();if(r.top>1||r.bottom<innerHeight-1)return;
+  dg={x:e.clientX,y:e.clientY,id:e.pointerId,f0:ovr!==null?ovr:curF,x0:0,v:0,lt:performance.now(),lx:null,touch:e.pointerType!=='mouse'};moved=false});
+ addEventListener('pointermove',e=>{if(!dg||e.pointerId!==dg.id)return;const dx=e.clientX-dg.x,dy=e.clientY-dg.y;
+  if(!moved){if(Math.hypot(dx,dy)<(dg.touch?8:6))return;if(dg.touch&&Math.abs(dy)>Math.abs(dx)){dg=null;return}moved=true;cancelAnimationFrame(anim);anim=0;dg.f0=ovr!==null?ovr:curF;dg.x=e.clientX;dg.y=e.clientY;stg.classList.add('drag');try{stg.setPointerCapture(dg.id)}catch(_){}}
+  const ddx=e.clientX-dg.x,ddy=e.clientY-dg.y,sx=innerWidth<700?52:34,sy=innerWidth<700?16:21,ux=sx*innerWidth/100,uy=-sy*innerHeight/100;
+  const dc=dg.touch?-ddx/ux:-(ddx*ux+ddy*uy)/(ux*ux+uy*uy);let x=dg.f0+dc;if(x<0)x*=.35;else if(x>N-1)x=N-1+(x-N+1)*.35;
+  const now=performance.now();if(dg.lx!==null){const dt=(now-dg.lt)/1000;if(dt>0)dg.v=dg.v*.5+((x-dg.lx)/dt)*.5}dg.lx=x;dg.lt=now;ovr=x;drawT()});
  const end=e=>{if(!dg||e.pointerId!==dg.id)return;const d=dg;dg=null;stg.classList.remove('drag');if(!moved)return;
-  if(performance.now()-d.lt>120)d.v=0;let k;if(d.touch){let m=Math.round(d.dc+d.v*90);m=Math.max(-2,Math.min(2,m));if(!m&&Math.abs(d.dc)>.08)m=Math.sign(d.dc);k=d.k+m}else{k=Math.round(d.k+d.dc+d.v*180);if(k===d.k&&Math.abs(d.dc)>.12)k+=Math.sign(d.dc)}goT(k);setTimeout(()=>{moved=false},0)};
+  let v=performance.now()-d.lt>90?0:Math.max(-12,Math.min(12,d.v));const x=ovr!==null?ovr:curF,k0=Math.round(d.f0);
+  let k=Math.round(x+v*.16);k=Math.max(k0-2,Math.min(k0+2,k));if(k===k0&&Math.abs(x-d.f0)>.12&&Math.sign(x-d.f0)===Math.sign(v||x-d.f0))k=k0+Math.sign(x-d.f0);
+  settle(k,v);setTimeout(()=>{moved=false},0)};
  addEventListener('pointerup',end);addEventListener('pointercancel',end);
  stg.addEventListener('click',e=>{if(moved){e.stopPropagation();e.preventDefault()}},true)}
 
