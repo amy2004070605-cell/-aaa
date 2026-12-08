@@ -481,3 +481,5 @@ nav a.on{color:var(--blue)}
 .ecard p,.ecard .en{color:inherit;opacity:.85}
 .ecard:hover{border-color:transparent;box-shadow:0 26px 50px -24px rgba(10,52,104,.55)}
 .ecard:hover .go{text-decoration:underline;text-underline-offset:4px}
+/* 頁尾版權符號：與文字同大小 */
+footer .cp{font-style:normal;font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;font-size:1.1em;line-height:1;vertical-align:-.04em}

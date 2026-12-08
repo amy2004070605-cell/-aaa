@@ -195,6 +195,8 @@ header,footer{padding-left:max(var(--gx),calc((100% - 1240px) / 2));padding-righ
 nav a,header>a.brand:last-child{transition:color .25s}
 nav a:hover,nav a:focus-visible,header>a.brand:last-child:hover,header>a.brand:last-child:focus-visible{color:var(--blue)}
 nav a.on{color:var(--blue)}
+/* 頁尾版權符號：與文字同大小 */
+footer .cp{font-style:normal;font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;font-size:1.1em;line-height:1;vertical-align:-.04em}
 </style>
 </head>
 <body>
@@ -242,7 +244,7 @@ nav a.on{color:var(--blue)}
 </div>
 <section class="boardwrap rv" id="wall" hidden style="--d:.2s"><div class="bhead"><div><span class="lab" style="font-family:var(--mono);font-size:var(--fs-cap);color:var(--soft);display:block;margin-bottom:12px">留言牆</span><h2>大家留下的紙條</h2></div><span class="hint" id="bhint">載入中…</span></div><div class="board"><div class="cork" id="cork"></div></div></section>
 </main>
-<footer class="mono"><span>© 2026 拾光</span><a class="btn" href="index.html" style="text-decoration:none;display:inline-flex;align-items:center">[ 回到首頁 ]</a></footer>
+<footer class="mono"><span><i class="cp">©</i> 2026 拾光</span><a class="btn" href="index.html" style="text-decoration:none;display:inline-flex;align-items:center">[ 回到首頁 ]</a></footer>
 <script>
 (()=>{
 const q=s=>document.querySelector(s);
