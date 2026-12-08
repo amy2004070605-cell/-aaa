@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>紙電路｜拾光 PICK UP THE LIGHT</title>
 <meta name="description" content="用銅箔膠帶、鈕扣電池與貼片 LED，在一張紙上做出會照著燈質閃爍的電路。">
 <link rel="icon" href="favicon.ico?v=3" sizes="any">
@@ -25,7 +25,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@300;400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=8">
+<link rel="stylesheet" href="assets/site.css?v=9">
 </head>
 <body data-page="paper">
 <header>
@@ -83,13 +83,15 @@
 <footer class="mono"><span>© 2026 拾光</span><a class="btn" href="#top" style="text-decoration:none;display:inline-flex;align-items:center">[ 回到頂部 ]</a></footer>
 <div id="mback"></div>
 <aside id="mdrawer" data-lenis-prevent aria-hidden="true" aria-label="選單">
-  <div class="mtop"><b>選單</b><button class="mx" id="mx" type="button">[ 關閉 ]</button></div>
+  <div class="mtop"><b>頁面總覽</b><button class="mx" id="mx" type="button">[ 關閉 ]</button></div>
+  <div class="mtiles" role="navigation" aria-label="頁面總覽"><a href="index.html" style="--tb:#0a3468;--tf:#ffffff"><small>HOME</small><b>首頁</b></a><a href="idea.html" style="--tb:#289eff;--tf:#ffffff"><small>IDEA</small><b>理念</b></a><a href="paper.html" class="on" aria-current="page" style="--tb:#c27a4f;--tf:#ffffff"><small>PAPER CIRCUIT</small><b>紙電路</b></a><a href="towers.html" style="--tb:#e3f2ff;--tf:#0a3468"><small>LIGHTHOUSES</small><b>燈塔</b></a><a href="sim.html" style="--tb:#061f40;--tf:#d6ffd1"><small>SIMULATOR</small><b>模擬器</b></a><a href="message.html" style="--tb:#fff59d;--tf:#0a3468"><small>MESSAGE</small><b>留言板</b></a><a href="index.html#contact" style="--tb:#d6ffd1;--tf:#0a3468"><small>ABOUT</small><b>關於專題</b></a></div>
   <div class="mg"><h4><svg viewBox="0 0 24 24"><path d="M10 21l1-12h2l1 12z"/><path d="M8 9h8M10 9V5h4v4M11 5l1-2 1 2"/></svg><a href="index.html">網站導覽</a></h4>
     <ul><li><a href="index.html">首頁</a></li><li><a href="idea.html">理念</a></li><li><a href="paper.html">紙電路</a></li><li><a href="towers.html">燈塔</a></li><li><a href="sim.html">模擬器</a></li><li><a href="index.html#contact">關於專題</a></li></ul></div>
   <div class="mg"><h4><svg viewBox="0 0 24 24"><path d="M5 4h10l4 4v12H5z"/><path d="M15 4v4h4M8.5 12h7M8.5 15.5h5"/></svg><a href="message.html">留言板</a></h4>
     <ul><li><a href="message.html">寫一張紙條</a></li></ul></div>
 </aside>
+<div class="bbar" role="navigation" aria-label="手機導覽"><a class="bb-l" href="index.html#contact"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></svg>關於專題</a><button class="bb-m" type="button" data-mopen aria-label="開啟頁面總覽" aria-expanded="false" aria-controls="mdrawer"><i></i><i></i><i></i></button><span class="bb-r">紙電路</span><b class="bb-p" aria-hidden="true"></b></div>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
-<script src="assets/site.js?v=4"></script>
+<script src="assets/site.js?v=5"></script>
 </body>
 </html>

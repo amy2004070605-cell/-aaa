@@ -275,5 +275,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-mopen]');i
 $('#mx').onclick=()=>closeM();bk.onclick=()=>closeM();
 dr.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a)closeM(true)});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&dr.classList.contains('on'))closeM()});
+const bbp=document.querySelector('.bb-p');if(bbp){const up=()=>{const h=document.documentElement.scrollHeight-innerHeight;bbp.style.width=(h>0?Math.min(1,Math.max(0,scrollY/h)):0)*100+'%'};addEventListener('scroll',up,{passive:true});addEventListener('resize',up);up()}
+
 bk.addEventListener('wheel',e=>e.preventDefault(),{passive:false});bk.addEventListener('touchmove',e=>e.preventDefault(),{passive:false});
 })();
