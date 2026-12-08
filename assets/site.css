@@ -458,3 +458,4 @@ body[data-page=paper] #paper::before,body[data-page=paper] #paper::after{top:1px
 .btn{display:inline-flex;align-items:center;justify-content:center;text-align:center;white-space:nowrap;vertical-align:middle}
 .opts button{display:flex;align-items:center;justify-content:center;text-align:center}
 .pnext .btn{display:inline-flex;justify-self:center}
+.pnext{background:#fff;border-top:1px solid var(--line)}
