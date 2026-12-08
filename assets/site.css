@@ -471,3 +471,7 @@ footer{padding-left:max(var(--gx),calc((100% - 1240px) / 2));padding-right:max(v
  .panes{left:var(--gx);right:var(--gx)}
 }
 .pnext .wrap{grid-template-columns:1fr 1fr}
+/* 頁首文字連結：滑鼠懸停變色 */
+nav a,header>a.brand:last-child{transition:color .25s}
+nav a:hover,nav a:focus-visible,header>a.brand:last-child:hover,header>a.brand:last-child:focus-visible{color:var(--blue)}
+nav a.on{color:var(--blue)}
