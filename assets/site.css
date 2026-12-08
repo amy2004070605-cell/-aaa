@@ -375,3 +375,8 @@ footer .btn{color:var(--ink)}footer .btn:hover{color:#fff}
 @media(max-width:900px){.ent{grid-template-columns:1fr 1fr}.phead .wrap{grid-template-columns:1fr}}
 @media(max-width:600px){.ent{grid-template-columns:1fr}.ecard{min-height:0}.pnext .wrap{grid-template-columns:1fr 1fr}.pnext .home{grid-column:1/-1;grid-row:2;justify-self:center}}
 body[data-page=paper] #paper::before,body[data-page=paper] #paper::after{top:1px;bottom:auto;transform:translateY(-100%)}
+/* 燈塔介紹：文字欄上方不透明白條，捲動時文字從底下經過，不會跑到「關閉」後面 */
+@media(min-width:901px){
+ .dtxt{padding-top:0}
+ .dtxt::before{content:"";position:sticky;top:0;z-index:1;display:block;height:58px;margin:0 -40px;background:#fff}
+}
