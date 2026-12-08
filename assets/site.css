@@ -487,3 +487,6 @@ footer .cp{font-style:normal;font-family:system-ui,-apple-system,"Segoe UI",Aria
 :root{--ui:'GenSen Rounded TW','Noto Sans TC',system-ui,sans-serif}
 .btn,.go,nav a,nav a span,.pnext small,footer>span,.bb-l,.bb-r,#mdrawer .mx,.x,#skip{font-family:var(--ui);letter-spacing:.04em}
 footer .cp{font:inherit;vertical-align:baseline}
+/* 頁首：選單與標誌靠左、關於專題靠右，貼近畫面左右兩側 */
+header{padding-left:max(2.2vw,16px);padding-right:max(2.2vw,16px)}
+header .burger{align-items:flex-start;width:28px;padding:0}
