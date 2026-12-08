@@ -494,3 +494,4 @@ header .burger{align-items:flex-start;width:28px;padding:0}
 .phead p{font-size:var(--fs-h2);line-height:var(--lh-h3);max-width:560px;color:var(--ink);font-weight:300;letter-spacing:.04em}
 .phead .en{font-size:var(--fs-h3);letter-spacing:.16em;margin-top:16px;line-height:var(--lh-cap)}
 .phead .lab{font-size:var(--fs-h3);margin-bottom:14px;color:var(--blue)}
+.phead p{font-weight:500}
