@@ -470,3 +470,4 @@ footer{padding-left:max(var(--gx),calc((100% - 1240px) / 2));padding-right:max(v
  .bbar{padding-left:var(--gx);padding-right:var(--gx)}
  .panes{left:var(--gx);right:var(--gx)}
 }
+.pnext .wrap{grid-template-columns:1fr 1fr}
