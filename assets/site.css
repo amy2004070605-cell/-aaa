@@ -475,3 +475,9 @@ footer{padding-left:max(var(--gx),calc((100% - 1240px) / 2));padding-right:max(v
 nav a,header>a.brand:last-child{transition:color .25s}
 nav a:hover,nav a:focus-visible,header>a.brand:last-child:hover,header>a.brand:last-child:focus-visible{color:var(--blue)}
 nav a.on{color:var(--blue)}
+/* 首頁項目卡片：底色與手機頁面總覽一致 */
+.ecard{background:var(--cb,#fff);color:var(--cf,var(--ink));border-color:transparent}
+.ecard .no,.ecard h3,.ecard .go,.ecard:hover .go{color:inherit}
+.ecard p,.ecard .en{color:inherit;opacity:.85}
+.ecard:hover{border-color:transparent;box-shadow:0 26px 50px -24px rgba(10,52,104,.55)}
+.ecard:hover .go{text-decoration:underline;text-underline-offset:4px}
