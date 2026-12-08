@@ -159,7 +159,7 @@ const openD0=i=>{const t=T[i];$('#dpics').innerHTML=t.img.map((s,k)=>`<img src="
  splitAll();
  dio&&dio.disconnect();dio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');dio.unobserve(e.target)}}),{root:box,rootMargin:'0px 0px -12% 0px'});
  $$('#dtxt .dr').forEach((e,k)=>{e.style.transitionDelay=(k<4?k*.1+.15:0)+'s';dio.observe(e)});
- const ims=$$('#dpics img'),cnt=$('#dpics .cnt');box.onscroll=()=>{if(ims.length<2)return;const p=box.scrollTop/Math.max(1,box.scrollHeight-box.clientHeight),k=Math.min(ims.length-1,Math.floor(p*ims.length*.999));ims.forEach((m,n)=>m.classList.toggle('on',n===k));if(cnt)cnt.textContent=`${k+1} / ${ims.length}`};
+ const ims=$$('#dpics img'),cnt=$('#dpics .cnt'),pw=$('#dprog'),pf=pw&&pw.firstElementChild;let pT=0;if(pf){pf.style.transform='scaleY(0)';pw.classList.remove('on')}box.onscroll=()=>{if(pf){pf.style.transform=`scaleY(${Math.min(1,box.scrollTop/Math.max(1,box.scrollHeight-box.clientHeight))})`;pw.classList.add('on');clearTimeout(pT);pT=setTimeout(()=>pw.classList.remove('on'),900)}if(ims.length<2)return;const p=box.scrollTop/Math.max(1,box.scrollHeight-box.clientHeight),k=Math.min(ims.length-1,Math.floor(p*ims.length*.999));ims.forEach((m,n)=>m.classList.toggle('on',n===k));if(cnt)cnt.textContent=`${k+1} / ${ims.length}`};
  const b=$('#dsim');if(b)b.onclick=()=>{location.href='sim.html?t='+i}};
 const splitLines=(el,base,step)=>{const txt=el.dataset.txt||el.textContent;el.dataset.txt=txt;el.classList.remove('lines');
  el.innerHTML=[...txt].map(c=>`<span class="ch">${esc(c)}</span>`).join('');

@@ -380,3 +380,8 @@ body[data-page=paper] #paper::before,body[data-page=paper] #paper::after{top:1px
  .dtxt{padding-top:0}
  .dtxt::before{content:"";position:sticky;top:0;z-index:1;display:block;height:58px;margin:0 -40px;background:#fff}
 }
+/* 燈塔介紹：捲動時右側的進度條 */
+.dprog{position:absolute;right:9px;top:66px;bottom:20px;width:3px;border-radius:3px;background:var(--line);z-index:3;opacity:0;transition:opacity .45s;pointer-events:none}
+.dprog.on{opacity:1;transition-duration:.15s}
+.dprog i{position:absolute;inset:0;border-radius:3px;background:var(--blue);transform-origin:50% 0;transform:scaleY(0);transition:transform .12s linear}
+@media(max-width:900px){.dprog{top:18px;right:6px}}
