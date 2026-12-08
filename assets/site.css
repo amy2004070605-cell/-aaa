@@ -454,3 +454,7 @@ body[data-page=paper] #paper::before,body[data-page=paper] #paper::after{top:1px
  .tnav{bottom:calc(var(--bb) + 12px)}
  .tcard{top:calc(130px + (100% - var(--bb) - 288px) / 2);width:min(58vw,40vh,calc((100vh - var(--bb) - 288px) * .628))}
 }
+/* 所有按鍵：文字上下左右置中 */
+.btn{display:inline-flex;align-items:center;justify-content:center;text-align:center;white-space:nowrap;vertical-align:middle}
+.opts button{display:flex;align-items:center;justify-content:center;text-align:center}
+.pnext .btn{display:inline-flex;justify-self:center}
