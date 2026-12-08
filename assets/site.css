@@ -392,3 +392,5 @@ body[data-page=paper] #paper::before,body[data-page=paper] #paper::after{top:1px
  .tcard{top:calc(130px + (100% - 350px) / 2);width:min(58vw,40vh,calc((100vh - 350px) * .628))}
  .tnav{bottom:70px}
 }
+/* 燈塔輪播：手機左右滑動拖拽卡片，上下仍可捲動頁面 */
+#towers .stage{touch-action:pan-y}

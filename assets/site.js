@@ -138,14 +138,14 @@ addEventListener('keydown',e=>{const r=towers.getBoundingClientRect();if(r.top<=
 /* 燈塔輪播：滑鼠拖移 */
 {const stg=towers.querySelector('.stage');let dg=null,moved=false;
  stg.addEventListener('dragstart',e=>e.preventDefault());
- stg.addEventListener('pointerdown',e=>{if(e.pointerType==='touch'||e.button!==0||e.target.closest('.tnav,#topen'))return;const r=towers.getBoundingClientRect();if(r.top>1||r.bottom<innerHeight-1)return;dg={x:e.clientX,y:e.clientY,s:scrollY,k:tIdx,id:e.pointerId,dc:0,v:0,lt:performance.now(),ld:0};moved=false});
- addEventListener('pointermove',e=>{if(!dg||e.pointerId!==dg.id)return;const dx=e.clientX-dg.x,dy=e.clientY-dg.y;if(!moved){if(Math.hypot(dx,dy)<6)return;moved=true;stg.classList.add('drag');try{stg.setPointerCapture(dg.id)}catch(_){}}
-  const sx=innerWidth<700?52:34,sy=innerWidth<700?16:21,ux=sx*innerWidth/100,uy=-sy*innerHeight/100,dc=-(dx*ux+dy*uy)/(ux*ux+uy*uy),now=performance.now(),dt=now-dg.lt;
+ stg.addEventListener('pointerdown',e=>{if(e.button!==0||e.target.closest('.tnav,#topen'))return;const r=towers.getBoundingClientRect();if(r.top>1||r.bottom<innerHeight-1)return;dg={x:e.clientX,y:e.clientY,s:scrollY,k:tIdx,id:e.pointerId,dc:0,v:0,lt:performance.now(),ld:0,touch:e.pointerType!=='mouse'};moved=false});
+ addEventListener('pointermove',e=>{if(!dg||e.pointerId!==dg.id)return;const dx=e.clientX-dg.x,dy=e.clientY-dg.y;if(!moved){if(Math.hypot(dx,dy)<(dg.touch?8:6))return;if(dg.touch&&Math.abs(dy)>Math.abs(dx)){dg=null;return}moved=true;stg.classList.add('drag');try{stg.setPointerCapture(dg.id)}catch(_){}}
+  const sx=innerWidth<700?52:34,sy=innerWidth<700?16:21,ux=sx*innerWidth/100,uy=-sy*innerHeight/100,dc=dg.touch?-dx/(innerWidth*.6):-(dx*ux+dy*uy)/(ux*ux+uy*uy),now=performance.now(),dt=now-dg.lt;
   if(dt>0){dg.v=dg.v*.6+((dc-dg.ld)/dt)*.4;dg.ld=dc;dg.lt=now}dg.dc=dc;
   const span=(towers.offsetHeight-innerHeight)/(N-1),y=Math.max(towers.offsetTop,Math.min(towers.offsetTop+towers.offsetHeight-innerHeight,dg.s+dc*span));
   lenis?lenis.scrollTo(y,{immediate:true}):scrollTo(0,y)});
  const end=e=>{if(!dg||e.pointerId!==dg.id)return;const d=dg;dg=null;stg.classList.remove('drag');if(!moved)return;
-  if(performance.now()-d.lt>120)d.v=0;let k=Math.round(d.k+d.dc+d.v*180);if(k===d.k&&Math.abs(d.dc)>.12)k+=Math.sign(d.dc);goT(k);setTimeout(()=>{moved=false},0)};
+  if(performance.now()-d.lt>120)d.v=0;let k;if(d.touch){let m=Math.round(d.dc+d.v*90);m=Math.max(-2,Math.min(2,m));if(!m&&Math.abs(d.dc)>.08)m=Math.sign(d.dc);k=d.k+m}else{k=Math.round(d.k+d.dc+d.v*180);if(k===d.k&&Math.abs(d.dc)>.12)k+=Math.sign(d.dc)}goT(k);setTimeout(()=>{moved=false},0)};
  addEventListener('pointerup',end);addEventListener('pointercancel',end);
  stg.addEventListener('click',e=>{if(moved){e.stopPropagation();e.preventDefault()}},true)}
 
