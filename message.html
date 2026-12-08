@@ -187,6 +187,10 @@ fieldset{border:0}
 .btn{display:inline-flex;align-items:center;justify-content:center;text-align:center;white-space:nowrap;vertical-align:middle}
 .chips label{display:inline-flex;align-items:center;justify-content:center;text-align:center;line-height:var(--lh-cap);min-height:36px}
 @media(max-width:900px){header>a.brand:last-child{display:none}}
+/* 系統介面統一邊界 */
+:root{--gx:max(5vw,18px)}
+header,footer{padding-left:max(var(--gx),calc((100% - 1240px) / 2));padding-right:max(var(--gx),calc((100% - 1240px) / 2))}
+@media(max-width:900px){.bbar{padding-left:var(--gx);padding-right:var(--gx)}}
 </style>
 </head>
 <body>

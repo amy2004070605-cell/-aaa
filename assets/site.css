@@ -460,3 +460,13 @@ body[data-page=paper] #paper::before,body[data-page=paper] #paper::after{top:1px
 .pnext .btn{display:inline-flex;justify-self:center}
 .pnext{background:#fff;border-top:1px solid var(--line)}
 @media(max-width:900px){header>a.brand:last-child{display:none}}
+/* 系統介面統一邊界：頁首、底部導覽列、頁尾、燈塔頁標示都對齊內文的左右邊 */
+:root{--gx:max(5vw,18px)}
+header{padding-left:max(var(--gx),calc((100% - 1240px) / 2));padding-right:max(var(--gx),calc((100% - 1240px) / 2))}
+footer{padding-left:max(var(--gx),calc((100% - 1240px) / 2));padding-right:max(var(--gx),calc((100% - 1240px) / 2))}
+.thead,.tinfo{left:max(var(--gx),calc((100% - 1240px) / 2))}
+.tnav,.tick{right:max(var(--gx),calc((100% - 1240px) / 2))}
+@media(max-width:900px){
+ .bbar{padding-left:var(--gx);padding-right:var(--gx)}
+ .panes{left:var(--gx);right:var(--gx)}
+}
