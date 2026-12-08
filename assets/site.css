@@ -483,3 +483,7 @@ nav a.on{color:var(--blue)}
 .ecard:hover .go{text-decoration:underline;text-underline-offset:4px}
 /* 頁尾版權符號：與文字同大小 */
 footer .cp{font-style:normal;font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;font-size:1.1em;line-height:1;vertical-align:-.04em}
+/* 符號與文字同字體同大小：按鈕、文字連結、選單、頁尾、底部導覽的方括號與箭頭都用源泉圓體 */
+:root{--ui:'GenSen Rounded TW','Noto Sans TC',system-ui,sans-serif}
+.btn,.go,nav a,nav a span,.pnext small,footer>span,.bb-l,.bb-r,#mdrawer .mx,.x,#skip{font-family:var(--ui);letter-spacing:.04em}
+footer .cp{font:inherit;vertical-align:baseline}
