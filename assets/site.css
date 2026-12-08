@@ -496,4 +496,4 @@ header .burger{align-items:flex-start;width:28px;padding:0}
 .phead .lab{font-size:var(--fs-h3);margin-bottom:14px;color:var(--blue)}
 .phead p{font-weight:500}
 .mtiles a[style*="#f2fbff"]{box-shadow:inset 0 0 0 1px #d3e4f2}
-.pane::before{background:#5fd0c4}
+.pane::before{background:#a8e8e0}
