@@ -385,3 +385,10 @@ body[data-page=paper] #paper::before,body[data-page=paper] #paper::after{top:1px
 .dprog.on{opacity:1;transition-duration:.15s}
 .dprog i{position:absolute;inset:0;border-radius:3px;background:var(--blue);transform-origin:50% 0;transform:scaleY(0);transition:transform .12s linear}
 @media(max-width:900px){.dprog{top:18px;right:6px}}
+/* 燈塔頁手機版：卡片放在標題與燈塔資訊之間，不再互相遮蓋 */
+@media(max-width:900px){
+ .thead{top:64px}.thead .lab{margin-bottom:6px}.thead h2{font-size:22px!important;line-height:1.3}
+ .tinfo{top:auto;bottom:74px}.tinfo h2{font-size:24px;margin:2px 0}.tinfo p{font-size:13px;line-height:1.6}.tinfo .go{margin-top:8px}
+ .tcard{top:calc(130px + (100% - 350px) / 2);width:min(58vw,40vh,calc((100vh - 350px) * .628))}
+ .tnav{bottom:70px}
+}
