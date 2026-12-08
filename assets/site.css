@@ -459,3 +459,4 @@ body[data-page=paper] #paper::before,body[data-page=paper] #paper::after{top:1px
 .opts button{display:flex;align-items:center;justify-content:center;text-align:center}
 .pnext .btn{display:inline-flex;justify-self:center}
 .pnext{background:#fff;border-top:1px solid var(--line)}
+@media(max-width:900px){header>a.brand:last-child{display:none}}
