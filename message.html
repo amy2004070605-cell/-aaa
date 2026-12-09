@@ -211,14 +211,17 @@ header .burger{align-items:flex-start;width:44px;height:44px;margin-left:-8px;pa
 .wctl[hidden]{display:none}
 .wctl .btn{min-width:44px;padding:10px 14px}
 .wctl .btn:disabled{opacity:.35;cursor:default;background:none;color:var(--ink)}
-.pg{display:contents}
-@media(min-width:861px){
- .cork{display:flex;column-width:auto;padding-left:0;padding-right:0;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
- .cork::-webkit-scrollbar{display:none}
- .pg{display:grid;flex:0 0 100%;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(26px,3vw,38px) clamp(22px,3vw,40px);align-content:start;padding:12px clamp(18px,3vw,44px) 4px;scroll-snap-align:start}
- .pg .card{margin:0}
+.cork{display:flex;align-items:flex-start;column-width:auto;padding-left:0;padding-right:0;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.cork::-webkit-scrollbar{display:none}
+.pg{display:grid;flex:0 0 100%;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(26px,3vw,38px) clamp(22px,3vw,40px);align-content:start;padding:12px clamp(18px,3vw,44px) 4px;scroll-snap-align:start}
+.pg .card{margin:0}
+.wbot{display:none;justify-content:center;margin-top:18px}
+@media(max-width:860px){
+ .pg{grid-template-columns:1fr;gap:26px}
+ .wtop{display:none!important}
+ .wbot{display:flex}
 }
-@media(min-width:861px) and (prefers-reduced-motion:no-preference){.cork{scroll-behavior:smooth}}
+@media(prefers-reduced-motion:no-preference){.cork{scroll-behavior:smooth}}
 /* UI/UX Pro Max 調整：文字對比與觸控目標 */
 ::selection{background:var(--accent);color:var(--ink)}
 .bb-l{color:#0a6ccf;min-height:44px;display:inline-flex;align-items:center}
@@ -269,7 +272,7 @@ a,button,[role=button],label[for]{cursor:pointer}
     
   </div>
 </div>
-<section class="boardwrap rv" id="wall" style="--d:.2s"><div class="bhead"><div><span class="lab" style="font-family:var(--mono);font-size:var(--fs-cap);color:var(--soft);display:block;margin-bottom:12px">留言牆</span><h2>大家留下的紙條</h2></div><div class="wnav"><span class="hint" id="bhint">載入中…</span><span class="wctl" id="wctl" hidden><button class="btn" type="button" id="wprev" aria-label="上一組紙條" aria-controls="cork">←</button><span class="hint" id="wpg" aria-live="polite">1 / 1</span><button class="btn" type="button" id="wnext" aria-label="下一組紙條" aria-controls="cork">→</button></span></div></div><div class="board"><div class="cork" id="cork" tabindex="-1"></div></div></section>
+<section class="boardwrap rv" id="wall" style="--d:.2s"><div class="bhead"><div><span class="lab" style="font-family:var(--mono);font-size:var(--fs-cap);color:var(--soft);display:block;margin-bottom:12px">留言牆</span><h2>大家留下的紙條</h2></div><div class="wnav"><span class="hint" id="bhint">載入中…</span><span class="wctl wtop" hidden><button class="btn" type="button" data-wprev aria-label="上一組紙條" aria-controls="cork">←</button><span class="hint" data-wpg aria-live="polite">1 / 1</span><button class="btn" type="button" data-wnext aria-label="下一組紙條" aria-controls="cork">→</button></span></div></div><div class="board"><div class="cork" id="cork" tabindex="-1"></div></div><div class="wbot"><span class="wctl wb" hidden><button class="btn" type="button" data-wprev aria-label="上一組紙條" aria-controls="cork">←</button><span class="hint" data-wpg aria-live="polite">1 / 1</span><button class="btn" type="button" data-wnext aria-label="下一組紙條" aria-controls="cork">→</button></span></div></section>
 </main>
 <footer class="mono"><span><i class="cp">©</i> 2026 拾光</span><a class="btn" href="index.html" style="text-decoration:none;display:inline-flex;align-items:center">[ 回到首頁 ]</a></footer>
 <script>
@@ -313,15 +316,15 @@ function card(it,n=0){const h=hash(it.id||it.at),c=el('article','card');
   if(isOwn){const d=el('button','del','移除這張紙條');d.type='button';let arm=0,t=0;d.onclick=()=>{if(!arm){arm=1;d.textContent='再按一次確認移除（無法復原）';clearTimeout(t);t=setTimeout(()=>{arm=0;d.textContent='移除這張紙條'},4000);return}clearTimeout(t);d.disabled=true;d.textContent='移除中…';removeItem(it,c,d)};c.append(d)}
   if(!firstPaint&&!seen.has(it.id))c.classList.add('new');
   return c}
-const PER=9,wctl=$('#wctl'),wprev=$('#wprev'),wnext=$('#wnext'),wpg=$('#wpg'),desk=matchMedia('(min-width:861px)');
+const desk=matchMedia('(min-width:861px)'),per=()=>desk.matches?9:6,ctls=[...document.querySelectorAll('.wctl')];
 const curPg=()=>cork.clientWidth?Math.round(cork.scrollLeft/cork.clientWidth):0;
-function updW(){const n=cork.querySelectorAll('.pg').length,c=Math.min(curPg(),Math.max(n-1,0));wctl.hidden=!(desk.matches&&n>1);wpg.textContent=`${c+1} / ${n||1}`;wprev.disabled=c<=0;wnext.disabled=c>=n-1}
-const goPg=d=>{cork.scrollTo({left:(curPg()+d)*cork.clientWidth});};
-wprev.onclick=()=>goPg(-1);wnext.onclick=()=>goPg(1);
-let wT=0;cork.addEventListener('scroll',()=>{clearTimeout(wT);wT=setTimeout(updW,80)},{passive:true});addEventListener('resize',updW);desk.addEventListener?.('change',updW);
+function updW(){const n=cork.querySelectorAll('.pg').length,c=Math.min(curPg(),Math.max(n-1,0));ctls.forEach(w=>{w.hidden=n<=1;w.querySelector('[data-wpg]').textContent=`${c+1} / ${n||1}`;w.querySelector('[data-wprev]').disabled=c<=0;w.querySelector('[data-wnext]').disabled=c>=n-1})}
+const goPg=d=>{cork.scrollTo({left:(curPg()+d)*cork.clientWidth});if(!desk.matches){const t=$('.board').getBoundingClientRect().top;if(t<0)scrollBy({top:t-90,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}};
+document.querySelectorAll('[data-wprev]').forEach(b=>b.onclick=()=>goPg(-1));document.querySelectorAll('[data-wnext]').forEach(b=>b.onclick=()=>goPg(1));
+let wT=0;cork.addEventListener('scroll',()=>{clearTimeout(wT);wT=setTimeout(updW,80)},{passive:true});addEventListener('resize',updW);desk.addEventListener?.('change',()=>{cork.scrollLeft=0;paint()});
 function paint(){const keep=curPg();cork.textContent='';
   if(!lastItems.length){const e=el('article','card empty');e.append(el('i','pin'),el('p',null,'還沒有人留言。\n成為第一個留下紙條的人吧！'));cork.append(e)}
-  let pg=null;lastItems.forEach((it,i)=>{if(i%PER===0){pg=el('div','pg');cork.append(pg)}pg.append(card(it,lastItems.length-1-i))});
+  let pg=null;lastItems.forEach((it,i)=>{if(i%per()===0){pg=el('div','pg');cork.append(pg)}pg.append(card(it,lastItems.length-1-i))});
   cork.style.scrollBehavior='auto';cork.scrollLeft=keep*cork.clientWidth;cork.style.scrollBehavior='';updW();
   lastItems.forEach(it=>seen.add(it.id));firstPaint=false}
 function setBoard(snap){const all=[];snap.docs.forEach(d=>{const v=d.data()||{};(Array.isArray(v.items)?v.items:[]).forEach(it=>all.push({...it,_doc:d.id}))});
