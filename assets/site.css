@@ -513,3 +513,22 @@ header .burger{width:44px;height:44px;margin-left:-8px;padding:0 8px}
  #tcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:40px 2.4vw;max-width:1240px;margin:32px auto 0}
  .tcard{position:static;width:auto;transform:none!important;opacity:1!important;pointer-events:auto!important;visibility:visible!important}
 }
+
+/* ===== UI/UX Pro Max 調整（2026-12）：無障礙對比、點擊範圍 ===== */
+/* 品牌亮藍 #289eff 保留給 Logo、裝飾與大標；需要閱讀的文字改用較深的「文字藍」，在白底/淺灰底都達到 WCAG 4.5:1 */
+:root{--blue-text:#0a6ccf}
+nav a.on,nav a:hover,nav a:focus-visible,header>a.brand:last-child:hover,header>a.brand:last-child:focus-visible,
+.phead .lab,.phead .en,.go:hover,.parts b,.type .top .mono,
+#mdrawer .mx:hover,#mdrawer .mg h4 a:hover,#mdrawer .mg li a:hover,.pnext a:hover b,.bb-l{color:var(--blue-text)}
+.list button[aria-pressed=true] small{color:var(--blue-text)}
+/* 模擬器在深色底：連結原本深藍字壓深藍底（對比 1:1，等於看不到） */
+#sim .go{color:#e7eef4}
+#sim .go:hover,#sim .go:focus-visible{color:#9fd3ff}
+/* 觸控目標至少 44×44px */
+header .brand{display:inline-flex;align-items:center;min-height:44px}
+.go,.bb-l{min-height:44px;display:inline-flex;align-items:center}
+.ecard .go{min-height:0;display:inline-block}
+/* 最小字級不低於 12px */
+.mtiles a small,.mtiles a.on::after{font-size:12px}
+/* 可點擊元素一律顯示手指游標 */
+a,button,[role=button],label[for]{cursor:pointer}

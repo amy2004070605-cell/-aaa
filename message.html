@@ -90,7 +90,7 @@ main{background:var(--grid);background-attachment:fixed;min-height:100vh;padding
 .f{display:grid;gap:22px}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:22px}
 .f label,.f legend{display:block;font-family:var(--mono);font-size:var(--fs-cap);letter-spacing:-.02em;color:var(--soft);margin-bottom:6px}
-.f label em{font-style:normal;color:var(--blue)}
+.f label em{font-style:normal;color:#0a6ccf}
 .f input[type=text],.f input[type=email],.f textarea{width:100%;font:inherit;color:var(--ink);background:transparent;border:0;border-bottom:1px solid var(--line);padding:8px 0;border-radius:0;transition:border-color .3s}
 .f textarea{min-height:170px;resize:vertical;line-height:1.8;background-image:repeating-linear-gradient(transparent 0 calc(1.8em - 1px),var(--line) calc(1.8em - 1px) 1.8em);background-position:0 7px;border-bottom:0}
 .f input:focus,.f textarea:focus{outline:0;border-color:var(--blue)}
@@ -205,6 +205,10 @@ footer .cp{font:inherit;vertical-align:baseline}
 /* 頁首：選單與標誌靠左、關於專題靠右，貼近畫面左右兩側 */
 header{padding-left:max(2.2vw,16px);padding-right:max(2.2vw,16px)}
 header .burger{align-items:flex-start;width:44px;height:44px;margin-left:-8px;padding:0 8px}
+/* UI/UX Pro Max 調整：文字對比與觸控目標 */
+.bb-l{color:#0a6ccf;min-height:44px;display:inline-flex;align-items:center}
+header .brand{display:inline-flex;align-items:center;min-height:44px}
+a,button,[role=button],label[for]{cursor:pointer}
 </style>
 </head>
 <body>
@@ -216,7 +220,7 @@ header .burger{align-items:flex-start;width:44px;height:44px;margin-left:-8px;pa
 <div id="mback"></div>
 <aside id="mdrawer" aria-hidden="true" aria-label="選單">
   <div class="mtop"><b>頁面總覽</b><button class="mx" id="mx" type="button">[ 關閉 ]</button></div>
-  <div class="mtiles" role="navigation" aria-label="頁面總覽"><a href="index.html" style="--tb:#061f40;--tf:#e3f2ff"><small>HOME</small><b>首頁</b></a><a href="idea.html" style="--tb:#e3f2ff;--tf:#0a3468"><small>IDEA</small><b>理念</b></a><a href="paper.html" style="--tb:#b4d2f0;--tf:#0a3468"><small>PAPER CIRCUIT</small><b>紙電路</b></a><a href="towers.html" style="--tb:#3f7fc4;--tf:#ffffff"><small>LIGHTHOUSES</small><b>燈塔</b></a><a href="sim.html" style="--tb:#0a3468;--tf:#ffffff"><small>SIMULATOR</small><b>模擬器</b></a><a href="message.html" class="on" aria-current="page" style="--tb:#fff3c4;--tf:#0a3468"><small>MESSAGE</small><b>留言板</b></a><a href="index.html#contact" style="--tb:#f2fbff;--tf:#0a3468"><small>ABOUT</small><b>關於專題</b></a></div>
+  <div class="mtiles" role="navigation" aria-label="頁面總覽"><a href="index.html" style="--tb:#061f40;--tf:#e3f2ff"><small>HOME</small><b>首頁</b></a><a href="idea.html" style="--tb:#e3f2ff;--tf:#0a3468"><small>IDEA</small><b>理念</b></a><a href="paper.html" style="--tb:#b4d2f0;--tf:#0a3468"><small>PAPER CIRCUIT</small><b>紙電路</b></a><a href="towers.html" style="--tb:#3572b5;--tf:#ffffff"><small>LIGHTHOUSES</small><b>燈塔</b></a><a href="sim.html" style="--tb:#0a3468;--tf:#ffffff"><small>SIMULATOR</small><b>模擬器</b></a><a href="message.html" class="on" aria-current="page" style="--tb:#fff3c4;--tf:#0a3468"><small>MESSAGE</small><b>留言板</b></a><a href="index.html#contact" style="--tb:#f2fbff;--tf:#0a3468"><small>ABOUT</small><b>關於專題</b></a></div>
   <div class="mg"><h4><svg viewBox="0 0 24 24"><path d="M10 21l1-12h2l1 12z"/><path d="M8 9h8M10 9V5h4v4M11 5l1-2 1 2"/></svg><a href="index.html">網站導覽</a></h4>
     <ul><li><a href="index.html">首頁</a></li><li><a href="idea.html">理念</a></li><li><a href="paper.html">紙電路</a></li><li><a href="towers.html">燈塔</a></li><li><a href="sim.html">模擬器</a></li><li><a href="index.html#contact">關於專題</a></li></ul></div>
   <div class="mg"><h4><svg viewBox="0 0 24 24"><path d="M5 4h10l4 4v12H5z"/><path d="M15 4v4h4M8.5 12h7M8.5 15.5h5"/></svg><a href="#top">留言板</a></h4>
