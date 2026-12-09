@@ -201,7 +201,7 @@ select{font:inherit;font-size:16px;border:1px solid var(--line);border-radius:30
 .steps li{counter-increment:s;border-top:1px solid var(--line);padding-top:14px;color:var(--soft);font-size:var(--fs-small);line-height:var(--lh-small)}
 .steps li::before{content:counter(s) ".";display:block;font-family:var(--mono);font-size:var(--fs-cap);color:#9a5a35;margin-bottom:6px}
 .steps b{display:block;color:var(--ink);font-weight:500;font-size:var(--fs-body);margin-bottom:4px;line-height:var(--lh-h3)}
-pre{font-family:var(--mono);font-size:var(--fs-cap);line-height:1.6;background:var(--night);color:#e3f2ff;border-radius:4px;padding:18px 20px;overflow-x:auto;margin-top:12px}
+pre{font-family:var(--mono);font-size:var(--fs-cap);line-height:1.6;background:var(--night);color:var(--accent);border-radius:4px;padding:18px 20px;overflow-x:auto;margin-top:12px}
 
 /* 燈塔輪播 */
 #towers{height:640vh;background:var(--grid)}
@@ -497,7 +497,7 @@ header .burger{align-items:flex-start;width:28px;padding:0}
 .phead .lab{font-size:var(--fs-h3);margin-bottom:14px;color:var(--blue)}
 .phead p{font-weight:500}
 .mtiles a[style*="#f2fbff"]{box-shadow:inset 0 0 0 1px #d3e4f2}
-.pane::before{background:#b4d2f0}
+.pane::before{background:var(--accent)}
 
 /* 觸控目標：桌面版漢堡按鈕點擊範圍放大到 44px，線條位置不變 */
 header .burger{width:44px;height:44px;margin-left:-8px;padding:0 8px}
@@ -516,7 +516,9 @@ header .burger{width:44px;height:44px;margin-left:-8px;padding:0 8px}
 
 /* ===== UI/UX Pro Max 調整（2026-12）：無障礙對比、點擊範圍 ===== */
 /* 品牌亮藍 #289eff 保留給 Logo、裝飾與大標；需要閱讀的文字改用較深的「文字藍」，在白底/淺灰底都達到 WCAG 4.5:1 */
-:root{--blue-text:#0a6ccf}
+:root{--blue-text:#0a6ccf;--accent:#d6ffd1}
+/* 點綴色 #D6FFD1：只用在膠帶、選取文字、深色底上的小細節；在淺色底上不可當文字色（對比僅 1.1） */
+::selection{background:var(--accent);color:var(--ink)}
 nav a.on,nav a:hover,nav a:focus-visible,header>a.brand:last-child:hover,header>a.brand:last-child:focus-visible,
 .phead .lab,.phead .en,.go:hover,.parts b,.type .top .mono,
 #mdrawer .mx:hover,#mdrawer .mg h4 a:hover,#mdrawer .mg li a:hover,.pnext a:hover b,.bb-l{color:var(--blue-text)}
