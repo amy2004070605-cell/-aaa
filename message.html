@@ -56,7 +56,7 @@ body{background:var(--bg);color:var(--ink);font:var(--fs-body)/var(--lh-body) va
 img{display:block;max-width:100%}
 a{color:inherit}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
-:focus-visible{outline:2px solid var(--blue2);outline-offset:3px}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 .mono{font-family:var(--mono);font-size:var(--fs-cap);letter-spacing:-.02em;line-height:var(--lh-cap)}
 .band{padding:clamp(72px,10vw,150px) max(5vw,18px)}
 .wrap{max-width:1240px;margin:0 auto}
@@ -140,7 +140,7 @@ fieldset{border:0}
 #mdrawer.on{transform:none;visibility:visible;transition:transform .55s cubic-bezier(.2,.7,.2,1),visibility 0s}
 #mdrawer .mtop{display:flex;justify-content:space-between;align-items:center;padding:18px 22px;border-bottom:1px solid var(--line)}
 #mdrawer .mtop b{font-weight:700;font-size:var(--fs-h3);letter-spacing:.08em}
-#mdrawer .mx{font-family:var(--mono);font-size:var(--fs-cap);color:var(--soft);padding:6px 0}
+#mdrawer .mx{font-family:var(--mono);font-size:var(--fs-cap);color:var(--soft);padding:12px 0;min-height:44px}
 #mdrawer .mx:hover{color:var(--blue)}
 #mdrawer .mg{padding:18px 22px 16px;border-bottom:1px solid var(--line)}
 #mdrawer .mg:last-child{border-bottom:0}
@@ -204,7 +204,7 @@ footer .cp{font-style:normal;font-family:system-ui,-apple-system,"Segoe UI",Aria
 footer .cp{font:inherit;vertical-align:baseline}
 /* 頁首：選單與標誌靠左、關於專題靠右，貼近畫面左右兩側 */
 header{padding-left:max(2.2vw,16px);padding-right:max(2.2vw,16px)}
-header .burger{align-items:flex-start;width:28px;padding:0}
+header .burger{align-items:flex-start;width:44px;height:44px;margin-left:-8px;padding:0 8px}
 </style>
 </head>
 <body>
@@ -250,7 +250,7 @@ header .burger{align-items:flex-start;width:28px;padding:0}
     
   </div>
 </div>
-<section class="boardwrap rv" id="wall" hidden style="--d:.2s"><div class="bhead"><div><span class="lab" style="font-family:var(--mono);font-size:var(--fs-cap);color:var(--soft);display:block;margin-bottom:12px">留言牆</span><h2>大家留下的紙條</h2></div><span class="hint" id="bhint">載入中…</span></div><div class="board"><div class="cork" id="cork"></div></div></section>
+<section class="boardwrap rv" id="wall" style="--d:.2s"><div class="bhead"><div><span class="lab" style="font-family:var(--mono);font-size:var(--fs-cap);color:var(--soft);display:block;margin-bottom:12px">留言牆</span><h2>大家留下的紙條</h2></div><span class="hint" id="bhint">載入中…</span></div><div class="board"><div class="cork" id="cork"></div></div></section>
 </main>
 <footer class="mono"><span><i class="cp">©</i> 2026 拾光</span><a class="btn" href="index.html" style="text-decoration:none;display:inline-flex;align-items:center">[ 回到首頁 ]</a></footer>
 <script>
@@ -263,7 +263,7 @@ const closeM=keep=>{dr.classList.remove('on');bk.classList.remove('on');dr.setAt
 document.addEventListener('click',e=>{const b=e.target.closest('[data-mopen]');if(b){e.preventDefault();dr.classList.contains('on')?closeM():openM()}});
 q('#mx').onclick=()=>closeM();bk.onclick=()=>closeM();
 dr.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;e.preventDefault();closeM(true);const t=document.getElementById(a.getAttribute('href').slice(1));if(t)setTimeout(()=>(t.id==='top'?scrollTo({top:0,behavior:'smooth'}):t.scrollIntoView({behavior:'smooth',block:'start'})),200)});
-addEventListener('keydown',e=>{if(e.key==='Escape'&&dr.classList.contains('on'))closeM()});
+addEventListener('keydown',e=>{if(!dr.classList.contains('on'))return;if(e.key==='Escape'){closeM();return}if(e.key!=='Tab')return;const f=[...dr.querySelectorAll('a[href],button')].filter(x=>x.offsetParent!==null),a=f[0],z=f[f.length-1],cur=document.activeElement;if(!a)return;if(!dr.contains(cur)){e.preventDefault();a.focus();return}if(e.shiftKey&&cur===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&cur===z){e.preventDefault();a.focus()}});
 const bbp=document.querySelector('.bb-p');if(bbp){const up=()=>{const h=document.documentElement.scrollHeight-innerHeight;bbp.style.width=(h>0?Math.min(1,Math.max(0,scrollY/h)):0)*100+'%'};addEventListener('scroll',up,{passive:true});addEventListener('resize',up);up()}
 
 })();
@@ -271,7 +271,7 @@ const bbp=document.querySelector('.bb-p');if(bbp){const up=()=>{const h=document
 <script>
 const $=s=>document.querySelector(s);
 const MAIL='aaaaaaa070605@gmail.com';
-/* 沒填 Email 的留言：送到 Google Apps Script，存成 Word 檔到 Google 雲端硬碟（部署方式見 apps-script/README.md） */
+/* GitHub 版：留言送到 Google Apps Script 存進 Google 試算表，留言牆再從同一個網址定時讀回來（程式碼見 apps-script/Code.gs） */
 const DRIVE_URL='https://script.google.com/macros/s/AKfycbxMwWSRHXVbjFgOW69UgfQpCY1UBpwzSqpfQEBX74zKjrGmg2U1cuHziF1H-E1Y7hfndQ/exec';
 const form=$('#form'),st=$('#st'),sb=$('#sb'),tx=$('#tx'),cn=$('#cn'),cork=$('#cork'),bh=$('#bhint');
 const say=(t,c)=>{st.textContent=t;st.className='st'+(c?' '+c:'')};
@@ -281,6 +281,7 @@ const el=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=
 const fmt=t=>{try{return new Date(t).toLocaleDateString('zh-TW',{year:'numeric',month:'2-digit',day:'2-digit'})}catch(e){return''}};
 const hash=str=>{let h=2166136261;for(const c of String(str))h=Math.imul(h^c.charCodeAt(0),16777619);return h>>>0};
 const PAPER=['#ffffff','#fff8c6','#e3f2ff','#e6ffe1','#fdeee6','#ffffff'],PINS=['#e53935','#43a047','#1e88e5','#8e24aa','#fb8c00','#00acc1'];
+const GS=!(window.claude&&claude.use);let gsKey=null,lastSig=null;
 let db=null,uid=null,canWrite=false,isOwn=false,isAdm=false,ready=false,emails={},lastItems=[],seen=new Set(),firstPaint=true,myNew=null;
 function card(it){const h=hash(it.id||it.at),c=el('article','card');
   const rot=((h%900)/100-4.5).toFixed(2),tx=((h>>>4)%14-7)+'px',ty=((h>>>8)%10)+'px';
@@ -301,17 +302,35 @@ function setBoard(snap){const all=[];snap.docs.forEach(d=>{const v=d.data()||{};
   bh.textContent=lastItems.length?`共 ${lastItems.length} 張紙條`:'';paint()}
 function setInbox(snap){emails={};snap.docs.forEach(d=>{const v=d.data()||{};(Array.isArray(v.items)?v.items:[]).forEach(it=>{if(it.email)emails[it.id]=String(it.email)})});if(!firstPaint)paint()}
 async function removeItem(it,c,d){c.classList.add('out');
+  if(GS){try{const r=await fetch(DRIVE_URL,{method:'POST',body:JSON.stringify({action:'delete',id:it.id,key:gsKey})});const j=await r.json();if(!j.ok)throw new Error(j.error||'failed');
+      lastItems=lastItems.filter(x=>x.id!==it.id);lastSig=lastItems.map(x=>x.id).join();setTimeout(()=>{c.remove();bh.textContent=lastItems.length?`共 ${lastItems.length} 張紙條`:'';if(!lastItems.length)paint()},450)}
+    catch(e){c.classList.remove('out');d.disabled=false;d.textContent=e.message==='forbidden'?'管理密碼不正確，無法移除':'移除失敗，再按一次重試'}
+    return}
   try{const ref=db.doc('board/'+it._doc),cur=await ref.get();if(!cur.exists)return;const v=cur.data()||{};
     await ref.set({...v,items:(v.items||[]).filter(x=>x.id!==it.id),updatedAt:Date.now()})}
   catch(e){c.classList.remove('out');d.disabled=false;d.textContent='移除失敗，再按一次重試'}}
 paint();bh.textContent='';
-(async()=>{if(!(window.claude&&claude.use)){bh.textContent='目前的版本無法顯示留言牆';return}
+/* GitHub 版留言牆：所有人都看得到；網址加上 ?admin=管理密碼 開啟一次後，這台瀏覽器會記住並顯示「移除這張紙條」（?admin= 留空可登出） */
+function gsInit(){try{const u=new URL(location.href),k=u.searchParams.get('admin');
+    if(k!==null){if(k)localStorage.setItem('pl_admin',k);else localStorage.removeItem('pl_admin');u.searchParams.delete('admin');history.replaceState(null,'',u)}
+    gsKey=localStorage.getItem('pl_admin')}catch(e){}
+  isOwn=!!gsKey;ready=true;
+  const w=$('#wall');w.hidden=false;w.classList.add('in');const l=w.querySelector('.lab');if(l)l.textContent=gsKey?'留言牆（管理模式）':'留言牆';
+  bh.textContent='載入中…';gsLoad();
+  setInterval(()=>{if(!document.hidden)gsLoad()},20000);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)gsLoad()})}
+async function gsLoad(){try{const r=await fetch(DRIVE_URL+'?t='+Date.now());const j=await r.json();if(!j.ok)throw new Error(j.error||'failed');
+    const items=(Array.isArray(j.items)?j.items:[]).slice(0,300),sig=items.map(x=>x.id).join();if(sig===lastSig)return;lastSig=sig;
+    lastItems=items;bh.textContent=items.length?`共 ${items.length} 張紙條`:'';paint()}
+  catch(e){if(lastSig===null)bh.textContent='留言牆暫時無法讀取，請稍後再看'}}
+(async()=>{if(GS){gsInit();return}
+  if(!(window.claude&&claude.use)){bh.textContent='目前的版本無法顯示留言牆';return}
   const [d,u]=await Promise.all([claude.use('db'),claude.use('user')]);if(!d||!u){bh.textContent='登入後即可看到留言牆';return}
   try{uid=await u.id()}catch(e){uid=null}
   db=d;let w=null;try{w=await u.can('data.write')}catch(e){}canWrite=!!uid&&w!==false;
   try{isOwn=!!(await u.isOwner());isAdm=isOwn||!!(await u.canEdit())}catch(e){}
   ready=true;bh.textContent='載入中…';
-  if(isOwn){const w=$('#wall');w.hidden=false;w.classList.add('in');const l=w.querySelector('.lab');if(l)l.textContent='留言牆（只有你看得到）'}
+  {const w=$('#wall');w.hidden=false;w.classList.add('in')}
   const tm=setTimeout(()=>{bh.textContent='留言牆暫時無法讀取，請稍後再看'},10000);
   db.collection('board').onSnapshot(s=>{if(!s.metadata.fromCache)clearTimeout(tm);setBoard(s)},()=>{clearTimeout(tm);bh.textContent='留言牆暫時無法讀取'});
   if(isAdm)db.collection('inbox').onSnapshot(setInbox,()=>{});
@@ -323,8 +342,8 @@ async function append(path,item,keep){const ref=db.doc(path),cur=await ref.get()
   await ref.set({items:(Array.isArray(v.items)?v.items.slice():[]).concat([item]).slice(-keep),updatedAt:Date.now()})}
 let busy=false;
 async function driveSave(o){busy=true;sb.disabled=true;say('送出中…');
-  try{const r=await fetch(DRIVE_URL,{method:'POST',body:JSON.stringify({name:o.name,type:o.type,text:o.text})});const j=await r.json();
-    if(!j.ok)throw new Error(j.error||'failed');form.reset();cn.textContent='0';say('已收到你的留言，謝謝！','ok')}
+  try{const r=await fetch(DRIVE_URL,{method:'POST',body:JSON.stringify({name:o.name,email:o.email,type:o.type,text:o.text})});const j=await r.json();
+    if(!j.ok)throw new Error(j.error||'failed');form.reset();cn.textContent='0';say('已收到你的留言，謝謝！','ok');if(GS){lastSig=null;gsLoad()}}
   catch(e){say('送出失敗，請稍後再試，或來信 '+MAIL,'err')}
   finally{busy=false;sb.disabled=false}}
 form.addEventListener('submit',async e=>{e.preventDefault();if(busy)return;
@@ -332,6 +351,7 @@ form.addEventListener('submit',async e=>{e.preventDefault();if(busy)return;
   if(!o.name){say('請填寫稱呼。','err');$('#nm').focus();return}
   if(!o.text){say('請寫下留言內容。','err');tx.focus();return}
   if(o.email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(o.email)){say('Email 格式好像不太對。','err');$('#em').focus();return}
+  if(GS){driveSave(o);return}
   if(!ready||!canWrite){if(!o.email&&DRIVE_URL){driveSave(o);return}mailFallback(o);return}
   busy=true;sb.disabled=true;say('送出中…');
   const id=Date.now().toString(36)+Math.random().toString(36).slice(2,6),at=Date.now();

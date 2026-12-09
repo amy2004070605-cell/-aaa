@@ -124,18 +124,18 @@ $('#cp').onclick=async()=>{try{await navigator.clipboard.writeText($('#code2').t
 }
 if($('#towers')){
 /* tower gallery */
-const N=T.length;
+const N=T.length,RMQ=matchMedia('(prefers-reduced-motion:reduce)');
 $('#tcards').innerHTML=T.map((t,i)=>`<div class="tcard"><button data-i="${i}" aria-label="${t.n}介紹"><div class="ph"><span class="win"><img src="img/${t.img[0]}.webp" alt="${t.n}插畫" loading="lazy"></span><span class="cap">${String(i+1).padStart(2,'0')}. ${t.n}</span></div></button></div>`).join('');
 const cards=$$('.tcard');let tIdx=-1;
 const towers=$('#towers');
 const tProg=()=>{const r=towers.getBoundingClientRect();return Math.min(1,Math.max(0,-r.top/(r.height-innerHeight)))};
 let ovr=null,curF=0,anim=0;
 drawT=()=>{const p=tProg(),fr=p*(N-1),fk=Math.min(N-2,Math.floor(fr)),fe=Math.min(1,Math.max(0,(fr-fk-.3)/.55)),f=ovr!==null?ovr:fk+fe*fe*(3-2*fe),sx=innerWidth<700?52:34,sy=innerWidth<700?16:21;
- curF=f;cards.forEach((c,i)=>{const d=i-f,a=Math.abs(d);c.style.transform=`translate(calc(-50% + ${d*sx}vw), calc(-50% + ${-d*sy}vh)) scale(${Math.max(.35,1-a*.26)}) rotate(${d*3}deg)`;c.style.opacity=Math.max(0,1-a*.5);c.style.zIndex=100-Math.round(a*10);c.style.pointerEvents=a<.5?'auto':'none';c.classList.toggle('act',a<.5)});
+ curF=f;cards.forEach((c,i)=>{const d=i-f,a=Math.abs(d);c.style.transform=`translate(calc(-50% + ${d*sx}vw), calc(-50% + ${-d*sy}vh)) scale(${Math.max(.35,1-a*.26)}) rotate(${d*3}deg)`;c.style.opacity=Math.max(0,1-a*.5);c.style.zIndex=100-Math.round(a*10);c.style.pointerEvents=a<.5?'auto':'none';c.inert=!RMQ.matches&&a>=.5;c.classList.toggle('act',a<.5)});
  $('#tbar').style.width=(ovr!==null?f/(N-1):p)*100+'%';const k=Math.min(N-1,Math.round(f));if(k!==tIdx){tIdx=k;const t=T[k];$('#tno').textContent=`${String(k+1).padStart(2,'0')} / ${N}　${t.code!=='—'?t.code:''}`;$('#tname').textContent=t.n;$('#ttag').textContent=t.tag}};
 const goT=k=>{k=Math.max(0,Math.min(N-1,k));const y=towers.offsetTop+(towers.offsetHeight-innerHeight)*(k===0?0:(k-.15)/(N-1))+2;lenis?lenis.scrollTo(y,{duration:1.1}):scrollTo({top:y,behavior:'smooth'})};
 $('#tprev').onclick=()=>goT(tIdx-1);$('#tnext').onclick=()=>goT(tIdx+1);
-addEventListener('keydown',e=>{const r=towers.getBoundingClientRect();if(r.top<=1&&r.bottom>=innerHeight-1&&!dlg.open){if(e.key==='ArrowRight'){goT(tIdx+1);e.preventDefault()}if(e.key==='ArrowLeft'){goT(tIdx-1);e.preventDefault()}}});
+addEventListener('keydown',e=>{if(RMQ.matches)return;const r=towers.getBoundingClientRect();if(r.top<=1&&r.bottom>=innerHeight-1&&!dlg.open){if(e.key==='ArrowRight'){goT(tIdx+1);e.preventDefault()}if(e.key==='ArrowLeft'){goT(tIdx-1);e.preventDefault()}}});
 /* 燈塔輪播：拖拽（滑鼠＋手機）——卡片 1:1 跟手，放開後以彈簧帶著甩動速度停到最近一張 */
 {const stg=towers.querySelector('.stage');let dg=null,moved=false;
  const yFor=k=>towers.offsetTop+(towers.offsetHeight-innerHeight)*(k===0?0:(k-.15)/(N-1))+2;
@@ -274,7 +274,7 @@ const closeM=(keep)=>{dr.classList.remove('on');bk.classList.remove('on');dr.set
 document.addEventListener('click',e=>{const b=e.target.closest('[data-mopen]');if(b){e.preventDefault();dr.classList.contains('on')?closeM():openM()}});
 $('#mx').onclick=()=>closeM();bk.onclick=()=>closeM();
 dr.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a)closeM(true)});
-addEventListener('keydown',e=>{if(e.key==='Escape'&&dr.classList.contains('on'))closeM()});
+addEventListener('keydown',e=>{if(!dr.classList.contains('on'))return;if(e.key==='Escape'){closeM();return}if(e.key!=='Tab')return;const f=[...dr.querySelectorAll('a[href],button')].filter(x=>x.offsetParent!==null),a=f[0],z=f[f.length-1],cur=document.activeElement;if(!a)return;if(!dr.contains(cur)){e.preventDefault();a.focus();return}if(e.shiftKey&&cur===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&cur===z){e.preventDefault();a.focus()}});
 const bbp=document.querySelector('.bb-p');if(bbp){const up=()=>{const h=document.documentElement.scrollHeight-innerHeight;bbp.style.width=(h>0?Math.min(1,Math.max(0,scrollY/h)):0)*100+'%'};addEventListener('scroll',up,{passive:true});addEventListener('resize',up);up()}
 
 bk.addEventListener('wheel',e=>e.preventDefault(),{passive:false});bk.addEventListener('touchmove',e=>e.preventDefault(),{passive:false});
