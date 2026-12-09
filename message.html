@@ -284,12 +284,13 @@ requestAnimationFrame(()=>document.querySelectorAll('.rv').forEach(e=>e.classLis
 const el=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e};
 const fmt=t=>{try{return new Date(t).toLocaleDateString('zh-TW',{year:'numeric',month:'2-digit',day:'2-digit'})}catch(e){return''}};
 const hash=str=>{let h=2166136261;for(const c of String(str))h=Math.imul(h^c.charCodeAt(0),16777619);return h>>>0};
-const PAPER=['#ffffff','#fff8c6','#e3f2ff','#e6ffe1','#fdeee6','#ffffff'],PINS=['#e53935','#43a047','#1e88e5','#8e24aa','#fb8c00','#00acc1'];
+/* 紙條底色：取自網站色票（淡藍 --pale、薄荷 --mint、暖黃 --lw），依留言先後三色循環 */
+const PAPER=['var(--pale)','var(--mint)','var(--lw)'],PINS=['#e53935','#43a047','#1e88e5','#8e24aa','#fb8c00','#00acc1'];
 const GS=!(window.claude&&claude.use);let gsKey=null,lastSig=null;
 let db=null,uid=null,canWrite=false,isOwn=false,isAdm=false,ready=false,emails={},lastItems=[],seen=new Set(),firstPaint=true,myNew=null;
-function card(it){const h=hash(it.id||it.at),c=el('article','card');
+function card(it,n=0){const h=hash(it.id||it.at),c=el('article','card');
   const rot=((h%900)/100-4.5).toFixed(2),tx=((h>>>4)%14-7)+'px',ty=((h>>>8)%10)+'px';
-  c.style.cssText=`--rot:${rot}deg;--tx:${tx};--ty:${ty};--pc:${PAPER[(h>>>12)%PAPER.length]};--pin:${PINS[(h>>>16)%PINS.length]};--px:${30+(h>>>20)%40}%;--lines:${(h>>>24)%3===0?1:0}`;
+  c.style.cssText=`--rot:${rot}deg;--tx:${tx};--ty:${ty};--pc:${PAPER[n%PAPER.length]};--pin:${PINS[(h>>>16)%PINS.length]};--px:${30+(h>>>20)%40}%;--lines:${(h>>>24)%3===0?1:0}`;
   c.append(el('span','ln'),el('i','pin'));
   if(it.type)c.append(el('span','tg',String(it.type)));
   const mh=el('div','mh');mh.append(el('b',null,String(it.name||'匿名')),el('span',null,fmt(it.at)));c.append(mh,el('p',null,String(it.text||'')));
@@ -299,7 +300,7 @@ function card(it){const h=hash(it.id||it.at),c=el('article','card');
   return c}
 function paint(){cork.textContent='';
   if(!lastItems.length){const e=el('article','card empty');e.append(el('i','pin'),el('p',null,'還沒有人留言。\n成為第一個留下紙條的人吧！'));cork.append(e)}
-  lastItems.forEach(it=>cork.append(card(it)));
+  lastItems.forEach((it,i)=>cork.append(card(it,lastItems.length-1-i)));
   lastItems.forEach(it=>seen.add(it.id));firstPaint=false}
 function setBoard(snap){const all=[];snap.docs.forEach(d=>{const v=d.data()||{};(Array.isArray(v.items)?v.items:[]).forEach(it=>all.push({...it,_doc:d.id}))});
   all.sort((a,b)=>(b.at||0)-(a.at||0));lastItems=all.slice(0,300);
